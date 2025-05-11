@@ -1,0 +1,121 @@
+import 'package:flutter/gestures.dart';
+import 'package:flutter/material.dart';
+
+import '../../core/utils/constants.dart';
+import 'my_text.dart';
+
+class MyButton extends StatelessWidget {
+  final Widget child;
+  final VoidCallback? onPressed;
+  final double height;
+  final double width;
+  final bool enabled;
+  const MyButton({
+    super.key,
+    required this.child,
+    required this.onPressed,
+    this.height = AppConstants.buttonHeight,
+    this.width = double.infinity,
+    this.enabled = true,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return ElevatedButton(
+      onPressed: enabled ? onPressed : null,
+      child: SizedBox(
+        width: width,
+        height: height,
+        child: Center(
+          child: child,
+        ),
+      ),
+    );
+  }
+}
+
+class MyOutlinedButton extends StatelessWidget {
+  final String text;
+  final VoidCallback onPressed;
+  final double height;
+  const MyOutlinedButton(
+      {super.key,
+      required this.text,
+      required this.onPressed,
+      this.height = AppConstants.buttonHeight});
+
+  @override
+  Widget build(BuildContext context) {
+    return OutlinedButton(
+      onPressed: onPressed,
+      child: SizedBox(
+        width: double.infinity,
+        height: height,
+        child: Center(
+          child: BodyText(text: text),
+        ),
+      ),
+    );
+  }
+}
+
+class MyTextButton extends StatelessWidget {
+  final String? text;
+  final String? buttonText;
+  final VoidCallback? onPressed;
+  final Color? color;
+  const MyTextButton({
+    super.key,
+    this.text,
+    this.buttonText,
+    this.onPressed,
+    this.color,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return RichText(
+      text: TextSpan(
+        text: text,
+        style: TextStyle(
+          color: color,
+          fontSize: AppConstants.bodyMediumSize,
+          fontWeight: FontWeight.w500,
+        ),
+        children: [
+          TextSpan(
+            text: buttonText,
+            style: TextStyle(
+              color: Theme.of(context).colorScheme.primary,
+              fontWeight: FontWeight.bold,
+              fontSize: AppConstants.bodyLargeSize,
+            ),
+            recognizer: TapGestureRecognizer()..onTap = onPressed,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class CheckboxWithText extends StatelessWidget {
+  final String? text;
+  final bool? value;
+  final ValueChanged<bool?>? onChanged;
+  const CheckboxWithText({
+    super.key,
+    required this.text,
+    required this.value,
+    required this.onChanged,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Checkbox(value: value, onChanged: onChanged),
+        Text(text ?? ''),
+      ],
+    );
+  }
+}
