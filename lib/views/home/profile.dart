@@ -35,7 +35,7 @@ class Profile extends ConsumerStatefulWidget {
 class _ProfileState extends ConsumerState<Profile> with ProfileMixin {
   @override
   void initState() {
-    print(ref.read(firebaseAuthProvider).currentUser?.uid);
+    debugPrint(ref.read(firebaseAuthProvider).currentUser?.uid);
     super.initState();
   }
 
@@ -312,7 +312,7 @@ class _ProfileState extends ConsumerState<Profile> with ProfileMixin {
           }
           final data = snapshot.data!.data() as Map<String, dynamic>;
           final photoURL = data['photoURL'];
-          print(photoURL);
+          debugPrint(photoURL);
           return CircleAvatar(
             radius: 65,
             backgroundImage: photoURL != null ? NetworkImage(photoURL) : null,

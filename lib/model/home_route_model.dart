@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../views/home/discover.dart';
+import '../views/home/menu.dart';
 import '../views/home/message.dart';
 import '../views/home/profile.dart';
 
@@ -20,7 +20,7 @@ final homeRoutes = [
   HomeRouteModel(
     title: 'Ana Sayfa',
     icon: Icons.home,
-    route: const Discover(),
+    route: const Menu(),
   ),
   HomeRouteModel(
     title: 'Mesajlar',
