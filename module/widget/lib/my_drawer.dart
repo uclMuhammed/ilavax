@@ -1,0 +1,136 @@
+import 'package:core/core.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:theme/theme.dart';
+
+import 'my_text.dart';
+
+class MyDrawer extends StatefulWidget {
+  final List<Widget> bodyItems;
+  final List<Widget> footerItems;
+  const MyDrawer({
+    super.key,
+    required this.bodyItems,
+    required this.footerItems,
+  });
+
+  @override
+  State<MyDrawer> createState() => _MyDrawerState();
+}
+
+class _MyDrawerState extends State<MyDrawer> {
+  @override
+  Widget build(BuildContext context) {
+    return Drawer(
+      width: MediaQuery.of(context).size.width * 0.6,
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
+      child: Column(
+        spacing: AppConstants.defaultPadding,
+        children: [
+          SizedBox(height: MediaQuery.of(context).padding.top - AppConstants.smallPadding),
+          _buildHeader().defaultPadding,
+          Expanded(
+            child: SingleChildScrollView(child: _buildBody(widget.bodyItems).smallPadding),
+          ),
+          _buildFooter(widget.footerItems).smallPadding,
+          SizedBox(height: AppConstants.defaultPadding),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildHeader() {
+    return SizedBox(
+      height: AppConstants.largePadding,
+      child: Row(
+        children: [
+          Expanded(
+            child: SvgPicture.asset(
+              'assets/svg/logo.svg',
+              width: AppConstants.iconSize,
+            ),
+          ),
+          Expanded(flex: 3, child: const SubHeadingText(text: 'I L A V A X')),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildBody(List<Widget> menuItems) {
+    return SizedBox(
+      child: Column(
+        spacing: AppConstants.defaultPadding,
+        children: menuItems,
+      ),
+    );
+  }
+
+  Widget _buildFooter(List<Widget> footerItems) {
+    return SizedBox(
+      child: Column(
+        spacing: AppConstants.defaultPadding,
+        children: footerItems,
+      ),
+    );
+  }
+}
+
+class MenuButton extends StatelessWidget {
+  final String title;
+  final Function() onTap;
+  final IconData icon;
+  final bool isSelected;
+  const MenuButton({
+    super.key,
+    required this.title,
+    required this.onTap,
+    required this.icon,
+    this.isSelected = false,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 8.0),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(AppConstants.defaultBorderRadius),
+        child: Container(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(AppConstants.defaultBorderRadius),
+            border: Border.all(
+              color: isSelected ? AppColors.primary : AppColors.grey,
+              width: isSelected ? 2 : 1.5,
+            ),
+          ),
+          height: 40,
+          child: Row(
+            children: [
+              Expanded(child: Icon(icon)),
+              Expanded(
+                flex: 3,
+                child: BodyText(text: title),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class MenuTitle extends StatelessWidget {
+  final String title;
+  final IconData icon;
+  const MenuTitle({super.key, required this.title, required this.icon});
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Expanded(flex: 1, child: Icon(icon)),
+        Expanded(flex: 3, child: BodyText(text: title)),
+      ],
+    );
+  }
+}
