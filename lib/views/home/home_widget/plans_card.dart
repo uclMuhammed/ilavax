@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:ilavax/views/home/provider/home_provider.dart';
 import 'package:widget/index.dart';
 import 'package:core/core.dart';
 
 class PlansCard extends ConsumerWidget {
-  final PlanDisplayData data;
+  final UserPlanSummary data;
   final bool isSelected;
   final VoidCallback? onTap;
 
@@ -66,7 +65,7 @@ class PlansCard extends ConsumerWidget {
                 ),
                 Expanded(
                   child: SubHeadingText(
-                    text: data.plan.title,
+                    text: data.title,
                     overflow: TextOverflow.ellipsis,
                     maxLines: 1,
                     textAlign: TextAlign.start,
@@ -84,9 +83,9 @@ class PlansCard extends ConsumerWidget {
                 const Spacer(),
                 BodyText(
                   text: DateTime(
-                    data.plan.createdAt!.year,
-                    data.plan.createdAt!.month,
-                    data.plan.createdAt!.day,
+                    data.createdAt.year,
+                    data.createdAt.month,
+                    data.createdAt.day,
                   ).toString().replaceRange(10, null, ''),
                 ),
               ],

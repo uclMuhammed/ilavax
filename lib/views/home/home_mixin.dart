@@ -5,7 +5,7 @@ mixin HomeMixin on ConsumerState<Home> {
     return await ref.read(plansRepoProvider.notifier).create();
   }
 
-  void _togglePinnedButton(List<PlanDisplayData> plans) async {
+  void _togglePinnedButton(List<UserPlanSummary> plans) async {
     final userId = ref.watch(firebaseAuthProvider).currentUser?.uid;
     if (userId == null) return;
 
@@ -14,14 +14,14 @@ mixin HomeMixin on ConsumerState<Home> {
 
       if (plans.isNotEmpty) {
         for (final summary in plans) {
-          DevLog.debug('Toggling pinned state for plan: ${summary.plan.id}', 'HomeMixin');
+          DevLog.debug('Toggling pinned state for plan: ${summary.planId}', 'HomeMixin');
           await ref.read(plansRepoProvider.notifier).updatePlanOrder(
-                planId: summary.plan.id,
-                pinned: !summary.summary.pinned,
+                planId: summary.planId,
+                pinned: !summary.pinned,
                 archived: false,
                 trashed: false,
               );
-          DevLog.debug('Pinned state for plan ${summary.plan.id} toggled to ${!summary.summary.pinned}', 'HomeMixin');
+          DevLog.debug('Pinned state for plan ${summary.planId} toggled to ${!summary.pinned}', 'HomeMixin');
         }
       }
       DevLog.debug('Pinned state toggled successfully', 'HomeMixin');
@@ -31,16 +31,16 @@ mixin HomeMixin on ConsumerState<Home> {
     }
   }
 
-  void _toggleArchivedButton(List<PlanDisplayData> plans) async {
+  void _toggleArchivedButton(List<UserPlanSummary> plans) async {
     final userId = ref.watch(firebaseAuthProvider).currentUser?.uid;
     if (userId == null) return;
 
     if (plans.isNotEmpty) {
       for (final summary in plans) {
         await ref.read(plansRepoProvider.notifier).updatePlanOrder(
-              planId: summary.plan.id,
+              planId: summary.planId,
               pinned: false,
-              archived: !summary.summary.archived,
+              archived: !summary.archived,
               trashed: false,
             );
       }
@@ -49,17 +49,17 @@ mixin HomeMixin on ConsumerState<Home> {
     ref.read(HomeProvider.selectedPlansProvider.notifier).state = {};
   }
 
-  void _toggleTrashedButton(List<PlanDisplayData> plans) async {
+  void _toggleTrashedButton(List<UserPlanSummary> plans) async {
     final userId = ref.watch(firebaseAuthProvider).currentUser?.uid;
     if (userId == null) return;
 
     if (plans.isNotEmpty) {
       for (final summary in plans) {
         await ref.read(plansRepoProvider.notifier).updatePlanOrder(
-              planId: summary.plan.id,
+              planId: summary.planId,
               pinned: false,
               archived: false,
-              trashed: !summary.summary.trashed,
+              trashed: !summary.trashed,
             );
       }
     }

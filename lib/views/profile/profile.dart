@@ -256,19 +256,28 @@ class _ProfileState extends ConsumerState<Profile> with ProfileMixin {
             PopupMenuItem(
               child: const BodyText(text: '☀ Açık Tema'),
               onTap: () {
-                ref.read(themeProvider.notifier).setThemeMode(ThemeMode.light);
+                ref.read(themeProvider.notifier)
+                  ..setThemeMode(ThemeMode.light)
+                  ..toggleTheme()
+                  ..toggleTheme();
               },
             ),
             PopupMenuItem(
               child: const BodyText(text: '🌘 Koyu Tema'),
               onTap: () {
-                ref.read(themeProvider.notifier).setThemeMode(ThemeMode.dark);
+                ref.read(themeProvider.notifier)
+                  ..setThemeMode(ThemeMode.dark)
+                  ..toggleTheme()
+                  ..toggleTheme();
               },
             ),
             PopupMenuItem(
               child: const BodyText(text: '📱 Sistem Teması'),
               onTap: () {
-                ref.read(themeProvider.notifier).setThemeMode(ThemeMode.system);
+                ref.read(themeProvider.notifier)
+                  ..setThemeMode(ThemeMode.system)
+                  ..toggleTheme()
+                  ..toggleTheme();
               },
             ),
           ],

@@ -1,4 +1,3 @@
-import 'package:collection/collection.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:core/core.dart';
@@ -7,30 +6,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ilavax/views/home/home.dart';
 import 'package:theme/index.dart';
-
-// Yeni veri sınıfı: Plan detaylarını ve kullanıcı özetini birleştirir.
-// Bu sınıf, arayüzde hem plan başlığına hem de kullanıcıya özel bilgilere
-// (sıralama, arşiv durumu vb.) aynı anda erişmemizi sağlar.
-class PlanDisplayData {
-  final Plans plan;
-  final UserPlanSummary summary;
-
-  const PlanDisplayData({required this.plan, required this.summary});
-
-  // Set içinde doğru çalışması ve nesnelerin karşılaştırılabilmesi için
-  // `==` ve `hashCode`'ı override ediyoruz.
-  // Plan ID'si ve kullanıcı ID'si kombinasyonunun benzersiz olduğunu varsayıyoruz.
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is PlanDisplayData &&
-          runtimeType == other.runtimeType &&
-          plan.id == other.plan.id &&
-          summary.userId == other.summary.userId;
-
-  @override
-  int get hashCode => plan.id.hashCode ^ summary.userId.hashCode;
-}
 
 enum PlanFilter {
   all,
@@ -42,11 +17,11 @@ enum PlanFilter {
 class HomeProvider extends Home {
   const HomeProvider({super.key});
 
-  static PlanFilter filter = PlanFilter.all; // Bu state'i yönetmek için bir StateProvider kullanmak daha iyi olabilir.
+  static PlanFilter filter = PlanFilter.all;
 
-  static final selectedPlansProvider = StateProvider<Set<PlanDisplayData>>((ref) => {});
+  static final selectedPlansProvider = StateProvider<Set<UserPlanSummary>>((ref) => {});
 
-  static final plansProvider = StreamProvider.family<List<PlanDisplayData>, PlanFilter>((ref, filter) {
+  static final plansProvider = StreamProvider.family<List<UserPlanSummary>, PlanFilter>((ref, filter) {
     final firestore = ref.watch(firebaseFirestoreProvider);
     final auth = ref.watch(firebaseAuthProvider);
     final uid = auth.currentUser?.uid;
@@ -54,71 +29,36 @@ class HomeProvider extends Home {
     if (uid == null) return const Stream.empty();
 
     // 1. 'userPlanSummary' üzerinde bir collectionGroup sorgusu oluşturun.
-    // DİKKAT: Bu sorgunun çalışması için 'userPlanSummary' dokümanlarında
-    // 'userId' alanı bulunmalıdır.
     Query<Map<String, dynamic>> query = firestore.collectionGroup('userPlanSummary').where('userId', isEqualTo: uid);
 
-    // 2. Filtreleri doğrudan sorguya uygulayın.
-    // Bu, Firestore'un bileşik indeksler oluşturmanızı istemesine neden olabilir.
-    // Hata mesajındaki linki takip ederek bu indeksleri kolayca oluşturabilirsiniz.
     switch (filter) {
       case PlanFilter.pinned:
-        query = query.where('pinned', isEqualTo: true);
+        query = query.where('pinned', isEqualTo: true).orderBy('order', descending: true);
         break;
       case PlanFilter.trashed:
-        query = query.where('trashed', isEqualTo: true);
+        query = query.where('trashed', isEqualTo: true).orderBy('order', descending: true);
         break;
       case PlanFilter.archived:
-        query = query.where('archived', isEqualTo: true);
+        query = query.where('archived', isEqualTo: true).orderBy('order', descending: true);
         break;
       case PlanFilter.all:
         query = query
             .where('pinned', isEqualTo: false)
             .where('trashed', isEqualTo: false)
-            .where('archived', isEqualTo: false);
+            .where('archived', isEqualTo: false)
+            .orderBy('order', descending: true);
         break;
     }
 
     // 3. Özetlerin stream'ini dinleyin.
-    return query.snapshots().asyncMap((summarySnapshot) async {
-      if (summarySnapshot.docs.isEmpty) return <PlanDisplayData>[];
-
-      final summaries = summarySnapshot.docs
-          .map((doc) =>
-              UserPlanSummary.fromJson({...doc.data(), 'userId': uid, 'planId': doc.reference.parent.parent!.id}))
-          .toList();
-
-      final planIds = summaries.map((s) => s.planId).where((id) => id.isNotEmpty).cast<String>().toList();
-      if (planIds.isEmpty) return <PlanDisplayData>[];
-
-      // 4. İlgili tüm 'plan' dokümanlarını toplu halde çekin.
-      // Firestore 'whereIn' sorguları 30 öğe ile sınırlıdır, bu yüzden parçalara ayırıyoruz.
-      final planDocs = <DocumentSnapshot<Map<String, dynamic>>>[];
-      for (final chunk in planIds.slices(30)) {
-        final plansSnapshot = await firestore.collection('plans').where(FieldPath.documentId, whereIn: chunk).get();
-        planDocs.addAll(plansSnapshot.docs);
-      }
-
-      final plansMap = {
-        for (var doc in planDocs) doc.id: Plans.fromJson({...doc.data()!, 'id': doc.id})
-      };
-
-      // 5. Planları özetlerle birleştirin, yeni veri modelini oluşturun ve sıralayın.
-      final combinedList = summaries
-          .map((summary) {
-            final plan = plansMap[summary.planId];
-            if (plan != null) {
-              // Arayüzde kullanılacak birleştirilmiş veri modelini döndür
-              return PlanDisplayData(plan: plan, summary: summary);
-            }
-            return null;
-          })
-          .whereType<PlanDisplayData>() // Sadece null olmayan ve doğru tipteki öğeleri al
-          .toList();
-
-      combinedList.sort((a, b) => a.summary.order.compareTo(b.summary.order));
-
-      return combinedList.reversed.toList();
+    return query.snapshots().map((snapshot) {
+      if (snapshot.docs.isEmpty) return <UserPlanSummary>[];
+      DevLog.debug('Data: ${snapshot.docs.length} length => ${snapshot.docs.map((d) => d.data())}', 'HomeProvider');
+      return snapshot.docs.map((doc) {
+        DevLog.debug('Data: ${UserPlanSummary.fromJson(doc.data())}', 'HomeProvider');
+        return UserPlanSummary.fromJson(doc.data());
+        //{...doc.data(), 'userId': uid, 'planId': doc.reference.parent.parent!.id}
+      }).toList();
     });
   });
 
@@ -136,22 +76,21 @@ class HomeReorderFunctions extends Home {
   const HomeReorderFunctions({super.key, required this.context});
 
   final BuildContext context;
-
-  static void toggleSelection(PlanDisplayData planData, WidgetRef ref) {
+  static void toggleSelection(UserPlanSummary planSummary, WidgetRef ref) {
     final currentSelection = ref.read(HomeProvider.selectedPlansProvider.notifier).state;
-    if (currentSelection.contains(planData)) {
+    if (currentSelection.contains(planSummary)) {
       ref.read(HomeProvider.selectedPlansProvider.notifier).state =
-          currentSelection.where((p) => p != planData).toSet();
+          currentSelection.where((p) => p != planSummary).toSet();
     } else {
-      ref.read(HomeProvider.selectedPlansProvider.notifier).state = {...currentSelection, planData};
+      ref.read(HomeProvider.selectedPlansProvider.notifier).state = {...currentSelection, planSummary};
     }
   }
 
   /// Planları yeniden sıralamak için optimize edilmiş fonksiyon.
   /// Firestore transaction yerine `reorderPlansInCategory` Cloud Function'ını çağırır.
   static Future<void> handleReorder(
-    List<PlanDisplayData> plans,
-    int oldIndex,
+    List<UserPlanSummary> plans,
+    int oldIndex, // List<UserPlanSummary>
     int newIndex,
     PlanFilter filter, // Hangi kategorinin sıralandığını bilmek için bu parametre eklendi.
     WidgetRef ref,
@@ -159,15 +98,14 @@ class HomeReorderFunctions extends Home {
   ) async {
     if (oldIndex == newIndex) return;
 
-    // UI'da anında güncelleme için listenin yeni halini oluşturun.
-    // animated_reorderable_list bu güncellemeyi zaten anında yapar,
-    // biz burada sadece sunucuya göndereceğimiz ID listesini oluşturuyoruz.
-    final reorderedPlans = List<PlanDisplayData>.from(plans);
+    // UI'da anlık güncelleme için listeyi yeniden sıralayın
+    final reorderedPlans = List<UserPlanSummary>.from(plans); // List<UserPlanSummary>
+
     final movedItem = reorderedPlans.removeAt(oldIndex);
     reorderedPlans.insert(newIndex, movedItem);
 
     // Sunucuya gönderilecek sıralı ID listesini çıkarın.
-    final orderedPlanIds = reorderedPlans.map((p) => p.plan.id).toList();
+    final orderedPlanIds = reorderedPlans.map((p) => p.planId).toList();
 
     // PlanFilter enum'ını sunucunun beklediği string'e çevirin.
     String category;

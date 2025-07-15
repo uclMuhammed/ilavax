@@ -11,7 +11,7 @@ import '../provider/home_provider.dart';
 import 'plans_card.dart';
 
 class PlanSection extends ConsumerStatefulWidget {
-  final Set<PlanDisplayData> selectedPlans;
+  final Set<UserPlanSummary> selectedPlans;
   final bool isSelected;
   final PlanFilter filter;
   final String title;
@@ -37,7 +37,9 @@ class _PlanSectionState extends ConsumerState<PlanSection> {
         ),
       );
 
-  Widget data(List<PlanDisplayData> plans) {
+  Widget data(List<UserPlanSummary> plans) {
+    DevLog.debug('plans: $plans', 'PlanSection => ${widget.filter}');
+
     return SliverToBoxAdapter(
       child: SizedBox(
         height: HomeProvider.gridHeight(plans.length, context),
@@ -51,7 +53,7 @@ class _PlanSectionState extends ConsumerState<PlanSection> {
                 padding: const EdgeInsets.all(AppConstants.smallPadding),
                 items: plans.map((p) {
                   return PlansCard(
-                    key: ValueKey(p.plan.id),
+                    key: ValueKey(p.planId),
                     data: p,
                     isSelected: widget.isSelected,
                     onTap: () {},
@@ -61,7 +63,7 @@ class _PlanSectionState extends ConsumerState<PlanSection> {
                   final p = plans[index];
                   final isSelected = widget.selectedPlans.contains(p);
                   return PlansCard(
-                    key: ValueKey(p.plan.id),
+                    key: ValueKey(p.planId),
                     data: p,
                     isSelected: isSelected,
                     onTap: () {

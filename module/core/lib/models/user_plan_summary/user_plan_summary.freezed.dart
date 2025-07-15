@@ -20,6 +20,9 @@ UserPlanSummary _$UserPlanSummaryFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$UserPlanSummary {
+  String get id => throw _privateConstructorUsedError;
+  String get title => throw _privateConstructorUsedError;
+  String get ownerId => throw _privateConstructorUsedError;
   String get userId => throw _privateConstructorUsedError;
   String get planId => throw _privateConstructorUsedError;
   List<String> get userIds => throw _privateConstructorUsedError;
@@ -27,8 +30,8 @@ mixin _$UserPlanSummary {
   bool get writer => throw _privateConstructorUsedError;
   bool get reader => throw _privateConstructorUsedError;
   bool get pinned => throw _privateConstructorUsedError;
-  bool get trashed => throw _privateConstructorUsedError;
   bool get archived => throw _privateConstructorUsedError;
+  bool get trashed => throw _privateConstructorUsedError;
   int get order => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _dateTimeFromJsonNonNull, toJson: _dateTimeToJsonNonNull)
   DateTime get createdAt => throw _privateConstructorUsedError;
@@ -54,15 +57,18 @@ abstract class $UserPlanSummaryCopyWith<$Res> {
       _$UserPlanSummaryCopyWithImpl<$Res, UserPlanSummary>;
   @useResult
   $Res call(
-      {String userId,
+      {String id,
+      String title,
+      String ownerId,
+      String userId,
       String planId,
       List<String> userIds,
       bool owner,
       bool writer,
       bool reader,
       bool pinned,
-      bool trashed,
       bool archived,
+      bool trashed,
       int order,
       @JsonKey(
           fromJson: _dateTimeFromJsonNonNull, toJson: _dateTimeToJsonNonNull)
@@ -88,6 +94,9 @@ class _$UserPlanSummaryCopyWithImpl<$Res, $Val extends UserPlanSummary>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
+    Object? id = null,
+    Object? title = null,
+    Object? ownerId = null,
     Object? userId = null,
     Object? planId = null,
     Object? userIds = null,
@@ -95,14 +104,26 @@ class _$UserPlanSummaryCopyWithImpl<$Res, $Val extends UserPlanSummary>
     Object? writer = null,
     Object? reader = null,
     Object? pinned = null,
-    Object? trashed = null,
     Object? archived = null,
+    Object? trashed = null,
     Object? order = null,
     Object? createdAt = null,
     Object? updatedAt = freezed,
     Object? trashedAt = freezed,
   }) {
     return _then(_value.copyWith(
+      id: null == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as String,
+      title: null == title
+          ? _value.title
+          : title // ignore: cast_nullable_to_non_nullable
+              as String,
+      ownerId: null == ownerId
+          ? _value.ownerId
+          : ownerId // ignore: cast_nullable_to_non_nullable
+              as String,
       userId: null == userId
           ? _value.userId
           : userId // ignore: cast_nullable_to_non_nullable
@@ -131,13 +152,13 @@ class _$UserPlanSummaryCopyWithImpl<$Res, $Val extends UserPlanSummary>
           ? _value.pinned
           : pinned // ignore: cast_nullable_to_non_nullable
               as bool,
-      trashed: null == trashed
-          ? _value.trashed
-          : trashed // ignore: cast_nullable_to_non_nullable
-              as bool,
       archived: null == archived
           ? _value.archived
           : archived // ignore: cast_nullable_to_non_nullable
+              as bool,
+      trashed: null == trashed
+          ? _value.trashed
+          : trashed // ignore: cast_nullable_to_non_nullable
               as bool,
       order: null == order
           ? _value.order
@@ -168,15 +189,18 @@ abstract class _$$UserPlanSummaryImplCopyWith<$Res>
   @override
   @useResult
   $Res call(
-      {String userId,
+      {String id,
+      String title,
+      String ownerId,
+      String userId,
       String planId,
       List<String> userIds,
       bool owner,
       bool writer,
       bool reader,
       bool pinned,
-      bool trashed,
       bool archived,
+      bool trashed,
       int order,
       @JsonKey(
           fromJson: _dateTimeFromJsonNonNull, toJson: _dateTimeToJsonNonNull)
@@ -200,6 +224,9 @@ class __$$UserPlanSummaryImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
+    Object? id = null,
+    Object? title = null,
+    Object? ownerId = null,
     Object? userId = null,
     Object? planId = null,
     Object? userIds = null,
@@ -207,14 +234,26 @@ class __$$UserPlanSummaryImplCopyWithImpl<$Res>
     Object? writer = null,
     Object? reader = null,
     Object? pinned = null,
-    Object? trashed = null,
     Object? archived = null,
+    Object? trashed = null,
     Object? order = null,
     Object? createdAt = null,
     Object? updatedAt = freezed,
     Object? trashedAt = freezed,
   }) {
     return _then(_$UserPlanSummaryImpl(
+      id: null == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as String,
+      title: null == title
+          ? _value.title
+          : title // ignore: cast_nullable_to_non_nullable
+              as String,
+      ownerId: null == ownerId
+          ? _value.ownerId
+          : ownerId // ignore: cast_nullable_to_non_nullable
+              as String,
       userId: null == userId
           ? _value.userId
           : userId // ignore: cast_nullable_to_non_nullable
@@ -243,13 +282,13 @@ class __$$UserPlanSummaryImplCopyWithImpl<$Res>
           ? _value.pinned
           : pinned // ignore: cast_nullable_to_non_nullable
               as bool,
-      trashed: null == trashed
-          ? _value.trashed
-          : trashed // ignore: cast_nullable_to_non_nullable
-              as bool,
       archived: null == archived
           ? _value.archived
           : archived // ignore: cast_nullable_to_non_nullable
+              as bool,
+      trashed: null == trashed
+          ? _value.trashed
+          : trashed // ignore: cast_nullable_to_non_nullable
               as bool,
       order: null == order
           ? _value.order
@@ -275,15 +314,18 @@ class __$$UserPlanSummaryImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$UserPlanSummaryImpl implements _UserPlanSummary {
   const _$UserPlanSummaryImpl(
-      {required this.userId,
+      {required this.id,
+      required this.title,
+      required this.ownerId,
+      required this.userId,
       required this.planId,
       required final List<String> userIds,
       required this.owner,
       required this.writer,
       required this.reader,
       required this.pinned,
-      required this.trashed,
       required this.archived,
+      required this.trashed,
       required this.order,
       @JsonKey(
           fromJson: _dateTimeFromJsonNonNull, toJson: _dateTimeToJsonNonNull)
@@ -297,6 +339,12 @@ class _$UserPlanSummaryImpl implements _UserPlanSummary {
   factory _$UserPlanSummaryImpl.fromJson(Map<String, dynamic> json) =>
       _$$UserPlanSummaryImplFromJson(json);
 
+  @override
+  final String id;
+  @override
+  final String title;
+  @override
+  final String ownerId;
   @override
   final String userId;
   @override
@@ -318,9 +366,9 @@ class _$UserPlanSummaryImpl implements _UserPlanSummary {
   @override
   final bool pinned;
   @override
-  final bool trashed;
-  @override
   final bool archived;
+  @override
+  final bool trashed;
   @override
   final int order;
   @override
@@ -335,7 +383,7 @@ class _$UserPlanSummaryImpl implements _UserPlanSummary {
 
   @override
   String toString() {
-    return 'UserPlanSummary(userId: $userId, planId: $planId, userIds: $userIds, owner: $owner, writer: $writer, reader: $reader, pinned: $pinned, trashed: $trashed, archived: $archived, order: $order, createdAt: $createdAt, updatedAt: $updatedAt, trashedAt: $trashedAt)';
+    return 'UserPlanSummary(id: $id, title: $title, ownerId: $ownerId, userId: $userId, planId: $planId, userIds: $userIds, owner: $owner, writer: $writer, reader: $reader, pinned: $pinned, archived: $archived, trashed: $trashed, order: $order, createdAt: $createdAt, updatedAt: $updatedAt, trashedAt: $trashedAt)';
   }
 
   @override
@@ -343,6 +391,9 @@ class _$UserPlanSummaryImpl implements _UserPlanSummary {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$UserPlanSummaryImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.title, title) || other.title == title) &&
+            (identical(other.ownerId, ownerId) || other.ownerId == ownerId) &&
             (identical(other.userId, userId) || other.userId == userId) &&
             (identical(other.planId, planId) || other.planId == planId) &&
             const DeepCollectionEquality().equals(other._userIds, _userIds) &&
@@ -350,9 +401,9 @@ class _$UserPlanSummaryImpl implements _UserPlanSummary {
             (identical(other.writer, writer) || other.writer == writer) &&
             (identical(other.reader, reader) || other.reader == reader) &&
             (identical(other.pinned, pinned) || other.pinned == pinned) &&
-            (identical(other.trashed, trashed) || other.trashed == trashed) &&
             (identical(other.archived, archived) ||
                 other.archived == archived) &&
+            (identical(other.trashed, trashed) || other.trashed == trashed) &&
             (identical(other.order, order) || other.order == order) &&
             (identical(other.createdAt, createdAt) ||
                 other.createdAt == createdAt) &&
@@ -366,6 +417,9 @@ class _$UserPlanSummaryImpl implements _UserPlanSummary {
   @override
   int get hashCode => Object.hash(
       runtimeType,
+      id,
+      title,
+      ownerId,
       userId,
       planId,
       const DeepCollectionEquality().hash(_userIds),
@@ -373,8 +427,8 @@ class _$UserPlanSummaryImpl implements _UserPlanSummary {
       writer,
       reader,
       pinned,
-      trashed,
       archived,
+      trashed,
       order,
       createdAt,
       updatedAt,
@@ -399,15 +453,18 @@ class _$UserPlanSummaryImpl implements _UserPlanSummary {
 
 abstract class _UserPlanSummary implements UserPlanSummary {
   const factory _UserPlanSummary(
-      {required final String userId,
+      {required final String id,
+      required final String title,
+      required final String ownerId,
+      required final String userId,
       required final String planId,
       required final List<String> userIds,
       required final bool owner,
       required final bool writer,
       required final bool reader,
       required final bool pinned,
-      required final bool trashed,
       required final bool archived,
+      required final bool trashed,
       required final int order,
       @JsonKey(
           fromJson: _dateTimeFromJsonNonNull, toJson: _dateTimeToJsonNonNull)
@@ -420,6 +477,12 @@ abstract class _UserPlanSummary implements UserPlanSummary {
   factory _UserPlanSummary.fromJson(Map<String, dynamic> json) =
       _$UserPlanSummaryImpl.fromJson;
 
+  @override
+  String get id;
+  @override
+  String get title;
+  @override
+  String get ownerId;
   @override
   String get userId;
   @override
@@ -435,9 +498,9 @@ abstract class _UserPlanSummary implements UserPlanSummary {
   @override
   bool get pinned;
   @override
-  bool get trashed;
-  @override
   bool get archived;
+  @override
+  bool get trashed;
   @override
   int get order;
   @override

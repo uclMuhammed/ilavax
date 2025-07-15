@@ -7,6 +7,9 @@ part 'user_plan_summary.g.dart';
 @freezed
 class UserPlanSummary with _$UserPlanSummary {
   const factory UserPlanSummary({
+    required String id,
+    required String title,
+    required String ownerId,
     required String userId,
     required String planId,
     required List<String> userIds,
@@ -14,8 +17,8 @@ class UserPlanSummary with _$UserPlanSummary {
     required bool writer,
     required bool reader,
     required bool pinned,
-    required bool trashed,
     required bool archived,
+    required bool trashed,
     required int order,
     @JsonKey(fromJson: _dateTimeFromJsonNonNull, toJson: _dateTimeToJsonNonNull) required DateTime createdAt,
     @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson) required DateTime? updatedAt,

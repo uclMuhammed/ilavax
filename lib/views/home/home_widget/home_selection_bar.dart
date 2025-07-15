@@ -8,7 +8,7 @@ import '../../../model/selection_bar_model.dart';
 import '../provider/home_provider.dart';
 
 class HomeSelectionBar extends ConsumerWidget {
-  final Set<PlanDisplayData> selectedPlans;
+  final Set<UserPlanSummary> selectedPlans;
   final bool isSelected;
   final List<SelectionBarModel> selectionBarModel;
   final List<SelectionPopupMenuModel> selectionPopupMenuModel;

@@ -3,7 +3,6 @@ import 'package:core/core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:ilavax/views/home/provider/home_provider.dart';
 import 'package:widget/index.dart';
 
 import 'provider/plans_provider.dart';
@@ -36,8 +35,8 @@ class _PlansDetailState extends ConsumerState<PlansDetail> {
           }
         },
       );
-    } else if (planDetail is PlanDisplayData) {
-      return _buildNoteDetail(context, ref, planDetail.plan.id);
+    } else if (planDetail is UserPlanSummary) {
+      return _buildNoteDetail(context, ref, planDetail.planId);
     } else {
       return const SizedBox.shrink();
     }

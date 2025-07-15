@@ -9,6 +9,9 @@ part of 'user_plan_summary.dart';
 _$UserPlanSummaryImpl _$$UserPlanSummaryImplFromJson(
         Map<String, dynamic> json) =>
     _$UserPlanSummaryImpl(
+      id: json['id'] as String,
+      title: json['title'] as String,
+      ownerId: json['ownerId'] as String,
       userId: json['userId'] as String,
       planId: json['planId'] as String,
       userIds:
@@ -17,8 +20,8 @@ _$UserPlanSummaryImpl _$$UserPlanSummaryImplFromJson(
       writer: json['writer'] as bool,
       reader: json['reader'] as bool,
       pinned: json['pinned'] as bool,
-      trashed: json['trashed'] as bool,
       archived: json['archived'] as bool,
+      trashed: json['trashed'] as bool,
       order: (json['order'] as num).toInt(),
       createdAt: _dateTimeFromJsonNonNull(json['createdAt']),
       updatedAt: _dateTimeFromJson(json['updatedAt']),
@@ -28,6 +31,9 @@ _$UserPlanSummaryImpl _$$UserPlanSummaryImplFromJson(
 Map<String, dynamic> _$$UserPlanSummaryImplToJson(
         _$UserPlanSummaryImpl instance) =>
     <String, dynamic>{
+      'id': instance.id,
+      'title': instance.title,
+      'ownerId': instance.ownerId,
       'userId': instance.userId,
       'planId': instance.planId,
       'userIds': instance.userIds,
@@ -35,8 +41,8 @@ Map<String, dynamic> _$$UserPlanSummaryImplToJson(
       'writer': instance.writer,
       'reader': instance.reader,
       'pinned': instance.pinned,
-      'trashed': instance.trashed,
       'archived': instance.archived,
+      'trashed': instance.trashed,
       'order': instance.order,
       'createdAt': _dateTimeToJsonNonNull(instance.createdAt),
       'updatedAt': _dateTimeToJson(instance.updatedAt),

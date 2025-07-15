@@ -4,21 +4,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ilavax/views/home/home_widget/plan_section.dart';
 import '../provider/home_provider.dart';
 
-abstract class GridItem {}
-
-class GridHeader implements GridItem {
-  final String title;
-  GridHeader(this.title);
-}
-
-class GridPlan implements GridItem {
-  final PlanDisplayData data;
-  GridPlan(this.data);
-}
-
 class HomeBody extends ConsumerStatefulWidget {
   final PlanFilter filter;
-  final Set<PlanDisplayData> selectedPlans;
+  final Set<UserPlanSummary> selectedPlans;
   final bool isSelected;
   const HomeBody({
     super.key,
@@ -32,20 +20,6 @@ class HomeBody extends ConsumerStatefulWidget {
 }
 
 class _HomeBodyState extends ConsumerState<HomeBody> {
-  Widget loading() => const SliverToBoxAdapter(
-        child: Center(
-          child: CircularProgressIndicator(),
-        ),
-      );
-
-  Widget error(Object error, StackTrace? stackTrace) => SliverToBoxAdapter(
-        child: Center(
-          child: Text(
-            error.toString(),
-          ),
-        ),
-      );
-
   @override
   Widget build(BuildContext context) {
     return CustomScrollView(

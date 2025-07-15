@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -16,6 +17,8 @@ class HomeAppBar extends ConsumerWidget {
   Widget appBar(BuildContext context, WidgetRef ref) {
     final userPP = ref.watch(firebaseAuthProvider).currentUser!.photoURL;
     return AppBar(
+      systemOverlayStyle:
+          Theme.of(context).brightness == Brightness.light ? SystemUiOverlayStyle.dark : SystemUiOverlayStyle.light,
       automaticallyImplyLeading: false,
       flexibleSpace: Container(
         height: kToolbarHeight,

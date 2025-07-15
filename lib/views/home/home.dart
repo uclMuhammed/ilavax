@@ -25,6 +25,7 @@ class _HomeState extends ConsumerState<Home> with HomeMixin {
     final isSelected = selectedPlans.isNotEmpty;
 
     return Scaffold(
+      extendBody: true,
       extendBodyBehindAppBar: true,
       appBar: const PreferredSize(
         preferredSize: Size.fromHeight(kToolbarHeight + AppConstants.smallPadding),

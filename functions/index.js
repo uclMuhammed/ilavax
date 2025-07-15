@@ -5,10 +5,10 @@ admin.initializeApp();
 const db = admin.firestore();
 
 // Çakışma riskini ortadan kaldırmak için ofsetleri çok daha büyük sayılarla değiştiriyoruz.
-// Bu, her kategoriye yaklaşık 1 katrilyon sıralama alanı tanır.
-const ORDER_PINNED = 1 * Math.pow(2, 30);
-const ORDER_ARCHIVED = 2 * Math.pow(2, 30);
-const ORDER_TRASHED = 3 * Math.pow(2, 30);
+const ORDER_DEFAULT = 1 * Math.pow(2, 30);
+const ORDER_PINNED = 2 * Math.pow(2, 30);
+const ORDER_ARCHIVED = 3 * Math.pow(2, 30);
+const ORDER_TRASHED = 4 * Math.pow(2, 30);
 
 // 1. Plan oluşturma ve userPlanSummary oluşturma
 exports.createEmptyPlan = functions.https.onCall(async (data, context) => {
@@ -32,7 +32,7 @@ exports.createEmptyPlan = functions.https.onCall(async (data, context) => {
       }
 
       // PERFORMANS İYİLEŞTİRMESİ: planIds dizisini okumak yerine sayaç kullanıyoruz.
-      const newOrder = userDoc.data()?.planCount || 0;
+      const newOrder = ORDER_DEFAULT + userDoc.data()?.planCount || ORDER_DEFAULT;
 
       // Plan dokümanını oluştur
       const planData = {
@@ -48,20 +48,23 @@ exports.createEmptyPlan = functions.https.onCall(async (data, context) => {
       // userPlanSummary oluştur
       const userPlanSummaryRef = planRef.collection('userPlanSummary').doc(userId);
       const summaryData = {
-        archived: false,
-        createdAt: admin.firestore.FieldValue.serverTimestamp(),
-        order: newOrder,
-        owner: true,
+        id: userPlanSummaryRef.id,
+        title: title,
         ownerId: userId,
-        pinned: false,
-        planId: planRef.id,
-        reader: true,
-        trashed: false,
-        trashedAt: null,
-        updatedAt: admin.firestore.FieldValue.serverTimestamp(),
         userId: userId,
+        planId: planRef.id,
+        userIds: [userId],
+        owner: true,
         writer: true,
-        userIds: [userId]
+        reader: true,
+        pinned: false,
+        archived: false,
+        trashed: false,
+        ownerId: userId,
+        order: newOrder,
+        createdAt: admin.firestore.FieldValue.serverTimestamp(),
+        updatedAt: admin.firestore.FieldValue.serverTimestamp(),
+        trashedAt: null,
       };
       transaction.set(userPlanSummaryRef, summaryData);
 
@@ -102,7 +105,7 @@ exports.updatePlanOrder = functions.https.onCall(async (data, context) => {
 
     let finalOrder;
     let query;
-    let baseOffset = 0;
+    let baseOffset = ORDER_DEFAULT;
     let upperBound;
 
     // ÇÖZÜM: Sorguları boolean alanlar yerine 'order' aralığına göre yapıyoruz.
@@ -129,7 +132,7 @@ exports.updatePlanOrder = functions.https.onCall(async (data, context) => {
         .where('order', '<', upperBound);
     } else {
       // Normal (sabitlenmemiş, arşivlenmemiş, silinmemiş) planlar
-      baseOffset = 0;
+      baseOffset = ORDER_DEFAULT;
       upperBound = ORDER_PINNED;
       query = db.collectionGroup('userPlanSummary')
         .where('userId', '==', userId)
@@ -452,4 +455,42 @@ exports.reorderPlansInCategory = functions.https.onCall(async (data, context) =>
     console.error('Planları yeniden sıralama hatası:', error);
     throw new functions.https.HttpsError('internal', 'Planlar yeniden sıralanamadı.');
   }
+});
+
+exports.onPlanTitleUpdate = functions.firestore
+  .document('plans/{planId}')
+  .onUpdate(async (change, context) => {
+    const beforData = change.before.data();
+    const afterData = change.after.data();
+
+    //Eğer başlık değişmemişse, gereksiz yazma işlemi yapmamak için fonksiyondan çık
+    if (beforData.title === afterData.title) {
+      console.log(`Plan ${context.params.planId}: Başlık Değişmedi`);
+      return null;
+    }
+
+    console.log(`Plan ${context.params.planId}: Başlık ${beforData.title} => ${afterData.title} olarak değişti. summaryler güncelleniyor...`);
+
+    const planId = context.params.planId;
+    const userIds = afterData.userIds || [];
+    
+    if (!userIds || userIds.length === 0) {
+      console.log("planda güncellenecek kullanıcı bulunamadı");
+      return null;
+    }
+
+    const batch = db.batch();  
+
+    userIds.forEach(userId => {
+    const summaryRef = db.collection('plans').doc(planId).collection
+      ('userPlanSummary').doc(userId);
+      batch.update(summaryRef, {
+        title: afterData.title,
+        updatedAt: admin.firestore.FieldValue.serverTimestamp()
+      });                      
+    });
+
+    await batch.commit();
+    console.log(`${userIds.length} adet userPlanSummary başarıyla güncellendi.`);
+    return null;
 });
