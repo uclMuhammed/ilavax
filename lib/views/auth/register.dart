@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:core/core.dart';
-import 'package:theme/index.dart';
 import 'package:widget/index.dart';
 
 part 'auth_mixin/register_mixin.dart';
@@ -90,7 +89,6 @@ class _RegisterState extends ConsumerState<Register> with RegisterMixin {
                   MyButton(
                     onPressed: _register,
                     enabled: !ref.watch(_isLoading),
-                    height: AppConstants.formButtonHeight,
                     child: ref.watch(_isLoading)
                         ? const Expanded(child: CircularProgressIndicator())
                         : const SubHeadingText(
@@ -105,13 +103,13 @@ class _RegisterState extends ConsumerState<Register> with RegisterMixin {
                         TextSpan(
                           text: '  ${RegisterStrings.login}',
                           style: TextStyle(
-                            fontSize: AppConstants.bodyLargeSize,
+                            fontSize: AppConstants.largeBodySize,
                             color: Theme.of(context).colorScheme.primary,
                             fontWeight: FontWeight.w600,
                           ),
                           recognizer: TapGestureRecognizer()
                             ..onTap = () {
-                              context.go(Routes.login.path);
+                              context.go(Routes.login.value);
                             },
                         ),
                       ],

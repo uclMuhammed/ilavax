@@ -22,8 +22,13 @@ class _MyDrawerState extends State<MyDrawer> {
   @override
   Widget build(BuildContext context) {
     return Drawer(
-      width: MediaQuery.of(context).size.width * 0.6,
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
+      width: context.appWidth * 0.6,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.only(
+          topRight: Radius.circular(AppConstants.defaultBorderRadius),
+          bottomRight: Radius.circular(AppConstants.defaultBorderRadius),
+        ),
+      ),
       child: Column(
         spacing: AppConstants.defaultPadding,
         children: [
@@ -47,7 +52,7 @@ class _MyDrawerState extends State<MyDrawer> {
           Expanded(
             child: SvgPicture.asset(
               'assets/svg/logo.svg',
-              width: AppConstants.iconSize,
+              width: AppConstants.defaultIconSize,
             ),
           ),
           Expanded(flex: 3, child: const SubHeadingText(text: 'I L A V A X')),
@@ -94,10 +99,10 @@ class MenuButton extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 8.0),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(AppConstants.defaultBorderRadius),
+        borderRadius: BorderRadius.circular(AppConstants.smallBorderRadius),
         child: Container(
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(AppConstants.defaultBorderRadius),
+            borderRadius: BorderRadius.circular(AppConstants.smallBorderRadius),
             border: Border.all(
               color: isSelected ? AppColors.primary : AppColors.grey,
               width: isSelected ? 2 : 1.5,

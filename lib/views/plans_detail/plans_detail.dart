@@ -1,6 +1,7 @@
 import 'package:animated_reorderable_list/animated_reorderable_list.dart';
 import 'package:core/core.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:widget/index.dart';
@@ -43,8 +44,8 @@ class _PlansDetailState extends ConsumerState<PlansDetail> {
   }
 
   Widget _buildNoteDetail(BuildContext context, WidgetRef ref, String plans) {
-    final blocAsync = ref.watch(blocStreamProvider(plans));
-    final planASync = ref.watch(plansStreamProvider(plans));
+    final blocAsync = ref.watch(blocProvider(plans));
+    final planASync = ref.watch(plansProvider(plans));
 
     return planASync.when(
       data: (planData) {
@@ -52,6 +53,10 @@ class _PlansDetailState extends ConsumerState<PlansDetail> {
           data: (blocData) {
             return Scaffold(
               appBar: AppBar(
+                systemOverlayStyle: Theme.of(context).brightness == Brightness.light
+                    ? SystemUiOverlayStyle.dark
+                    : SystemUiOverlayStyle.light,
+                automaticallyImplyLeading: false,
                 leading: IconButton(
                   icon: const Icon(Icons.arrow_back_ios_new_rounded),
                   onPressed: () => _handleGoBack(context, ref, blocData, planData),
@@ -203,7 +208,7 @@ class BlocCard extends ConsumerWidget {
     return RepaintBoundary(
       child: Container(
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(AppConstants.cardBorderRadius),
+          borderRadius: BorderRadius.circular(AppConstants.defaultBorderRadius),
           color: Theme.of(context).colorScheme.tertiary,
           boxShadow: [
             BoxShadow(
@@ -251,7 +256,7 @@ class BlocCard extends ConsumerWidget {
             ).leftDefaultPadding.topSmallPadding,
             Container(
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(AppConstants.cardBorderRadius),
+                borderRadius: BorderRadius.circular(AppConstants.defaultBorderRadius),
                 color: Theme.of(context).colorScheme.surface,
               ),
               child: Column(

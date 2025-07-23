@@ -6,15 +6,15 @@ import 'package:widget/my_text.dart';
 class MyButton extends StatelessWidget {
   final Widget child;
   final VoidCallback? onPressed;
-  final double height;
-  final double width;
+  final double? height;
+  final double? width;
   final bool enabled;
   const MyButton({
     super.key,
     required this.child,
     required this.onPressed,
-    this.height = AppConstants.buttonHeight,
-    this.width = double.infinity,
+    this.height,
+    this.width,
     this.enabled = true,
   });
 
@@ -23,8 +23,8 @@ class MyButton extends StatelessWidget {
     return ElevatedButton(
       onPressed: enabled ? onPressed : null,
       child: SizedBox(
-        width: width,
-        height: height,
+        width: width ?? context.appWidth,
+        height: height ?? context.appHeight * 0.05,
         child: Center(child: child),
       ),
     );
@@ -34,12 +34,12 @@ class MyButton extends StatelessWidget {
 class MyOutlinedButton extends StatelessWidget {
   final String text;
   final VoidCallback onPressed;
-  final double height;
+  final double? height;
   const MyOutlinedButton({
     super.key,
     required this.text,
     required this.onPressed,
-    this.height = AppConstants.buttonHeight,
+    this.height,
   });
 
   @override
@@ -47,8 +47,8 @@ class MyOutlinedButton extends StatelessWidget {
     return OutlinedButton(
       onPressed: onPressed,
       child: SizedBox(
-        width: double.infinity,
-        height: height,
+        width: context.appWidth,
+        height: height ?? context.appHeight * 0.05,
         child: Center(child: BodyText(text: text)),
       ),
     );
@@ -77,7 +77,7 @@ class MyTextButton extends StatelessWidget {
         text: text,
         style: TextStyle(
           color: color,
-          fontSize: AppConstants.bodyMediumSize,
+          fontSize: AppConstants.defaultBodySize,
           fontWeight: FontWeight.w500,
         ),
         children: [
@@ -86,7 +86,7 @@ class MyTextButton extends StatelessWidget {
             style: TextStyle(
               color: buttonColor ?? Theme.of(context).colorScheme.primary,
               fontWeight: FontWeight.bold,
-              fontSize: AppConstants.bodyLargeSize,
+              fontSize: AppConstants.largeBodySize,
             ),
             recognizer: TapGestureRecognizer()..onTap = onPressed,
           ),

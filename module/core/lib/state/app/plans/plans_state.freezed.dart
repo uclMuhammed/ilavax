@@ -24,6 +24,8 @@ PlansState _$PlansStateFromJson(Map<String, dynamic> json) {
       return _Create.fromJson(json);
     case 'update':
       return _Update.fromJson(json);
+    case 'managePlanUser':
+      return _ManagePlanUser.fromJson(json);
     case 'delete':
       return _Delete.fromJson(json);
     case 'initial':
@@ -41,7 +43,7 @@ mixin _$PlansState {
   @JsonKey(includeFromJson: false, includeToJson: false)
   FirebaseException? get isError => throw _privateConstructorUsedError;
   bool get isSuccess => throw _privateConstructorUsedError;
-  List<Plans> get data => throw _privateConstructorUsedError;
+  dynamic get data => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function(
@@ -49,42 +51,49 @@ mixin _$PlansState {
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)
+            dynamic data)
         get,
     required TResult Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)
+            dynamic data)
         getById,
     required TResult Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)
+            dynamic data)
         create,
     required TResult Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)
+            dynamic data)
         update,
     required TResult Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)
+            dynamic data)
+        managePlanUser,
+    required TResult Function(
+            bool isLoading,
+            @JsonKey(includeFromJson: false, includeToJson: false)
+            FirebaseException? isError,
+            bool isSuccess,
+            dynamic data)
         delete,
     required TResult Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)
+            dynamic data)
         initial,
   }) =>
       throw _privateConstructorUsedError;
@@ -95,42 +104,49 @@ mixin _$PlansState {
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
         get,
     TResult? Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
         getById,
     TResult? Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
         create,
     TResult? Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
         update,
     TResult? Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
+        managePlanUser,
+    TResult? Function(
+            bool isLoading,
+            @JsonKey(includeFromJson: false, includeToJson: false)
+            FirebaseException? isError,
+            bool isSuccess,
+            dynamic data)?
         delete,
     TResult? Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
         initial,
   }) =>
       throw _privateConstructorUsedError;
@@ -141,42 +157,49 @@ mixin _$PlansState {
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
         get,
     TResult Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
         getById,
     TResult Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
         create,
     TResult Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
         update,
     TResult Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
+        managePlanUser,
+    TResult Function(
+            bool isLoading,
+            @JsonKey(includeFromJson: false, includeToJson: false)
+            FirebaseException? isError,
+            bool isSuccess,
+            dynamic data)?
         delete,
     TResult Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
         initial,
     required TResult orElse(),
   }) =>
@@ -187,6 +210,7 @@ mixin _$PlansState {
     required TResult Function(_GetById value) getById,
     required TResult Function(_Create value) create,
     required TResult Function(_Update value) update,
+    required TResult Function(_ManagePlanUser value) managePlanUser,
     required TResult Function(_Delete value) delete,
     required TResult Function(initial value) initial,
   }) =>
@@ -197,6 +221,7 @@ mixin _$PlansState {
     TResult? Function(_GetById value)? getById,
     TResult? Function(_Create value)? create,
     TResult? Function(_Update value)? update,
+    TResult? Function(_ManagePlanUser value)? managePlanUser,
     TResult? Function(_Delete value)? delete,
     TResult? Function(initial value)? initial,
   }) =>
@@ -207,6 +232,7 @@ mixin _$PlansState {
     TResult Function(_GetById value)? getById,
     TResult Function(_Create value)? create,
     TResult Function(_Update value)? update,
+    TResult Function(_ManagePlanUser value)? managePlanUser,
     TResult Function(_Delete value)? delete,
     TResult Function(initial value)? initial,
     required TResult orElse(),
@@ -234,7 +260,7 @@ abstract class $PlansStateCopyWith<$Res> {
       @JsonKey(includeFromJson: false, includeToJson: false)
       FirebaseException? isError,
       bool isSuccess,
-      List<Plans> data});
+      dynamic data});
 }
 
 /// @nodoc
@@ -255,7 +281,7 @@ class _$PlansStateCopyWithImpl<$Res, $Val extends PlansState>
     Object? isLoading = null,
     Object? isError = freezed,
     Object? isSuccess = null,
-    Object? data = null,
+    Object? data = freezed,
   }) {
     return _then(_value.copyWith(
       isLoading: null == isLoading
@@ -270,10 +296,10 @@ class _$PlansStateCopyWithImpl<$Res, $Val extends PlansState>
           ? _value.isSuccess
           : isSuccess // ignore: cast_nullable_to_non_nullable
               as bool,
-      data: null == data
+      data: freezed == data
           ? _value.data
           : data // ignore: cast_nullable_to_non_nullable
-              as List<Plans>,
+              as dynamic,
     ) as $Val);
   }
 }
@@ -289,7 +315,7 @@ abstract class _$$GetImplCopyWith<$Res> implements $PlansStateCopyWith<$Res> {
       @JsonKey(includeFromJson: false, includeToJson: false)
       FirebaseException? isError,
       bool isSuccess,
-      List<Plans> data});
+      dynamic data});
 }
 
 /// @nodoc
@@ -307,7 +333,7 @@ class __$$GetImplCopyWithImpl<$Res>
     Object? isLoading = null,
     Object? isError = freezed,
     Object? isSuccess = null,
-    Object? data = null,
+    Object? data = freezed,
   }) {
     return _then(_$GetImpl(
       isLoading: null == isLoading
@@ -322,10 +348,10 @@ class __$$GetImplCopyWithImpl<$Res>
           ? _value.isSuccess
           : isSuccess // ignore: cast_nullable_to_non_nullable
               as bool,
-      data: null == data
-          ? _value._data
+      data: freezed == data
+          ? _value.data
           : data // ignore: cast_nullable_to_non_nullable
-              as List<Plans>,
+              as dynamic,
     ));
   }
 }
@@ -337,10 +363,9 @@ class _$GetImpl implements _Get {
       {this.isLoading = false,
       @JsonKey(includeFromJson: false, includeToJson: false) this.isError,
       this.isSuccess = false,
-      final List<Plans> data = const [],
+      this.data = const [],
       final String? $type})
-      : _data = data,
-        $type = $type ?? 'get';
+      : $type = $type ?? 'get';
 
   factory _$GetImpl.fromJson(Map<String, dynamic> json) =>
       _$$GetImplFromJson(json);
@@ -354,14 +379,9 @@ class _$GetImpl implements _Get {
   @override
   @JsonKey()
   final bool isSuccess;
-  final List<Plans> _data;
   @override
   @JsonKey()
-  List<Plans> get data {
-    if (_data is EqualUnmodifiableListView) return _data;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_data);
-  }
+  final dynamic data;
 
   @JsonKey(name: 'runtimeType')
   final String $type;
@@ -381,13 +401,13 @@ class _$GetImpl implements _Get {
             (identical(other.isError, isError) || other.isError == isError) &&
             (identical(other.isSuccess, isSuccess) ||
                 other.isSuccess == isSuccess) &&
-            const DeepCollectionEquality().equals(other._data, _data));
+            const DeepCollectionEquality().equals(other.data, data));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   int get hashCode => Object.hash(runtimeType, isLoading, isError, isSuccess,
-      const DeepCollectionEquality().hash(_data));
+      const DeepCollectionEquality().hash(data));
 
   /// Create a copy of PlansState
   /// with the given fields replaced by the non-null parameter values.
@@ -405,42 +425,49 @@ class _$GetImpl implements _Get {
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)
+            dynamic data)
         get,
     required TResult Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)
+            dynamic data)
         getById,
     required TResult Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)
+            dynamic data)
         create,
     required TResult Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)
+            dynamic data)
         update,
     required TResult Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)
+            dynamic data)
+        managePlanUser,
+    required TResult Function(
+            bool isLoading,
+            @JsonKey(includeFromJson: false, includeToJson: false)
+            FirebaseException? isError,
+            bool isSuccess,
+            dynamic data)
         delete,
     required TResult Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)
+            dynamic data)
         initial,
   }) {
     return get(isLoading, isError, isSuccess, data);
@@ -454,42 +481,49 @@ class _$GetImpl implements _Get {
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
         get,
     TResult? Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
         getById,
     TResult? Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
         create,
     TResult? Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
         update,
     TResult? Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
+        managePlanUser,
+    TResult? Function(
+            bool isLoading,
+            @JsonKey(includeFromJson: false, includeToJson: false)
+            FirebaseException? isError,
+            bool isSuccess,
+            dynamic data)?
         delete,
     TResult? Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
         initial,
   }) {
     return get?.call(isLoading, isError, isSuccess, data);
@@ -503,42 +537,49 @@ class _$GetImpl implements _Get {
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
         get,
     TResult Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
         getById,
     TResult Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
         create,
     TResult Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
         update,
     TResult Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
+        managePlanUser,
+    TResult Function(
+            bool isLoading,
+            @JsonKey(includeFromJson: false, includeToJson: false)
+            FirebaseException? isError,
+            bool isSuccess,
+            dynamic data)?
         delete,
     TResult Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
         initial,
     required TResult orElse(),
   }) {
@@ -555,6 +596,7 @@ class _$GetImpl implements _Get {
     required TResult Function(_GetById value) getById,
     required TResult Function(_Create value) create,
     required TResult Function(_Update value) update,
+    required TResult Function(_ManagePlanUser value) managePlanUser,
     required TResult Function(_Delete value) delete,
     required TResult Function(initial value) initial,
   }) {
@@ -568,6 +610,7 @@ class _$GetImpl implements _Get {
     TResult? Function(_GetById value)? getById,
     TResult? Function(_Create value)? create,
     TResult? Function(_Update value)? update,
+    TResult? Function(_ManagePlanUser value)? managePlanUser,
     TResult? Function(_Delete value)? delete,
     TResult? Function(initial value)? initial,
   }) {
@@ -581,6 +624,7 @@ class _$GetImpl implements _Get {
     TResult Function(_GetById value)? getById,
     TResult Function(_Create value)? create,
     TResult Function(_Update value)? update,
+    TResult Function(_ManagePlanUser value)? managePlanUser,
     TResult Function(_Delete value)? delete,
     TResult Function(initial value)? initial,
     required TResult orElse(),
@@ -605,7 +649,7 @@ abstract class _Get implements PlansState {
       @JsonKey(includeFromJson: false, includeToJson: false)
       final FirebaseException? isError,
       final bool isSuccess,
-      final List<Plans> data}) = _$GetImpl;
+      final dynamic data}) = _$GetImpl;
 
   factory _Get.fromJson(Map<String, dynamic> json) = _$GetImpl.fromJson;
 
@@ -617,7 +661,7 @@ abstract class _Get implements PlansState {
   @override
   bool get isSuccess;
   @override
-  List<Plans> get data;
+  dynamic get data;
 
   /// Create a copy of PlansState
   /// with the given fields replaced by the non-null parameter values.
@@ -640,7 +684,7 @@ abstract class _$$GetByIdImplCopyWith<$Res>
       @JsonKey(includeFromJson: false, includeToJson: false)
       FirebaseException? isError,
       bool isSuccess,
-      List<Plans> data});
+      dynamic data});
 }
 
 /// @nodoc
@@ -659,7 +703,7 @@ class __$$GetByIdImplCopyWithImpl<$Res>
     Object? isLoading = null,
     Object? isError = freezed,
     Object? isSuccess = null,
-    Object? data = null,
+    Object? data = freezed,
   }) {
     return _then(_$GetByIdImpl(
       isLoading: null == isLoading
@@ -674,10 +718,10 @@ class __$$GetByIdImplCopyWithImpl<$Res>
           ? _value.isSuccess
           : isSuccess // ignore: cast_nullable_to_non_nullable
               as bool,
-      data: null == data
-          ? _value._data
+      data: freezed == data
+          ? _value.data
           : data // ignore: cast_nullable_to_non_nullable
-              as List<Plans>,
+              as dynamic,
     ));
   }
 }
@@ -689,10 +733,9 @@ class _$GetByIdImpl implements _GetById {
       {this.isLoading = false,
       @JsonKey(includeFromJson: false, includeToJson: false) this.isError,
       this.isSuccess = false,
-      final List<Plans> data = const [],
+      this.data = const [],
       final String? $type})
-      : _data = data,
-        $type = $type ?? 'getById';
+      : $type = $type ?? 'getById';
 
   factory _$GetByIdImpl.fromJson(Map<String, dynamic> json) =>
       _$$GetByIdImplFromJson(json);
@@ -706,14 +749,9 @@ class _$GetByIdImpl implements _GetById {
   @override
   @JsonKey()
   final bool isSuccess;
-  final List<Plans> _data;
   @override
   @JsonKey()
-  List<Plans> get data {
-    if (_data is EqualUnmodifiableListView) return _data;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_data);
-  }
+  final dynamic data;
 
   @JsonKey(name: 'runtimeType')
   final String $type;
@@ -733,13 +771,13 @@ class _$GetByIdImpl implements _GetById {
             (identical(other.isError, isError) || other.isError == isError) &&
             (identical(other.isSuccess, isSuccess) ||
                 other.isSuccess == isSuccess) &&
-            const DeepCollectionEquality().equals(other._data, _data));
+            const DeepCollectionEquality().equals(other.data, data));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   int get hashCode => Object.hash(runtimeType, isLoading, isError, isSuccess,
-      const DeepCollectionEquality().hash(_data));
+      const DeepCollectionEquality().hash(data));
 
   /// Create a copy of PlansState
   /// with the given fields replaced by the non-null parameter values.
@@ -757,42 +795,49 @@ class _$GetByIdImpl implements _GetById {
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)
+            dynamic data)
         get,
     required TResult Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)
+            dynamic data)
         getById,
     required TResult Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)
+            dynamic data)
         create,
     required TResult Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)
+            dynamic data)
         update,
     required TResult Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)
+            dynamic data)
+        managePlanUser,
+    required TResult Function(
+            bool isLoading,
+            @JsonKey(includeFromJson: false, includeToJson: false)
+            FirebaseException? isError,
+            bool isSuccess,
+            dynamic data)
         delete,
     required TResult Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)
+            dynamic data)
         initial,
   }) {
     return getById(isLoading, isError, isSuccess, data);
@@ -806,42 +851,49 @@ class _$GetByIdImpl implements _GetById {
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
         get,
     TResult? Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
         getById,
     TResult? Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
         create,
     TResult? Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
         update,
     TResult? Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
+        managePlanUser,
+    TResult? Function(
+            bool isLoading,
+            @JsonKey(includeFromJson: false, includeToJson: false)
+            FirebaseException? isError,
+            bool isSuccess,
+            dynamic data)?
         delete,
     TResult? Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
         initial,
   }) {
     return getById?.call(isLoading, isError, isSuccess, data);
@@ -855,42 +907,49 @@ class _$GetByIdImpl implements _GetById {
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
         get,
     TResult Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
         getById,
     TResult Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
         create,
     TResult Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
         update,
     TResult Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
+        managePlanUser,
+    TResult Function(
+            bool isLoading,
+            @JsonKey(includeFromJson: false, includeToJson: false)
+            FirebaseException? isError,
+            bool isSuccess,
+            dynamic data)?
         delete,
     TResult Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
         initial,
     required TResult orElse(),
   }) {
@@ -907,6 +966,7 @@ class _$GetByIdImpl implements _GetById {
     required TResult Function(_GetById value) getById,
     required TResult Function(_Create value) create,
     required TResult Function(_Update value) update,
+    required TResult Function(_ManagePlanUser value) managePlanUser,
     required TResult Function(_Delete value) delete,
     required TResult Function(initial value) initial,
   }) {
@@ -920,6 +980,7 @@ class _$GetByIdImpl implements _GetById {
     TResult? Function(_GetById value)? getById,
     TResult? Function(_Create value)? create,
     TResult? Function(_Update value)? update,
+    TResult? Function(_ManagePlanUser value)? managePlanUser,
     TResult? Function(_Delete value)? delete,
     TResult? Function(initial value)? initial,
   }) {
@@ -933,6 +994,7 @@ class _$GetByIdImpl implements _GetById {
     TResult Function(_GetById value)? getById,
     TResult Function(_Create value)? create,
     TResult Function(_Update value)? update,
+    TResult Function(_ManagePlanUser value)? managePlanUser,
     TResult Function(_Delete value)? delete,
     TResult Function(initial value)? initial,
     required TResult orElse(),
@@ -957,7 +1019,7 @@ abstract class _GetById implements PlansState {
       @JsonKey(includeFromJson: false, includeToJson: false)
       final FirebaseException? isError,
       final bool isSuccess,
-      final List<Plans> data}) = _$GetByIdImpl;
+      final dynamic data}) = _$GetByIdImpl;
 
   factory _GetById.fromJson(Map<String, dynamic> json) = _$GetByIdImpl.fromJson;
 
@@ -969,7 +1031,7 @@ abstract class _GetById implements PlansState {
   @override
   bool get isSuccess;
   @override
-  List<Plans> get data;
+  dynamic get data;
 
   /// Create a copy of PlansState
   /// with the given fields replaced by the non-null parameter values.
@@ -992,7 +1054,7 @@ abstract class _$$CreateImplCopyWith<$Res>
       @JsonKey(includeFromJson: false, includeToJson: false)
       FirebaseException? isError,
       bool isSuccess,
-      List<Plans> data});
+      dynamic data});
 }
 
 /// @nodoc
@@ -1011,7 +1073,7 @@ class __$$CreateImplCopyWithImpl<$Res>
     Object? isLoading = null,
     Object? isError = freezed,
     Object? isSuccess = null,
-    Object? data = null,
+    Object? data = freezed,
   }) {
     return _then(_$CreateImpl(
       isLoading: null == isLoading
@@ -1026,10 +1088,10 @@ class __$$CreateImplCopyWithImpl<$Res>
           ? _value.isSuccess
           : isSuccess // ignore: cast_nullable_to_non_nullable
               as bool,
-      data: null == data
-          ? _value._data
+      data: freezed == data
+          ? _value.data
           : data // ignore: cast_nullable_to_non_nullable
-              as List<Plans>,
+              as dynamic,
     ));
   }
 }
@@ -1041,10 +1103,9 @@ class _$CreateImpl implements _Create {
       {this.isLoading = false,
       @JsonKey(includeFromJson: false, includeToJson: false) this.isError,
       this.isSuccess = false,
-      final List<Plans> data = const [],
+      this.data = const [],
       final String? $type})
-      : _data = data,
-        $type = $type ?? 'create';
+      : $type = $type ?? 'create';
 
   factory _$CreateImpl.fromJson(Map<String, dynamic> json) =>
       _$$CreateImplFromJson(json);
@@ -1058,14 +1119,9 @@ class _$CreateImpl implements _Create {
   @override
   @JsonKey()
   final bool isSuccess;
-  final List<Plans> _data;
   @override
   @JsonKey()
-  List<Plans> get data {
-    if (_data is EqualUnmodifiableListView) return _data;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_data);
-  }
+  final dynamic data;
 
   @JsonKey(name: 'runtimeType')
   final String $type;
@@ -1085,13 +1141,13 @@ class _$CreateImpl implements _Create {
             (identical(other.isError, isError) || other.isError == isError) &&
             (identical(other.isSuccess, isSuccess) ||
                 other.isSuccess == isSuccess) &&
-            const DeepCollectionEquality().equals(other._data, _data));
+            const DeepCollectionEquality().equals(other.data, data));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   int get hashCode => Object.hash(runtimeType, isLoading, isError, isSuccess,
-      const DeepCollectionEquality().hash(_data));
+      const DeepCollectionEquality().hash(data));
 
   /// Create a copy of PlansState
   /// with the given fields replaced by the non-null parameter values.
@@ -1109,42 +1165,49 @@ class _$CreateImpl implements _Create {
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)
+            dynamic data)
         get,
     required TResult Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)
+            dynamic data)
         getById,
     required TResult Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)
+            dynamic data)
         create,
     required TResult Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)
+            dynamic data)
         update,
     required TResult Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)
+            dynamic data)
+        managePlanUser,
+    required TResult Function(
+            bool isLoading,
+            @JsonKey(includeFromJson: false, includeToJson: false)
+            FirebaseException? isError,
+            bool isSuccess,
+            dynamic data)
         delete,
     required TResult Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)
+            dynamic data)
         initial,
   }) {
     return create(isLoading, isError, isSuccess, data);
@@ -1158,42 +1221,49 @@ class _$CreateImpl implements _Create {
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
         get,
     TResult? Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
         getById,
     TResult? Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
         create,
     TResult? Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
         update,
     TResult? Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
+        managePlanUser,
+    TResult? Function(
+            bool isLoading,
+            @JsonKey(includeFromJson: false, includeToJson: false)
+            FirebaseException? isError,
+            bool isSuccess,
+            dynamic data)?
         delete,
     TResult? Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
         initial,
   }) {
     return create?.call(isLoading, isError, isSuccess, data);
@@ -1207,42 +1277,49 @@ class _$CreateImpl implements _Create {
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
         get,
     TResult Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
         getById,
     TResult Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
         create,
     TResult Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
         update,
     TResult Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
+        managePlanUser,
+    TResult Function(
+            bool isLoading,
+            @JsonKey(includeFromJson: false, includeToJson: false)
+            FirebaseException? isError,
+            bool isSuccess,
+            dynamic data)?
         delete,
     TResult Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
         initial,
     required TResult orElse(),
   }) {
@@ -1259,6 +1336,7 @@ class _$CreateImpl implements _Create {
     required TResult Function(_GetById value) getById,
     required TResult Function(_Create value) create,
     required TResult Function(_Update value) update,
+    required TResult Function(_ManagePlanUser value) managePlanUser,
     required TResult Function(_Delete value) delete,
     required TResult Function(initial value) initial,
   }) {
@@ -1272,6 +1350,7 @@ class _$CreateImpl implements _Create {
     TResult? Function(_GetById value)? getById,
     TResult? Function(_Create value)? create,
     TResult? Function(_Update value)? update,
+    TResult? Function(_ManagePlanUser value)? managePlanUser,
     TResult? Function(_Delete value)? delete,
     TResult? Function(initial value)? initial,
   }) {
@@ -1285,6 +1364,7 @@ class _$CreateImpl implements _Create {
     TResult Function(_GetById value)? getById,
     TResult Function(_Create value)? create,
     TResult Function(_Update value)? update,
+    TResult Function(_ManagePlanUser value)? managePlanUser,
     TResult Function(_Delete value)? delete,
     TResult Function(initial value)? initial,
     required TResult orElse(),
@@ -1309,7 +1389,7 @@ abstract class _Create implements PlansState {
       @JsonKey(includeFromJson: false, includeToJson: false)
       final FirebaseException? isError,
       final bool isSuccess,
-      final List<Plans> data}) = _$CreateImpl;
+      final dynamic data}) = _$CreateImpl;
 
   factory _Create.fromJson(Map<String, dynamic> json) = _$CreateImpl.fromJson;
 
@@ -1321,7 +1401,7 @@ abstract class _Create implements PlansState {
   @override
   bool get isSuccess;
   @override
-  List<Plans> get data;
+  dynamic get data;
 
   /// Create a copy of PlansState
   /// with the given fields replaced by the non-null parameter values.
@@ -1344,7 +1424,7 @@ abstract class _$$UpdateImplCopyWith<$Res>
       @JsonKey(includeFromJson: false, includeToJson: false)
       FirebaseException? isError,
       bool isSuccess,
-      List<Plans> data});
+      dynamic data});
 }
 
 /// @nodoc
@@ -1363,7 +1443,7 @@ class __$$UpdateImplCopyWithImpl<$Res>
     Object? isLoading = null,
     Object? isError = freezed,
     Object? isSuccess = null,
-    Object? data = null,
+    Object? data = freezed,
   }) {
     return _then(_$UpdateImpl(
       isLoading: null == isLoading
@@ -1378,10 +1458,10 @@ class __$$UpdateImplCopyWithImpl<$Res>
           ? _value.isSuccess
           : isSuccess // ignore: cast_nullable_to_non_nullable
               as bool,
-      data: null == data
-          ? _value._data
+      data: freezed == data
+          ? _value.data
           : data // ignore: cast_nullable_to_non_nullable
-              as List<Plans>,
+              as dynamic,
     ));
   }
 }
@@ -1393,10 +1473,9 @@ class _$UpdateImpl implements _Update {
       {this.isLoading = false,
       @JsonKey(includeFromJson: false, includeToJson: false) this.isError,
       this.isSuccess = false,
-      final List<Plans> data = const [],
+      this.data = const [],
       final String? $type})
-      : _data = data,
-        $type = $type ?? 'update';
+      : $type = $type ?? 'update';
 
   factory _$UpdateImpl.fromJson(Map<String, dynamic> json) =>
       _$$UpdateImplFromJson(json);
@@ -1410,14 +1489,9 @@ class _$UpdateImpl implements _Update {
   @override
   @JsonKey()
   final bool isSuccess;
-  final List<Plans> _data;
   @override
   @JsonKey()
-  List<Plans> get data {
-    if (_data is EqualUnmodifiableListView) return _data;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_data);
-  }
+  final dynamic data;
 
   @JsonKey(name: 'runtimeType')
   final String $type;
@@ -1437,13 +1511,13 @@ class _$UpdateImpl implements _Update {
             (identical(other.isError, isError) || other.isError == isError) &&
             (identical(other.isSuccess, isSuccess) ||
                 other.isSuccess == isSuccess) &&
-            const DeepCollectionEquality().equals(other._data, _data));
+            const DeepCollectionEquality().equals(other.data, data));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   int get hashCode => Object.hash(runtimeType, isLoading, isError, isSuccess,
-      const DeepCollectionEquality().hash(_data));
+      const DeepCollectionEquality().hash(data));
 
   /// Create a copy of PlansState
   /// with the given fields replaced by the non-null parameter values.
@@ -1461,42 +1535,49 @@ class _$UpdateImpl implements _Update {
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)
+            dynamic data)
         get,
     required TResult Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)
+            dynamic data)
         getById,
     required TResult Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)
+            dynamic data)
         create,
     required TResult Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)
+            dynamic data)
         update,
     required TResult Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)
+            dynamic data)
+        managePlanUser,
+    required TResult Function(
+            bool isLoading,
+            @JsonKey(includeFromJson: false, includeToJson: false)
+            FirebaseException? isError,
+            bool isSuccess,
+            dynamic data)
         delete,
     required TResult Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)
+            dynamic data)
         initial,
   }) {
     return update(isLoading, isError, isSuccess, data);
@@ -1510,42 +1591,49 @@ class _$UpdateImpl implements _Update {
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
         get,
     TResult? Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
         getById,
     TResult? Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
         create,
     TResult? Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
         update,
     TResult? Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
+        managePlanUser,
+    TResult? Function(
+            bool isLoading,
+            @JsonKey(includeFromJson: false, includeToJson: false)
+            FirebaseException? isError,
+            bool isSuccess,
+            dynamic data)?
         delete,
     TResult? Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
         initial,
   }) {
     return update?.call(isLoading, isError, isSuccess, data);
@@ -1559,42 +1647,49 @@ class _$UpdateImpl implements _Update {
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
         get,
     TResult Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
         getById,
     TResult Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
         create,
     TResult Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
         update,
     TResult Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
+        managePlanUser,
+    TResult Function(
+            bool isLoading,
+            @JsonKey(includeFromJson: false, includeToJson: false)
+            FirebaseException? isError,
+            bool isSuccess,
+            dynamic data)?
         delete,
     TResult Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
         initial,
     required TResult orElse(),
   }) {
@@ -1611,6 +1706,7 @@ class _$UpdateImpl implements _Update {
     required TResult Function(_GetById value) getById,
     required TResult Function(_Create value) create,
     required TResult Function(_Update value) update,
+    required TResult Function(_ManagePlanUser value) managePlanUser,
     required TResult Function(_Delete value) delete,
     required TResult Function(initial value) initial,
   }) {
@@ -1624,6 +1720,7 @@ class _$UpdateImpl implements _Update {
     TResult? Function(_GetById value)? getById,
     TResult? Function(_Create value)? create,
     TResult? Function(_Update value)? update,
+    TResult? Function(_ManagePlanUser value)? managePlanUser,
     TResult? Function(_Delete value)? delete,
     TResult? Function(initial value)? initial,
   }) {
@@ -1637,6 +1734,7 @@ class _$UpdateImpl implements _Update {
     TResult Function(_GetById value)? getById,
     TResult Function(_Create value)? create,
     TResult Function(_Update value)? update,
+    TResult Function(_ManagePlanUser value)? managePlanUser,
     TResult Function(_Delete value)? delete,
     TResult Function(initial value)? initial,
     required TResult orElse(),
@@ -1661,7 +1759,7 @@ abstract class _Update implements PlansState {
       @JsonKey(includeFromJson: false, includeToJson: false)
       final FirebaseException? isError,
       final bool isSuccess,
-      final List<Plans> data}) = _$UpdateImpl;
+      final dynamic data}) = _$UpdateImpl;
 
   factory _Update.fromJson(Map<String, dynamic> json) = _$UpdateImpl.fromJson;
 
@@ -1673,13 +1771,385 @@ abstract class _Update implements PlansState {
   @override
   bool get isSuccess;
   @override
-  List<Plans> get data;
+  dynamic get data;
 
   /// Create a copy of PlansState
   /// with the given fields replaced by the non-null parameter values.
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
   _$$UpdateImplCopyWith<_$UpdateImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$ManagePlanUserImplCopyWith<$Res>
+    implements $PlansStateCopyWith<$Res> {
+  factory _$$ManagePlanUserImplCopyWith(_$ManagePlanUserImpl value,
+          $Res Function(_$ManagePlanUserImpl) then) =
+      __$$ManagePlanUserImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call(
+      {bool isLoading,
+      @JsonKey(includeFromJson: false, includeToJson: false)
+      FirebaseException? isError,
+      bool isSuccess,
+      dynamic data});
+}
+
+/// @nodoc
+class __$$ManagePlanUserImplCopyWithImpl<$Res>
+    extends _$PlansStateCopyWithImpl<$Res, _$ManagePlanUserImpl>
+    implements _$$ManagePlanUserImplCopyWith<$Res> {
+  __$$ManagePlanUserImplCopyWithImpl(
+      _$ManagePlanUserImpl _value, $Res Function(_$ManagePlanUserImpl) _then)
+      : super(_value, _then);
+
+  /// Create a copy of PlansState
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? isLoading = null,
+    Object? isError = freezed,
+    Object? isSuccess = null,
+    Object? data = freezed,
+  }) {
+    return _then(_$ManagePlanUserImpl(
+      isLoading: null == isLoading
+          ? _value.isLoading
+          : isLoading // ignore: cast_nullable_to_non_nullable
+              as bool,
+      isError: freezed == isError
+          ? _value.isError
+          : isError // ignore: cast_nullable_to_non_nullable
+              as FirebaseException?,
+      isSuccess: null == isSuccess
+          ? _value.isSuccess
+          : isSuccess // ignore: cast_nullable_to_non_nullable
+              as bool,
+      data: freezed == data
+          ? _value.data
+          : data // ignore: cast_nullable_to_non_nullable
+              as dynamic,
+    ));
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$ManagePlanUserImpl implements _ManagePlanUser {
+  const _$ManagePlanUserImpl(
+      {this.isLoading = false,
+      @JsonKey(includeFromJson: false, includeToJson: false) this.isError,
+      this.isSuccess = false,
+      this.data = const {},
+      final String? $type})
+      : $type = $type ?? 'managePlanUser';
+
+  factory _$ManagePlanUserImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ManagePlanUserImplFromJson(json);
+
+  @override
+  @JsonKey()
+  final bool isLoading;
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  final FirebaseException? isError;
+  @override
+  @JsonKey()
+  final bool isSuccess;
+  @override
+  @JsonKey()
+  final dynamic data;
+
+  @JsonKey(name: 'runtimeType')
+  final String $type;
+
+  @override
+  String toString() {
+    return 'PlansState.managePlanUser(isLoading: $isLoading, isError: $isError, isSuccess: $isSuccess, data: $data)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ManagePlanUserImpl &&
+            (identical(other.isLoading, isLoading) ||
+                other.isLoading == isLoading) &&
+            (identical(other.isError, isError) || other.isError == isError) &&
+            (identical(other.isSuccess, isSuccess) ||
+                other.isSuccess == isSuccess) &&
+            const DeepCollectionEquality().equals(other.data, data));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, isLoading, isError, isSuccess,
+      const DeepCollectionEquality().hash(data));
+
+  /// Create a copy of PlansState
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ManagePlanUserImplCopyWith<_$ManagePlanUserImpl> get copyWith =>
+      __$$ManagePlanUserImplCopyWithImpl<_$ManagePlanUserImpl>(
+          this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function(
+            bool isLoading,
+            @JsonKey(includeFromJson: false, includeToJson: false)
+            FirebaseException? isError,
+            bool isSuccess,
+            dynamic data)
+        get,
+    required TResult Function(
+            bool isLoading,
+            @JsonKey(includeFromJson: false, includeToJson: false)
+            FirebaseException? isError,
+            bool isSuccess,
+            dynamic data)
+        getById,
+    required TResult Function(
+            bool isLoading,
+            @JsonKey(includeFromJson: false, includeToJson: false)
+            FirebaseException? isError,
+            bool isSuccess,
+            dynamic data)
+        create,
+    required TResult Function(
+            bool isLoading,
+            @JsonKey(includeFromJson: false, includeToJson: false)
+            FirebaseException? isError,
+            bool isSuccess,
+            dynamic data)
+        update,
+    required TResult Function(
+            bool isLoading,
+            @JsonKey(includeFromJson: false, includeToJson: false)
+            FirebaseException? isError,
+            bool isSuccess,
+            dynamic data)
+        managePlanUser,
+    required TResult Function(
+            bool isLoading,
+            @JsonKey(includeFromJson: false, includeToJson: false)
+            FirebaseException? isError,
+            bool isSuccess,
+            dynamic data)
+        delete,
+    required TResult Function(
+            bool isLoading,
+            @JsonKey(includeFromJson: false, includeToJson: false)
+            FirebaseException? isError,
+            bool isSuccess,
+            dynamic data)
+        initial,
+  }) {
+    return managePlanUser(isLoading, isError, isSuccess, data);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function(
+            bool isLoading,
+            @JsonKey(includeFromJson: false, includeToJson: false)
+            FirebaseException? isError,
+            bool isSuccess,
+            dynamic data)?
+        get,
+    TResult? Function(
+            bool isLoading,
+            @JsonKey(includeFromJson: false, includeToJson: false)
+            FirebaseException? isError,
+            bool isSuccess,
+            dynamic data)?
+        getById,
+    TResult? Function(
+            bool isLoading,
+            @JsonKey(includeFromJson: false, includeToJson: false)
+            FirebaseException? isError,
+            bool isSuccess,
+            dynamic data)?
+        create,
+    TResult? Function(
+            bool isLoading,
+            @JsonKey(includeFromJson: false, includeToJson: false)
+            FirebaseException? isError,
+            bool isSuccess,
+            dynamic data)?
+        update,
+    TResult? Function(
+            bool isLoading,
+            @JsonKey(includeFromJson: false, includeToJson: false)
+            FirebaseException? isError,
+            bool isSuccess,
+            dynamic data)?
+        managePlanUser,
+    TResult? Function(
+            bool isLoading,
+            @JsonKey(includeFromJson: false, includeToJson: false)
+            FirebaseException? isError,
+            bool isSuccess,
+            dynamic data)?
+        delete,
+    TResult? Function(
+            bool isLoading,
+            @JsonKey(includeFromJson: false, includeToJson: false)
+            FirebaseException? isError,
+            bool isSuccess,
+            dynamic data)?
+        initial,
+  }) {
+    return managePlanUser?.call(isLoading, isError, isSuccess, data);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function(
+            bool isLoading,
+            @JsonKey(includeFromJson: false, includeToJson: false)
+            FirebaseException? isError,
+            bool isSuccess,
+            dynamic data)?
+        get,
+    TResult Function(
+            bool isLoading,
+            @JsonKey(includeFromJson: false, includeToJson: false)
+            FirebaseException? isError,
+            bool isSuccess,
+            dynamic data)?
+        getById,
+    TResult Function(
+            bool isLoading,
+            @JsonKey(includeFromJson: false, includeToJson: false)
+            FirebaseException? isError,
+            bool isSuccess,
+            dynamic data)?
+        create,
+    TResult Function(
+            bool isLoading,
+            @JsonKey(includeFromJson: false, includeToJson: false)
+            FirebaseException? isError,
+            bool isSuccess,
+            dynamic data)?
+        update,
+    TResult Function(
+            bool isLoading,
+            @JsonKey(includeFromJson: false, includeToJson: false)
+            FirebaseException? isError,
+            bool isSuccess,
+            dynamic data)?
+        managePlanUser,
+    TResult Function(
+            bool isLoading,
+            @JsonKey(includeFromJson: false, includeToJson: false)
+            FirebaseException? isError,
+            bool isSuccess,
+            dynamic data)?
+        delete,
+    TResult Function(
+            bool isLoading,
+            @JsonKey(includeFromJson: false, includeToJson: false)
+            FirebaseException? isError,
+            bool isSuccess,
+            dynamic data)?
+        initial,
+    required TResult orElse(),
+  }) {
+    if (managePlanUser != null) {
+      return managePlanUser(isLoading, isError, isSuccess, data);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_Get value) get,
+    required TResult Function(_GetById value) getById,
+    required TResult Function(_Create value) create,
+    required TResult Function(_Update value) update,
+    required TResult Function(_ManagePlanUser value) managePlanUser,
+    required TResult Function(_Delete value) delete,
+    required TResult Function(initial value) initial,
+  }) {
+    return managePlanUser(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_Get value)? get,
+    TResult? Function(_GetById value)? getById,
+    TResult? Function(_Create value)? create,
+    TResult? Function(_Update value)? update,
+    TResult? Function(_ManagePlanUser value)? managePlanUser,
+    TResult? Function(_Delete value)? delete,
+    TResult? Function(initial value)? initial,
+  }) {
+    return managePlanUser?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_Get value)? get,
+    TResult Function(_GetById value)? getById,
+    TResult Function(_Create value)? create,
+    TResult Function(_Update value)? update,
+    TResult Function(_ManagePlanUser value)? managePlanUser,
+    TResult Function(_Delete value)? delete,
+    TResult Function(initial value)? initial,
+    required TResult orElse(),
+  }) {
+    if (managePlanUser != null) {
+      return managePlanUser(this);
+    }
+    return orElse();
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ManagePlanUserImplToJson(
+      this,
+    );
+  }
+}
+
+abstract class _ManagePlanUser implements PlansState {
+  const factory _ManagePlanUser(
+      {final bool isLoading,
+      @JsonKey(includeFromJson: false, includeToJson: false)
+      final FirebaseException? isError,
+      final bool isSuccess,
+      final dynamic data}) = _$ManagePlanUserImpl;
+
+  factory _ManagePlanUser.fromJson(Map<String, dynamic> json) =
+      _$ManagePlanUserImpl.fromJson;
+
+  @override
+  bool get isLoading;
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  FirebaseException? get isError;
+  @override
+  bool get isSuccess;
+  @override
+  dynamic get data;
+
+  /// Create a copy of PlansState
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ManagePlanUserImplCopyWith<_$ManagePlanUserImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
 
@@ -1696,7 +2166,7 @@ abstract class _$$DeleteImplCopyWith<$Res>
       @JsonKey(includeFromJson: false, includeToJson: false)
       FirebaseException? isError,
       bool isSuccess,
-      List<Plans> data});
+      dynamic data});
 }
 
 /// @nodoc
@@ -1715,7 +2185,7 @@ class __$$DeleteImplCopyWithImpl<$Res>
     Object? isLoading = null,
     Object? isError = freezed,
     Object? isSuccess = null,
-    Object? data = null,
+    Object? data = freezed,
   }) {
     return _then(_$DeleteImpl(
       isLoading: null == isLoading
@@ -1730,10 +2200,10 @@ class __$$DeleteImplCopyWithImpl<$Res>
           ? _value.isSuccess
           : isSuccess // ignore: cast_nullable_to_non_nullable
               as bool,
-      data: null == data
-          ? _value._data
+      data: freezed == data
+          ? _value.data
           : data // ignore: cast_nullable_to_non_nullable
-              as List<Plans>,
+              as dynamic,
     ));
   }
 }
@@ -1745,10 +2215,9 @@ class _$DeleteImpl implements _Delete {
       {this.isLoading = false,
       @JsonKey(includeFromJson: false, includeToJson: false) this.isError,
       this.isSuccess = false,
-      final List<Plans> data = const [],
+      this.data = const [],
       final String? $type})
-      : _data = data,
-        $type = $type ?? 'delete';
+      : $type = $type ?? 'delete';
 
   factory _$DeleteImpl.fromJson(Map<String, dynamic> json) =>
       _$$DeleteImplFromJson(json);
@@ -1762,14 +2231,9 @@ class _$DeleteImpl implements _Delete {
   @override
   @JsonKey()
   final bool isSuccess;
-  final List<Plans> _data;
   @override
   @JsonKey()
-  List<Plans> get data {
-    if (_data is EqualUnmodifiableListView) return _data;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_data);
-  }
+  final dynamic data;
 
   @JsonKey(name: 'runtimeType')
   final String $type;
@@ -1789,13 +2253,13 @@ class _$DeleteImpl implements _Delete {
             (identical(other.isError, isError) || other.isError == isError) &&
             (identical(other.isSuccess, isSuccess) ||
                 other.isSuccess == isSuccess) &&
-            const DeepCollectionEquality().equals(other._data, _data));
+            const DeepCollectionEquality().equals(other.data, data));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   int get hashCode => Object.hash(runtimeType, isLoading, isError, isSuccess,
-      const DeepCollectionEquality().hash(_data));
+      const DeepCollectionEquality().hash(data));
 
   /// Create a copy of PlansState
   /// with the given fields replaced by the non-null parameter values.
@@ -1813,42 +2277,49 @@ class _$DeleteImpl implements _Delete {
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)
+            dynamic data)
         get,
     required TResult Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)
+            dynamic data)
         getById,
     required TResult Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)
+            dynamic data)
         create,
     required TResult Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)
+            dynamic data)
         update,
     required TResult Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)
+            dynamic data)
+        managePlanUser,
+    required TResult Function(
+            bool isLoading,
+            @JsonKey(includeFromJson: false, includeToJson: false)
+            FirebaseException? isError,
+            bool isSuccess,
+            dynamic data)
         delete,
     required TResult Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)
+            dynamic data)
         initial,
   }) {
     return delete(isLoading, isError, isSuccess, data);
@@ -1862,42 +2333,49 @@ class _$DeleteImpl implements _Delete {
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
         get,
     TResult? Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
         getById,
     TResult? Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
         create,
     TResult? Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
         update,
     TResult? Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
+        managePlanUser,
+    TResult? Function(
+            bool isLoading,
+            @JsonKey(includeFromJson: false, includeToJson: false)
+            FirebaseException? isError,
+            bool isSuccess,
+            dynamic data)?
         delete,
     TResult? Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
         initial,
   }) {
     return delete?.call(isLoading, isError, isSuccess, data);
@@ -1911,42 +2389,49 @@ class _$DeleteImpl implements _Delete {
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
         get,
     TResult Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
         getById,
     TResult Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
         create,
     TResult Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
         update,
     TResult Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
+        managePlanUser,
+    TResult Function(
+            bool isLoading,
+            @JsonKey(includeFromJson: false, includeToJson: false)
+            FirebaseException? isError,
+            bool isSuccess,
+            dynamic data)?
         delete,
     TResult Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
         initial,
     required TResult orElse(),
   }) {
@@ -1963,6 +2448,7 @@ class _$DeleteImpl implements _Delete {
     required TResult Function(_GetById value) getById,
     required TResult Function(_Create value) create,
     required TResult Function(_Update value) update,
+    required TResult Function(_ManagePlanUser value) managePlanUser,
     required TResult Function(_Delete value) delete,
     required TResult Function(initial value) initial,
   }) {
@@ -1976,6 +2462,7 @@ class _$DeleteImpl implements _Delete {
     TResult? Function(_GetById value)? getById,
     TResult? Function(_Create value)? create,
     TResult? Function(_Update value)? update,
+    TResult? Function(_ManagePlanUser value)? managePlanUser,
     TResult? Function(_Delete value)? delete,
     TResult? Function(initial value)? initial,
   }) {
@@ -1989,6 +2476,7 @@ class _$DeleteImpl implements _Delete {
     TResult Function(_GetById value)? getById,
     TResult Function(_Create value)? create,
     TResult Function(_Update value)? update,
+    TResult Function(_ManagePlanUser value)? managePlanUser,
     TResult Function(_Delete value)? delete,
     TResult Function(initial value)? initial,
     required TResult orElse(),
@@ -2013,7 +2501,7 @@ abstract class _Delete implements PlansState {
       @JsonKey(includeFromJson: false, includeToJson: false)
       final FirebaseException? isError,
       final bool isSuccess,
-      final List<Plans> data}) = _$DeleteImpl;
+      final dynamic data}) = _$DeleteImpl;
 
   factory _Delete.fromJson(Map<String, dynamic> json) = _$DeleteImpl.fromJson;
 
@@ -2025,7 +2513,7 @@ abstract class _Delete implements PlansState {
   @override
   bool get isSuccess;
   @override
-  List<Plans> get data;
+  dynamic get data;
 
   /// Create a copy of PlansState
   /// with the given fields replaced by the non-null parameter values.
@@ -2048,7 +2536,7 @@ abstract class _$$initialImplCopyWith<$Res>
       @JsonKey(includeFromJson: false, includeToJson: false)
       FirebaseException? isError,
       bool isSuccess,
-      List<Plans> data});
+      dynamic data});
 }
 
 /// @nodoc
@@ -2067,7 +2555,7 @@ class __$$initialImplCopyWithImpl<$Res>
     Object? isLoading = null,
     Object? isError = freezed,
     Object? isSuccess = null,
-    Object? data = null,
+    Object? data = freezed,
   }) {
     return _then(_$initialImpl(
       isLoading: null == isLoading
@@ -2082,10 +2570,10 @@ class __$$initialImplCopyWithImpl<$Res>
           ? _value.isSuccess
           : isSuccess // ignore: cast_nullable_to_non_nullable
               as bool,
-      data: null == data
-          ? _value._data
+      data: freezed == data
+          ? _value.data
           : data // ignore: cast_nullable_to_non_nullable
-              as List<Plans>,
+              as dynamic,
     ));
   }
 }
@@ -2097,10 +2585,9 @@ class _$initialImpl implements initial {
       {this.isLoading = false,
       @JsonKey(includeFromJson: false, includeToJson: false) this.isError,
       this.isSuccess = false,
-      final List<Plans> data = const [],
+      this.data = const [],
       final String? $type})
-      : _data = data,
-        $type = $type ?? 'initial';
+      : $type = $type ?? 'initial';
 
   factory _$initialImpl.fromJson(Map<String, dynamic> json) =>
       _$$initialImplFromJson(json);
@@ -2114,14 +2601,9 @@ class _$initialImpl implements initial {
   @override
   @JsonKey()
   final bool isSuccess;
-  final List<Plans> _data;
   @override
   @JsonKey()
-  List<Plans> get data {
-    if (_data is EqualUnmodifiableListView) return _data;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_data);
-  }
+  final dynamic data;
 
   @JsonKey(name: 'runtimeType')
   final String $type;
@@ -2141,13 +2623,13 @@ class _$initialImpl implements initial {
             (identical(other.isError, isError) || other.isError == isError) &&
             (identical(other.isSuccess, isSuccess) ||
                 other.isSuccess == isSuccess) &&
-            const DeepCollectionEquality().equals(other._data, _data));
+            const DeepCollectionEquality().equals(other.data, data));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   int get hashCode => Object.hash(runtimeType, isLoading, isError, isSuccess,
-      const DeepCollectionEquality().hash(_data));
+      const DeepCollectionEquality().hash(data));
 
   /// Create a copy of PlansState
   /// with the given fields replaced by the non-null parameter values.
@@ -2165,42 +2647,49 @@ class _$initialImpl implements initial {
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)
+            dynamic data)
         get,
     required TResult Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)
+            dynamic data)
         getById,
     required TResult Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)
+            dynamic data)
         create,
     required TResult Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)
+            dynamic data)
         update,
     required TResult Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)
+            dynamic data)
+        managePlanUser,
+    required TResult Function(
+            bool isLoading,
+            @JsonKey(includeFromJson: false, includeToJson: false)
+            FirebaseException? isError,
+            bool isSuccess,
+            dynamic data)
         delete,
     required TResult Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)
+            dynamic data)
         initial,
   }) {
     return initial(isLoading, isError, isSuccess, data);
@@ -2214,42 +2703,49 @@ class _$initialImpl implements initial {
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
         get,
     TResult? Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
         getById,
     TResult? Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
         create,
     TResult? Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
         update,
     TResult? Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
+        managePlanUser,
+    TResult? Function(
+            bool isLoading,
+            @JsonKey(includeFromJson: false, includeToJson: false)
+            FirebaseException? isError,
+            bool isSuccess,
+            dynamic data)?
         delete,
     TResult? Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
         initial,
   }) {
     return initial?.call(isLoading, isError, isSuccess, data);
@@ -2263,42 +2759,49 @@ class _$initialImpl implements initial {
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
         get,
     TResult Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
         getById,
     TResult Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
         create,
     TResult Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
         update,
     TResult Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
+        managePlanUser,
+    TResult Function(
+            bool isLoading,
+            @JsonKey(includeFromJson: false, includeToJson: false)
+            FirebaseException? isError,
+            bool isSuccess,
+            dynamic data)?
         delete,
     TResult Function(
             bool isLoading,
             @JsonKey(includeFromJson: false, includeToJson: false)
             FirebaseException? isError,
             bool isSuccess,
-            List<Plans> data)?
+            dynamic data)?
         initial,
     required TResult orElse(),
   }) {
@@ -2315,6 +2818,7 @@ class _$initialImpl implements initial {
     required TResult Function(_GetById value) getById,
     required TResult Function(_Create value) create,
     required TResult Function(_Update value) update,
+    required TResult Function(_ManagePlanUser value) managePlanUser,
     required TResult Function(_Delete value) delete,
     required TResult Function(initial value) initial,
   }) {
@@ -2328,6 +2832,7 @@ class _$initialImpl implements initial {
     TResult? Function(_GetById value)? getById,
     TResult? Function(_Create value)? create,
     TResult? Function(_Update value)? update,
+    TResult? Function(_ManagePlanUser value)? managePlanUser,
     TResult? Function(_Delete value)? delete,
     TResult? Function(initial value)? initial,
   }) {
@@ -2341,6 +2846,7 @@ class _$initialImpl implements initial {
     TResult Function(_GetById value)? getById,
     TResult Function(_Create value)? create,
     TResult Function(_Update value)? update,
+    TResult Function(_ManagePlanUser value)? managePlanUser,
     TResult Function(_Delete value)? delete,
     TResult Function(initial value)? initial,
     required TResult orElse(),
@@ -2365,7 +2871,7 @@ abstract class initial implements PlansState {
       @JsonKey(includeFromJson: false, includeToJson: false)
       final FirebaseException? isError,
       final bool isSuccess,
-      final List<Plans> data}) = _$initialImpl;
+      final dynamic data}) = _$initialImpl;
 
   factory initial.fromJson(Map<String, dynamic> json) = _$initialImpl.fromJson;
 
@@ -2377,7 +2883,7 @@ abstract class initial implements PlansState {
   @override
   bool get isSuccess;
   @override
-  List<Plans> get data;
+  dynamic get data;
 
   /// Create a copy of PlansState
   /// with the given fields replaced by the non-null parameter values.

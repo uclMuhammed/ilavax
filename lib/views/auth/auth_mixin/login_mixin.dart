@@ -19,17 +19,16 @@ mixin LoginMixin on ConsumerState<Login> {
               ref.read(_isLoading.notifier).state = false;
             } else if (error != null) {
               ref.read(_isLoading.notifier).state = false;
+              showISnackBar(
+                context,
+                message: handleAuthException(error).message.toString(),
+                type: AlertType.error,
+              );
             } else if (user != null) {
               showISnackBar(
                 context,
                 message: 'Hoşgeldiniz, ${user.displayName}',
                 type: AlertType.success,
-              );
-            } else if (error == null) {
-              showISnackBar(
-                context,
-                message: handleAuthException(error!).message.toString(),
-                type: AlertType.error,
               );
             }
           },

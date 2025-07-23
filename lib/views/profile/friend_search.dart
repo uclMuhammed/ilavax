@@ -18,7 +18,7 @@ class _FriendSearchState extends ConsumerState<FriendSearch> with FriendSearchMi
     return Column(
       mainAxisAlignment: MainAxisAlignment.start,
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: AppConstants.defaultPadding,
+      spacing: AppConstants.smallPadding,
       children: [
         const SubHeadingText(text: 'Dost Bulucu'),
         MyTextFomField(

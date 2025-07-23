@@ -18,12 +18,12 @@ class MyFabButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(AppConstants.cardBorderRadius),
+      borderRadius: BorderRadius.circular(AppConstants.defaultBorderRadius),
       child: Container(
         padding: EdgeInsets.all(AppConstants.defaultPadding),
         decoration: BoxDecoration(
             color: Theme.of(context).colorScheme.tertiary,
-            borderRadius: BorderRadius.circular(AppConstants.cardBorderRadius),
+            borderRadius: BorderRadius.circular(AppConstants.defaultBorderRadius),
             boxShadow: [
               BoxShadow(
                 color: Theme.of(context).colorScheme.shadow,
@@ -39,7 +39,7 @@ class MyFabButton extends StatelessWidget {
             BodyText(
               text: text,
               color: Theme.of(context).colorScheme.onTertiary,
-              fontSize: AppConstants.bodyMediumSize,
+              fontSize: AppConstants.defaultBodySize,
               fontWeight: FontWeight.w500,
             ),
             Icon(

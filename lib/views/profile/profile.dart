@@ -3,7 +3,7 @@ import 'dart:io';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:core/index.dart';
-import 'package:theme/alert_system.dart';
+import 'package:flutter/services.dart';
 import 'package:theme/theme.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
@@ -26,119 +26,122 @@ class _ProfileState extends ConsumerState<Profile> with ProfileMixin {
   Widget build(BuildContext context) {
     listenProfileImageState();
     return Scaffold(
-      body: SafeArea(
-        child: CustomScrollView(
-          slivers: [
-            SliverAppBar(
-              title: const SubHeadingText(
-                text: 'PROFİLİM',
-              ),
-              expandedHeight: 200,
-              floating: false,
-              pinned: true,
-              flexibleSpace: FlexibleSpaceBar(
-                titlePadding: const EdgeInsets.all(AppConstants.defaultPadding),
-                background: Column(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    const Spacer(),
-                    _buildProfilePhoto(),
-                  ],
-                ),
-              ),
-              actions: [
-                themeModeButton(context),
-                popupMenu(),
-              ],
+      extendBody: true,
+      extendBodyBehindAppBar: true,
+      body: CustomScrollView(
+        slivers: [
+          SliverAppBar(
+            systemOverlayStyle: Theme.of(context).brightness == Brightness.light
+                ? SystemUiOverlayStyle.dark
+                : SystemUiOverlayStyle.light,
+            title: SubHeadingText(
+              text: 'PROFİLİM',
+              color: context.onSurfaceColor,
             ),
-            SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.all(AppConstants.defaultPadding),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  spacing: AppConstants.defaultPadding,
-                  children: [
-                    if (ref.watch(firebaseAuthProvider).currentUser!.emailVerified == false) ...[
-                      Container(
-                        padding: const EdgeInsets.all(AppConstants.defaultPadding),
-                        decoration: BoxDecoration(
-                          color: AppColors.warning.withAlpha(30),
-                          borderRadius: BorderRadius.circular(AppConstants.defaultBorderRadius),
-                        ),
-                        child: Row(
-                          spacing: AppConstants.defaultPadding / 2,
-                          children: [
-                            const Icon(
-                              Icons.warning,
-                              color: AppColors.warning,
-                            ),
-                            const Flexible(
-                              child: BodyText(text: 'Emailiniz Doğrulanmamış.'),
-                            ),
-                            const Spacer(),
-                            IconButton(
-                              onPressed: () {},
-                              icon: const Icon(Icons.info_outline),
-                            ),
-                          ],
-                        ),
+            expandedHeight: 200,
+            floating: false,
+            pinned: true,
+            flexibleSpace: FlexibleSpaceBar(
+              titlePadding: context.edgeAll(AppConstants.defaultPadding),
+              background: Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Spacer(),
+                  _buildProfilePhoto(),
+                ],
+              ),
+            ),
+            actions: [
+              themeModeButton(context),
+              popupMenu(),
+            ],
+          ),
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: context.edgeAll(AppConstants.defaultPadding),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: AppConstants.defaultPadding,
+                children: [
+                  if (ref.watch(firebaseAuthProvider).currentUser!.emailVerified == false) ...[
+                    Container(
+                      padding: context.edgeAll(AppConstants.defaultPadding),
+                      decoration: BoxDecoration(
+                        color: AppColors.warning.withAlpha(80),
+                        borderRadius: BorderRadius.circular(AppConstants.defaultBorderRadius),
                       ),
-                      MyButton(
-                        height: AppConstants.formButtonHeight,
-                        enabled: !ref.watch(_isEmailVerifyLoading),
-                        onPressed: () {
-                          ref.read(authRepoProvider.notifier).verifyEmail();
-                        },
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          spacing: AppConstants.defaultPadding / 2,
-                          children: [
-                            const BodyText(text: 'Email Doğrula'),
-                            const Icon(Icons.send),
-                            //
-                            if (ref.watch(_time) != 60) BodyText(text: '(${ref.watch(_time)})'),
-                          ],
-                        ),
-                      ),
-                    ],
-                    StreamBuilder(
-                      stream: ref
-                          .read(firebaseFirestoreProvider)
-                          .collection('users')
-                          .doc(ref.watch(userProvider)!.uid)
-                          .snapshots(),
-                      builder: (context, snapshot) {
-                        return Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            BodyText(text: snapshot.data?.data()?['displayName'] ?? 'İsimsiz Kullanıcı'),
-                            BodyText(text: snapshot.data?.data()?['email'] ?? ''),
-                          ],
-                        );
-                      },
-                    ),
-                    const Divider(),
-                    if (ref.watch(firebaseAuthProvider).currentUser!.emailVerified == true) ...[
-                      Row(
+                      child: Row(
+                        spacing: AppConstants.defaultPadding / 2,
                         children: [
-                          const SubHeadingText(text: 'Dostlarım'),
+                          const Icon(
+                            Icons.warning,
+                            color: AppColors.warning,
+                          ),
+                          const DescriptionText(
+                            text: 'Emailiniz Doğrulayınız.',
+                          ),
                           const Spacer(),
                           IconButton(
                             onPressed: () {},
-                            icon: const Icon(Icons.person_add),
+                            icon: const Icon(Icons.info_outline),
                           ),
                         ],
                       ),
-                    ],
+                    ),
+                    MyButton(
+                      enabled: !ref.watch(_isEmailVerifyLoading),
+                      onPressed: () {
+                        ref.read(authRepoProvider.notifier).verifyEmail();
+                      },
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        spacing: AppConstants.defaultPadding / 2,
+                        children: [
+                          const BodyText(text: 'Email Doğrula'),
+                          const Icon(Icons.send),
+                          //
+                          if (ref.watch(_time) != 60) BodyText(text: '(${ref.watch(_time)})'),
+                        ],
+                      ),
+                    ),
                   ],
-                ),
+                  StreamBuilder(
+                    stream: ref
+                        .read(firebaseFirestoreProvider)
+                        .collection('users')
+                        .doc(ref.watch(userProvider)!.uid)
+                        .snapshots(),
+                    builder: (context, snapshot) {
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          BodyText(text: snapshot.data?.data()?['displayName'] ?? 'İsimsiz Kullanıcı'),
+                          BodyText(text: snapshot.data?.data()?['email'] ?? ''),
+                        ],
+                      );
+                    },
+                  ),
+                  const Divider(),
+                  if (ref.watch(firebaseAuthProvider).currentUser!.emailVerified == true) ...[
+                    Row(
+                      children: [
+                        const SubHeadingText(text: 'Dostlarım'),
+                        const Spacer(),
+                        IconButton(
+                          onPressed: () {},
+                          icon: const Icon(Icons.person_add),
+                        ),
+                      ],
+                    ),
+                  ],
+                ],
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
@@ -172,23 +175,8 @@ class _ProfileState extends ConsumerState<Profile> with ProfileMixin {
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
                                     BodyText(
-                                      text: '- İsimde sadece harfle kullanılabilir.',
-                                    ),
-                                    BodyText(
-                                      text: '- İsim en az 3 karakter olmalıdır.',
-                                    ),
-                                    BodyText(
-                                      text: '- İsim en fazla 20 karakter olmalıdır.',
-                                    ),
-                                    BodyText(
-                                      text: '- İsimde özel karakter kullanılabilir.',
-                                    ),
-                                    SizedBox(
-                                      height: AppConstants.defaultPadding,
-                                    ),
-                                    BodyText(
                                       text:
-                                          '- Şifre değiştirmek için butona tıkladığınızda size bir mail gönderilecektir.',
+                                          '- İsimde sadece harfle kullanılabilir.\n- İsim en az 3 karakter olmalıdır.\n- İsim en fazla 20 karakter olmalıdır.\n- İsimde özel karakter kullanılabilir.\n\n- Şifre değiştirmek için butona tıkladığınızda size bir mail gönderilecektir.',
                                     ),
                                   ],
                                 ),
@@ -218,6 +206,7 @@ class _ProfileState extends ConsumerState<Profile> with ProfileMixin {
                           icon: Icon(Icons.save, color: Theme.of(context).colorScheme.tertiary),
                         ),
                         validator: (value) => value!.nameValidator(),
+                        onFieldSubmitted: (p0) => _changeNameButton(),
                       ),
                     ),
                     const SizedBox(height: AppConstants.defaultPadding),
@@ -227,8 +216,8 @@ class _ProfileState extends ConsumerState<Profile> with ProfileMixin {
                       ],
                     ),
                     MyButton(
-                      height: AppConstants.formButtonHeight,
-                      width: 200,
+                      height: context.appHeight * 0.05,
+                      width: context.appWidth,
                       onPressed: _sendPasswordResetEmail,
                       child: const BodyText(text: 'Şifre Değiştir'),
                     ),
@@ -256,28 +245,19 @@ class _ProfileState extends ConsumerState<Profile> with ProfileMixin {
             PopupMenuItem(
               child: const BodyText(text: '☀ Açık Tema'),
               onTap: () {
-                ref.read(themeProvider.notifier)
-                  ..setThemeMode(ThemeMode.light)
-                  ..toggleTheme()
-                  ..toggleTheme();
+                ref.read(themeProvider.notifier).setThemeMode(ThemeMode.light);
               },
             ),
             PopupMenuItem(
               child: const BodyText(text: '🌘 Koyu Tema'),
               onTap: () {
-                ref.read(themeProvider.notifier)
-                  ..setThemeMode(ThemeMode.dark)
-                  ..toggleTheme()
-                  ..toggleTheme();
+                ref.read(themeProvider.notifier).setThemeMode(ThemeMode.dark);
               },
             ),
             PopupMenuItem(
               child: const BodyText(text: '📱 Sistem Teması'),
               onTap: () {
-                ref.read(themeProvider.notifier)
-                  ..setThemeMode(ThemeMode.system)
-                  ..toggleTheme()
-                  ..toggleTheme();
+                ref.read(themeProvider.notifier).setThemeMode(ThemeMode.system);
               },
             ),
           ],
@@ -294,7 +274,10 @@ class _ProfileState extends ConsumerState<Profile> with ProfileMixin {
       stream: ref.read(firebaseFirestoreProvider).collection('users').doc(ref.watch(userProvider)!.uid).snapshots(),
       builder: (context, snapshot) {
         if (snapshot.hasError) {
-          return _buildDefaultAvatar();
+          return const CircleAvatar(
+            radius: 65,
+            child: Icon(Icons.person, size: 65),
+          );
         }
 
         if (!snapshot.hasData) {
@@ -359,13 +342,6 @@ class _ProfileState extends ConsumerState<Profile> with ProfileMixin {
           ),
         );
       },
-    );
-  }
-
-  Widget _buildDefaultAvatar() {
-    return const CircleAvatar(
-      radius: 65,
-      child: Icon(Icons.person, size: 65),
     );
   }
 

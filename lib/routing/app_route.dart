@@ -25,7 +25,7 @@ final _key = GlobalKey<NavigatorState>();
 GoRouter router(Ref ref) {
   return GoRouter(
     navigatorKey: _key,
-    initialLocation: Routes.home.path,
+    initialLocation: Routes.home.value,
     refreshListenable: GoRouterRefreshStream(
       ref.read(authRepoProvider.notifier).authStateChanges,
     ),
@@ -34,21 +34,21 @@ GoRouter router(Ref ref) {
         builder: (context, state, child) => AuthShell(child: child),
         routes: [
           GoRoute(
-            path: Routes.login.path,
+            path: Routes.login.value,
             name: Routes.login.name,
             pageBuilder: (context, state) => const NoTransitionPage(
               child: Login(),
             ),
           ),
           GoRoute(
-            path: Routes.register.path,
+            path: Routes.register.value,
             name: Routes.register.name,
             pageBuilder: (context, state) => const NoTransitionPage(
               child: Register(),
             ),
           ),
           GoRoute(
-            path: Routes.forgotPassword.path,
+            path: Routes.forgotPassword.value,
             name: Routes.forgotPassword.name,
             pageBuilder: (context, state) => const NoTransitionPage(
               child: ForgotPass(),
@@ -60,28 +60,28 @@ GoRouter router(Ref ref) {
         builder: (context, state, child) => AppShell(child: child),
         routes: [
           GoRoute(
-            path: Routes.home.path,
+            path: Routes.home.value,
             name: Routes.home.name,
             pageBuilder: (context, state) => const NoTransitionPage(
               child: Home(),
             ),
           ),
           GoRoute(
-            path: Routes.profile.path,
+            path: Routes.profile.value,
             name: Routes.profile.name,
             pageBuilder: (context, state) => const NoTransitionPage(
               child: Profile(),
             ),
           ),
           GoRoute(
-            path: Routes.plansDetail.path,
+            path: Routes.plansDetail.value,
             name: Routes.plansDetail.name,
             pageBuilder: (context, state) => const NoTransitionPage(
               child: PlansDetail(),
             ),
           ),
           GoRoute(
-            path: Routes.testScreen.path,
+            path: Routes.testScreen.value,
             name: Routes.testScreen.name,
             pageBuilder: (context, state) => const NoTransitionPage(
               child: PlanManagementScreen(),
@@ -92,16 +92,16 @@ GoRouter router(Ref ref) {
     ],
     redirect: (context, state) {
       final token = FirebaseAuth.instance.currentUser?.getIdToken();
-      final isAuthPage = state.matchedLocation.startsWith(Routes.login.path) ||
-          state.matchedLocation.startsWith(Routes.register.path) ||
+      final isAuthPage = state.matchedLocation.startsWith(Routes.login.value) ||
+          state.matchedLocation.startsWith(Routes.register.value) ||
           state.matchedLocation.startsWith(
-            Routes.forgotPassword.path,
+            Routes.forgotPassword.value,
           );
       if (token == null && !isAuthPage) {
-        return Routes.login.path;
+        return Routes.login.value;
       }
       if (token != null && isAuthPage) {
-        return Routes.home.path;
+        return Routes.home.value;
       }
       return null;
     },

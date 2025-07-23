@@ -16,6 +16,7 @@ _$UserPlanSummaryImpl _$$UserPlanSummaryImplFromJson(
       planId: json['planId'] as String,
       userIds:
           (json['userIds'] as List<dynamic>).map((e) => e as String).toList(),
+      userPhotoURLs: Map<String, String>.from(json['userPhotoURLs'] as Map),
       owner: json['owner'] as bool,
       writer: json['writer'] as bool,
       reader: json['reader'] as bool,
@@ -37,6 +38,7 @@ Map<String, dynamic> _$$UserPlanSummaryImplToJson(
       'userId': instance.userId,
       'planId': instance.planId,
       'userIds': instance.userIds,
+      'userPhotoURLs': instance.userPhotoURLs,
       'owner': instance.owner,
       'writer': instance.writer,
       'reader': instance.reader,

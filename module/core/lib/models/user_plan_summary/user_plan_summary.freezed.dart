@@ -26,6 +26,7 @@ mixin _$UserPlanSummary {
   String get userId => throw _privateConstructorUsedError;
   String get planId => throw _privateConstructorUsedError;
   List<String> get userIds => throw _privateConstructorUsedError;
+  Map<String, String> get userPhotoURLs => throw _privateConstructorUsedError;
   bool get owner => throw _privateConstructorUsedError;
   bool get writer => throw _privateConstructorUsedError;
   bool get reader => throw _privateConstructorUsedError;
@@ -63,6 +64,7 @@ abstract class $UserPlanSummaryCopyWith<$Res> {
       String userId,
       String planId,
       List<String> userIds,
+      Map<String, String> userPhotoURLs,
       bool owner,
       bool writer,
       bool reader,
@@ -100,6 +102,7 @@ class _$UserPlanSummaryCopyWithImpl<$Res, $Val extends UserPlanSummary>
     Object? userId = null,
     Object? planId = null,
     Object? userIds = null,
+    Object? userPhotoURLs = null,
     Object? owner = null,
     Object? writer = null,
     Object? reader = null,
@@ -136,6 +139,10 @@ class _$UserPlanSummaryCopyWithImpl<$Res, $Val extends UserPlanSummary>
           ? _value.userIds
           : userIds // ignore: cast_nullable_to_non_nullable
               as List<String>,
+      userPhotoURLs: null == userPhotoURLs
+          ? _value.userPhotoURLs
+          : userPhotoURLs // ignore: cast_nullable_to_non_nullable
+              as Map<String, String>,
       owner: null == owner
           ? _value.owner
           : owner // ignore: cast_nullable_to_non_nullable
@@ -195,6 +202,7 @@ abstract class _$$UserPlanSummaryImplCopyWith<$Res>
       String userId,
       String planId,
       List<String> userIds,
+      Map<String, String> userPhotoURLs,
       bool owner,
       bool writer,
       bool reader,
@@ -230,6 +238,7 @@ class __$$UserPlanSummaryImplCopyWithImpl<$Res>
     Object? userId = null,
     Object? planId = null,
     Object? userIds = null,
+    Object? userPhotoURLs = null,
     Object? owner = null,
     Object? writer = null,
     Object? reader = null,
@@ -266,6 +275,10 @@ class __$$UserPlanSummaryImplCopyWithImpl<$Res>
           ? _value._userIds
           : userIds // ignore: cast_nullable_to_non_nullable
               as List<String>,
+      userPhotoURLs: null == userPhotoURLs
+          ? _value._userPhotoURLs
+          : userPhotoURLs // ignore: cast_nullable_to_non_nullable
+              as Map<String, String>,
       owner: null == owner
           ? _value.owner
           : owner // ignore: cast_nullable_to_non_nullable
@@ -320,6 +333,7 @@ class _$UserPlanSummaryImpl implements _UserPlanSummary {
       required this.userId,
       required this.planId,
       required final List<String> userIds,
+      required final Map<String, String> userPhotoURLs,
       required this.owner,
       required this.writer,
       required this.reader,
@@ -334,7 +348,8 @@ class _$UserPlanSummaryImpl implements _UserPlanSummary {
       required this.updatedAt,
       @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
       required this.trashedAt})
-      : _userIds = userIds;
+      : _userIds = userIds,
+        _userPhotoURLs = userPhotoURLs;
 
   factory _$UserPlanSummaryImpl.fromJson(Map<String, dynamic> json) =>
       _$$UserPlanSummaryImplFromJson(json);
@@ -355,6 +370,14 @@ class _$UserPlanSummaryImpl implements _UserPlanSummary {
     if (_userIds is EqualUnmodifiableListView) return _userIds;
     // ignore: implicit_dynamic_type
     return EqualUnmodifiableListView(_userIds);
+  }
+
+  final Map<String, String> _userPhotoURLs;
+  @override
+  Map<String, String> get userPhotoURLs {
+    if (_userPhotoURLs is EqualUnmodifiableMapView) return _userPhotoURLs;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableMapView(_userPhotoURLs);
   }
 
   @override
@@ -383,7 +406,7 @@ class _$UserPlanSummaryImpl implements _UserPlanSummary {
 
   @override
   String toString() {
-    return 'UserPlanSummary(id: $id, title: $title, ownerId: $ownerId, userId: $userId, planId: $planId, userIds: $userIds, owner: $owner, writer: $writer, reader: $reader, pinned: $pinned, archived: $archived, trashed: $trashed, order: $order, createdAt: $createdAt, updatedAt: $updatedAt, trashedAt: $trashedAt)';
+    return 'UserPlanSummary(id: $id, title: $title, ownerId: $ownerId, userId: $userId, planId: $planId, userIds: $userIds, userPhotoURLs: $userPhotoURLs, owner: $owner, writer: $writer, reader: $reader, pinned: $pinned, archived: $archived, trashed: $trashed, order: $order, createdAt: $createdAt, updatedAt: $updatedAt, trashedAt: $trashedAt)';
   }
 
   @override
@@ -397,6 +420,8 @@ class _$UserPlanSummaryImpl implements _UserPlanSummary {
             (identical(other.userId, userId) || other.userId == userId) &&
             (identical(other.planId, planId) || other.planId == planId) &&
             const DeepCollectionEquality().equals(other._userIds, _userIds) &&
+            const DeepCollectionEquality()
+                .equals(other._userPhotoURLs, _userPhotoURLs) &&
             (identical(other.owner, owner) || other.owner == owner) &&
             (identical(other.writer, writer) || other.writer == writer) &&
             (identical(other.reader, reader) || other.reader == reader) &&
@@ -423,6 +448,7 @@ class _$UserPlanSummaryImpl implements _UserPlanSummary {
       userId,
       planId,
       const DeepCollectionEquality().hash(_userIds),
+      const DeepCollectionEquality().hash(_userPhotoURLs),
       owner,
       writer,
       reader,
@@ -459,6 +485,7 @@ abstract class _UserPlanSummary implements UserPlanSummary {
       required final String userId,
       required final String planId,
       required final List<String> userIds,
+      required final Map<String, String> userPhotoURLs,
       required final bool owner,
       required final bool writer,
       required final bool reader,
@@ -489,6 +516,8 @@ abstract class _UserPlanSummary implements UserPlanSummary {
   String get planId;
   @override
   List<String> get userIds;
+  @override
+  Map<String, String> get userPhotoURLs;
   @override
   bool get owner;
   @override

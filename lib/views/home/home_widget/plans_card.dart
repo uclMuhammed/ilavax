@@ -20,18 +20,19 @@ class PlansCard extends ConsumerWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        width: 250,
         decoration: BoxDecoration(
           color: Theme.of(context).colorScheme.surface,
-          borderRadius: BorderRadius.circular(AppConstants.cardBorderRadius),
+          borderRadius: BorderRadius.circular(AppConstants.defaultBorderRadius),
           border: Border.all(
-            color: isSelected ? Theme.of(context).colorScheme.primary : Theme.of(context).colorScheme.outlineVariant,
+            color: isSelected
+                ? Theme.of(context).colorScheme.primary
+                : Theme.of(context).colorScheme.onSurface.withAlpha(150),
             width: isSelected ? 2 : 1,
           ),
           boxShadow: isSelected
               ? [
                   BoxShadow(
-                    color: Theme.of(context).colorScheme.primary.withAlpha(30),
+                    color: Theme.of(context).colorScheme.primary.withAlpha(150),
                     blurRadius: 8,
                     offset: const Offset(0, 2),
                   ),
@@ -63,22 +64,36 @@ class PlansCard extends ConsumerWidget {
                   value: false,
                   onChanged: (value) {},
                 ),
-                Expanded(
-                  child: SubHeadingText(
-                    text: data.title,
-                    overflow: TextOverflow.ellipsis,
-                    maxLines: 1,
-                    textAlign: TextAlign.start,
-                  ),
+                SubHeadingText(
+                  text: data.title,
+                  overflow: TextOverflow.ellipsis,
+                  maxLines: 1,
+                  textAlign: TextAlign.start,
                 ),
               ],
             ),
             const Spacer(),
+            SizedBox(
+              height: AppConstants.defaultPadding * 2,
+              child: Stack(
+                children: List.generate(data.userPhotoURLs.length, (index) {
+                  final url = data.userPhotoURLs.values.toList();
+                  final reversedIndex = data.userPhotoURLs.length - 1 - index;
+                  return Positioned(
+                    left: reversedIndex * (AppConstants.defaultPadding * 1.2),
+                    child: CircleAvatar(
+                      radius: context.appHeight * 0.02,
+                      backgroundImage: NetworkImage(url[reversedIndex]),
+                    ),
+                  );
+                }),
+              ),
+            ),
             Row(
               children: [
                 Icon(
                   Icons.drag_indicator_outlined,
-                  color: Theme.of(context).colorScheme.onSurface.withAlpha(80),
+                  color: Theme.of(context).colorScheme.onSurface.withAlpha(150),
                 ),
                 const Spacer(),
                 BodyText(

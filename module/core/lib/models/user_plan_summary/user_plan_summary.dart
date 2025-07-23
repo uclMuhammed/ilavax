@@ -13,6 +13,7 @@ class UserPlanSummary with _$UserPlanSummary {
     required String userId,
     required String planId,
     required List<String> userIds,
+    required Map<String, String> userPhotoURLs,
     required bool owner,
     required bool writer,
     required bool reader,
@@ -26,6 +27,30 @@ class UserPlanSummary with _$UserPlanSummary {
   }) = _UserPlanSummary;
 
   factory UserPlanSummary.fromJson(Map<String, dynamic> json) => _$UserPlanSummaryFromJson(json);
+}
+
+extension SummaryExtension on UserPlanSummary {
+  Map<String, dynamic> toFirestore() {
+    return {
+      'id': id,
+      'title': title,
+      'ownerId': ownerId,
+      'userId': userId,
+      'planId': planId,
+      'userIds': userIds,
+      'userPhotoURLs': userPhotoURLs,
+      'owener': owner,
+      'writer': writer,
+      'reader': reader,
+      'pinned': pinned,
+      'archived': archived,
+      'trashed': trashed,
+      'order': order,
+      'createdAt': createdAt.toIso8601String(),
+      'updatedAt': updatedAt?.toIso8601String(),
+      'trashedAt': trashedAt?.toIso8601String(),
+    };
+  }
 }
 
 DateTime _dateTimeFromJsonNonNull(dynamic value) {

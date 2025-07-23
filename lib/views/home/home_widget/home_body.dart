@@ -2,17 +2,16 @@ import 'package:core/core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ilavax/views/home/home_widget/plan_section.dart';
-import '../provider/home_provider.dart';
 
 class HomeBody extends ConsumerStatefulWidget {
   final PlanFilter filter;
   final Set<UserPlanSummary> selectedPlans;
-  final bool isSelected;
+  final bool selectionMode;
   const HomeBody({
     super.key,
     required this.selectedPlans,
     required this.filter,
-    required this.isSelected,
+    required this.selectionMode,
   });
 
   @override
@@ -34,7 +33,7 @@ class _HomeBodyState extends ConsumerState<HomeBody> {
             sliver: PlanSection(
               title: ' 📌 Sabit Planlar',
               filter: PlanFilter.pinned,
-              isSelected: widget.isSelected,
+              selectionMode: widget.selectionMode,
               selectedPlans: widget.selectedPlans,
             ),
           ),
@@ -42,7 +41,7 @@ class _HomeBodyState extends ConsumerState<HomeBody> {
             title: ' 📋 Tüm Planlar',
             filter: widget.filter,
             selectedPlans: widget.selectedPlans,
-            isSelected: widget.isSelected,
+            selectionMode: widget.selectionMode,
           ),
         ],
         if (widget.filter == PlanFilter.archived) ...[
@@ -55,7 +54,7 @@ class _HomeBodyState extends ConsumerState<HomeBody> {
             sliver: PlanSection(
               title: ' 📦 Arşivlenmiş Planlar',
               filter: widget.filter,
-              isSelected: widget.isSelected,
+              selectionMode: widget.selectionMode,
               selectedPlans: widget.selectedPlans,
             ),
           ),
@@ -70,7 +69,7 @@ class _HomeBodyState extends ConsumerState<HomeBody> {
             sliver: PlanSection(
               title: ' 🗑️ Silinmiş Planlar',
               filter: widget.filter,
-              isSelected: widget.isSelected,
+              selectionMode: widget.selectionMode,
               selectedPlans: widget.selectedPlans,
             ),
           ),

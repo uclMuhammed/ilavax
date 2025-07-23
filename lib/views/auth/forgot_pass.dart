@@ -2,7 +2,6 @@ import 'dart:async';
 import 'package:core/core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:theme/index.dart';
 import 'package:widget/index.dart';
 
 part 'auth_mixin/forgot_pass_mixin.dart';
@@ -59,7 +58,6 @@ class _ForgotPassState extends ConsumerState<ForgotPass> with ForgotPassMixin {
               ),
               MyButton(
                 onPressed: _resetPassword,
-                height: AppConstants.formButtonHeight,
                 enabled: ref.watch(_isLoading) ? false : true,
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,

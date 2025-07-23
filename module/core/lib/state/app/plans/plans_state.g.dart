@@ -9,10 +9,7 @@ part of 'plans_state.dart';
 _$GetImpl _$$GetImplFromJson(Map<String, dynamic> json) => _$GetImpl(
       isLoading: json['isLoading'] as bool? ?? false,
       isSuccess: json['isSuccess'] as bool? ?? false,
-      data: (json['data'] as List<dynamic>?)
-              ?.map((e) => Plans.fromJson(e as Map<String, dynamic>))
-              .toList() ??
-          const [],
+      data: json['data'] ?? const [],
       $type: json['runtimeType'] as String?,
     );
 
@@ -27,10 +24,7 @@ _$GetByIdImpl _$$GetByIdImplFromJson(Map<String, dynamic> json) =>
     _$GetByIdImpl(
       isLoading: json['isLoading'] as bool? ?? false,
       isSuccess: json['isSuccess'] as bool? ?? false,
-      data: (json['data'] as List<dynamic>?)
-              ?.map((e) => Plans.fromJson(e as Map<String, dynamic>))
-              .toList() ??
-          const [],
+      data: json['data'] ?? const [],
       $type: json['runtimeType'] as String?,
     );
 
@@ -45,10 +39,7 @@ Map<String, dynamic> _$$GetByIdImplToJson(_$GetByIdImpl instance) =>
 _$CreateImpl _$$CreateImplFromJson(Map<String, dynamic> json) => _$CreateImpl(
       isLoading: json['isLoading'] as bool? ?? false,
       isSuccess: json['isSuccess'] as bool? ?? false,
-      data: (json['data'] as List<dynamic>?)
-              ?.map((e) => Plans.fromJson(e as Map<String, dynamic>))
-              .toList() ??
-          const [],
+      data: json['data'] ?? const [],
       $type: json['runtimeType'] as String?,
     );
 
@@ -63,10 +54,7 @@ Map<String, dynamic> _$$CreateImplToJson(_$CreateImpl instance) =>
 _$UpdateImpl _$$UpdateImplFromJson(Map<String, dynamic> json) => _$UpdateImpl(
       isLoading: json['isLoading'] as bool? ?? false,
       isSuccess: json['isSuccess'] as bool? ?? false,
-      data: (json['data'] as List<dynamic>?)
-              ?.map((e) => Plans.fromJson(e as Map<String, dynamic>))
-              .toList() ??
-          const [],
+      data: json['data'] ?? const [],
       $type: json['runtimeType'] as String?,
     );
 
@@ -78,13 +66,27 @@ Map<String, dynamic> _$$UpdateImplToJson(_$UpdateImpl instance) =>
       'runtimeType': instance.$type,
     };
 
+_$ManagePlanUserImpl _$$ManagePlanUserImplFromJson(Map<String, dynamic> json) =>
+    _$ManagePlanUserImpl(
+      isLoading: json['isLoading'] as bool? ?? false,
+      isSuccess: json['isSuccess'] as bool? ?? false,
+      data: json['data'] ?? const {},
+      $type: json['runtimeType'] as String?,
+    );
+
+Map<String, dynamic> _$$ManagePlanUserImplToJson(
+        _$ManagePlanUserImpl instance) =>
+    <String, dynamic>{
+      'isLoading': instance.isLoading,
+      'isSuccess': instance.isSuccess,
+      'data': instance.data,
+      'runtimeType': instance.$type,
+    };
+
 _$DeleteImpl _$$DeleteImplFromJson(Map<String, dynamic> json) => _$DeleteImpl(
       isLoading: json['isLoading'] as bool? ?? false,
       isSuccess: json['isSuccess'] as bool? ?? false,
-      data: (json['data'] as List<dynamic>?)
-              ?.map((e) => Plans.fromJson(e as Map<String, dynamic>))
-              .toList() ??
-          const [],
+      data: json['data'] ?? const [],
       $type: json['runtimeType'] as String?,
     );
 
@@ -100,10 +102,7 @@ _$initialImpl _$$initialImplFromJson(Map<String, dynamic> json) =>
     _$initialImpl(
       isLoading: json['isLoading'] as bool? ?? false,
       isSuccess: json['isSuccess'] as bool? ?? false,
-      data: (json['data'] as List<dynamic>?)
-              ?.map((e) => Plans.fromJson(e as Map<String, dynamic>))
-              .toList() ??
-          const [],
+      data: json['data'] ?? const [],
       $type: json['runtimeType'] as String?,
     );
 

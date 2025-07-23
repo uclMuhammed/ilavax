@@ -9,13 +9,13 @@ import '../provider/home_provider.dart';
 
 class HomeSelectionBar extends ConsumerWidget {
   final Set<UserPlanSummary> selectedPlans;
-  final bool isSelected;
+  final bool selectionMode;
   final List<SelectionBarModel> selectionBarModel;
   final List<SelectionPopupMenuModel> selectionPopupMenuModel;
   const HomeSelectionBar({
     super.key,
     required this.selectedPlans,
-    required this.isSelected,
+    required this.selectionMode,
     required this.selectionBarModel,
     required this.selectionPopupMenuModel,
   });
@@ -27,12 +27,12 @@ class HomeSelectionBar extends ConsumerWidget {
         duration: const Duration(milliseconds: 300),
         curve: Curves.easeInOut,
         alignment: Alignment.topCenter,
-        heightFactor: isSelected ? 1.0 : 0.0,
+        heightFactor: selectionMode ? 1.0 : 0.0,
         child: AnimatedContainer(
           height: MediaQuery.of(context).padding.top + kToolbarHeight,
           duration: const Duration(milliseconds: 300),
           curve: Curves.easeInOut,
-          transform: Matrix4.translationValues(0, isSelected ? 0 : -60, 0),
+          transform: Matrix4.translationValues(0, selectionMode ? 0 : -60, 0),
           decoration: BoxDecoration(
             borderRadius: const BorderRadius.only(
               bottomLeft: Radius.circular(AppConstants.smallPadding),
@@ -56,12 +56,12 @@ class HomeSelectionBar extends ConsumerWidget {
                     },
                     tooltip: 'Seçimi temizle',
                   ).scale(
-                    scale: isSelected ? 1 : 0,
+                    scale: selectionMode ? 1 : 0,
                     curve: Curves.easeInBack,
                     duration: const Duration(milliseconds: 100),
                   ),
                   BodyText(text: selectedPlans.length.toString()).scale(
-                    scale: isSelected ? 1 : 0,
+                    scale: selectionMode ? 1 : 0,
                     curve: Curves.easeInBack,
                     duration: const Duration(milliseconds: 100),
                   ),

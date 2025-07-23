@@ -24,6 +24,7 @@ mixin _$Plans {
   String get title => throw _privateConstructorUsedError;
   String get ownerId => throw _privateConstructorUsedError;
   List<String> get userIds => throw _privateConstructorUsedError;
+  Map<String, String> get userPhotoURLs => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeFromJson)
   DateTime? get createdAt => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
@@ -48,6 +49,7 @@ abstract class $PlansCopyWith<$Res> {
       String title,
       String ownerId,
       List<String> userIds,
+      Map<String, String> userPhotoURLs,
       @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeFromJson)
       DateTime? createdAt,
       @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
@@ -73,6 +75,7 @@ class _$PlansCopyWithImpl<$Res, $Val extends Plans>
     Object? title = null,
     Object? ownerId = null,
     Object? userIds = null,
+    Object? userPhotoURLs = null,
     Object? createdAt = freezed,
     Object? updatedAt = freezed,
   }) {
@@ -93,6 +96,10 @@ class _$PlansCopyWithImpl<$Res, $Val extends Plans>
           ? _value.userIds
           : userIds // ignore: cast_nullable_to_non_nullable
               as List<String>,
+      userPhotoURLs: null == userPhotoURLs
+          ? _value.userPhotoURLs
+          : userPhotoURLs // ignore: cast_nullable_to_non_nullable
+              as Map<String, String>,
       createdAt: freezed == createdAt
           ? _value.createdAt
           : createdAt // ignore: cast_nullable_to_non_nullable
@@ -117,6 +124,7 @@ abstract class _$$PlansImplCopyWith<$Res> implements $PlansCopyWith<$Res> {
       String title,
       String ownerId,
       List<String> userIds,
+      Map<String, String> userPhotoURLs,
       @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeFromJson)
       DateTime? createdAt,
       @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
@@ -140,6 +148,7 @@ class __$$PlansImplCopyWithImpl<$Res>
     Object? title = null,
     Object? ownerId = null,
     Object? userIds = null,
+    Object? userPhotoURLs = null,
     Object? createdAt = freezed,
     Object? updatedAt = freezed,
   }) {
@@ -160,6 +169,10 @@ class __$$PlansImplCopyWithImpl<$Res>
           ? _value._userIds
           : userIds // ignore: cast_nullable_to_non_nullable
               as List<String>,
+      userPhotoURLs: null == userPhotoURLs
+          ? _value._userPhotoURLs
+          : userPhotoURLs // ignore: cast_nullable_to_non_nullable
+              as Map<String, String>,
       createdAt: freezed == createdAt
           ? _value.createdAt
           : createdAt // ignore: cast_nullable_to_non_nullable
@@ -180,11 +193,13 @@ class _$PlansImpl implements _Plans {
       required this.title,
       required this.ownerId,
       required final List<String> userIds,
+      required final Map<String, String> userPhotoURLs,
       @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeFromJson)
       required this.createdAt,
       @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
       required this.updatedAt})
-      : _userIds = userIds;
+      : _userIds = userIds,
+        _userPhotoURLs = userPhotoURLs;
 
   factory _$PlansImpl.fromJson(Map<String, dynamic> json) =>
       _$$PlansImplFromJson(json);
@@ -203,6 +218,14 @@ class _$PlansImpl implements _Plans {
     return EqualUnmodifiableListView(_userIds);
   }
 
+  final Map<String, String> _userPhotoURLs;
+  @override
+  Map<String, String> get userPhotoURLs {
+    if (_userPhotoURLs is EqualUnmodifiableMapView) return _userPhotoURLs;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableMapView(_userPhotoURLs);
+  }
+
   @override
   @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeFromJson)
   final DateTime? createdAt;
@@ -212,7 +235,7 @@ class _$PlansImpl implements _Plans {
 
   @override
   String toString() {
-    return 'Plans(id: $id, title: $title, ownerId: $ownerId, userIds: $userIds, createdAt: $createdAt, updatedAt: $updatedAt)';
+    return 'Plans(id: $id, title: $title, ownerId: $ownerId, userIds: $userIds, userPhotoURLs: $userPhotoURLs, createdAt: $createdAt, updatedAt: $updatedAt)';
   }
 
   @override
@@ -224,6 +247,8 @@ class _$PlansImpl implements _Plans {
             (identical(other.title, title) || other.title == title) &&
             (identical(other.ownerId, ownerId) || other.ownerId == ownerId) &&
             const DeepCollectionEquality().equals(other._userIds, _userIds) &&
+            const DeepCollectionEquality()
+                .equals(other._userPhotoURLs, _userPhotoURLs) &&
             (identical(other.createdAt, createdAt) ||
                 other.createdAt == createdAt) &&
             (identical(other.updatedAt, updatedAt) ||
@@ -232,8 +257,15 @@ class _$PlansImpl implements _Plans {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, id, title, ownerId,
-      const DeepCollectionEquality().hash(_userIds), createdAt, updatedAt);
+  int get hashCode => Object.hash(
+      runtimeType,
+      id,
+      title,
+      ownerId,
+      const DeepCollectionEquality().hash(_userIds),
+      const DeepCollectionEquality().hash(_userPhotoURLs),
+      createdAt,
+      updatedAt);
 
   /// Create a copy of Plans
   /// with the given fields replaced by the non-null parameter values.
@@ -257,6 +289,7 @@ abstract class _Plans implements Plans {
       required final String title,
       required final String ownerId,
       required final List<String> userIds,
+      required final Map<String, String> userPhotoURLs,
       @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeFromJson)
       required final DateTime? createdAt,
       @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
@@ -272,6 +305,8 @@ abstract class _Plans implements Plans {
   String get ownerId;
   @override
   List<String> get userIds;
+  @override
+  Map<String, String> get userPhotoURLs;
   @override
   @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeFromJson)
   DateTime? get createdAt;

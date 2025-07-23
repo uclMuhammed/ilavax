@@ -12,11 +12,11 @@ import 'plans_card.dart';
 
 class PlanSection extends ConsumerStatefulWidget {
   final Set<UserPlanSummary> selectedPlans;
-  final bool isSelected;
+  final bool selectionMode;
   final PlanFilter filter;
   final String title;
   const PlanSection(
-      {super.key, required this.selectedPlans, required this.isSelected, required this.filter, required this.title});
+      {super.key, required this.selectedPlans, required this.selectionMode, required this.filter, required this.title});
 
   @override
   ConsumerState<ConsumerStatefulWidget> createState() => _PlanSectionState();
@@ -38,8 +38,6 @@ class _PlanSectionState extends ConsumerState<PlanSection> {
       );
 
   Widget data(List<UserPlanSummary> plans) {
-    DevLog.debug('plans: $plans', 'PlanSection => ${widget.filter}');
-
     return SliverToBoxAdapter(
       child: SizedBox(
         height: HomeProvider.gridHeight(plans.length, context),
@@ -49,19 +47,19 @@ class _PlanSectionState extends ConsumerState<PlanSection> {
             BodyText(text: widget.title).smallPadding,
             Expanded(
               child: AnimatedReorderableGridView<PlansCard>(
-                physics: const NeverScrollableScrollPhysics(),
                 padding: const EdgeInsets.all(AppConstants.smallPadding),
                 items: plans.map((p) {
                   return PlansCard(
                     key: ValueKey(p.planId),
                     data: p,
-                    isSelected: widget.isSelected,
+                    isSelected: widget.selectionMode,
                     onTap: () {},
                   );
                 }).toList(),
                 itemBuilder: (context, index) {
                   final p = plans[index];
-                  final isSelected = widget.selectedPlans.contains(p);
+                  final isSelected = widget.selectedPlans.where((element) => element.planId == p.planId).isNotEmpty;
+
                   return PlansCard(
                     key: ValueKey(p.planId),
                     data: p,
@@ -70,16 +68,16 @@ class _PlanSectionState extends ConsumerState<PlanSection> {
                       if (ref.watch(HomeProvider.selectedPlansProvider.notifier).state.isNotEmpty) {
                         HomeReorderFunctions.toggleSelection(p, ref);
                       } else {
-                        context.push(Routes.plansDetail.name, extra: p);
+                        context.push(Routes.plansDetail.value, extra: p);
                       }
                     },
                   );
                 },
                 enableSwap: true,
-                sliverGridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                sliverGridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 2,
-                  crossAxisSpacing: 8,
-                  mainAxisSpacing: 8,
+                  crossAxisSpacing: context.appWidth * 0.03,
+                  mainAxisSpacing: context.appWidth * 0.03,
                 ),
                 proxyDecorator: (child, index, animation) {
                   return AnimatedBuilder(
@@ -91,7 +89,7 @@ class _PlanSectionState extends ConsumerState<PlanSection> {
                           scale: 1.05,
                           child: Material(
                             elevation: 10,
-                            borderRadius: BorderRadius.circular(AppConstants.cardBorderRadius),
+                            borderRadius: BorderRadius.circular(AppConstants.largeBorderRadius),
                             child: child,
                           ),
                         ),
@@ -100,14 +98,11 @@ class _PlanSectionState extends ConsumerState<PlanSection> {
                     child: child,
                   );
                 },
-                onReorder: (oldIndex, newIndex) =>
-                    HomeReorderFunctions.handleReorder(plans, oldIndex, newIndex, widget.filter, ref, context),
+                onReorder: (oldIndex, newIndex) => HomeReorderFunctions.handleReorder(plans, oldIndex, newIndex, ref),
                 onReorderStart: (start) {
                   if (ref.watch(HomeProvider.selectedPlansProvider.notifier).state.isEmpty == true) {
                     HomeReorderFunctions.toggleSelection(plans[start], ref);
                   }
-                  var deneme = 2 * math.pow(2, 30);
-                  DevLog.debug('deneme sayısı: $deneme', 'deneme sayısı: $deneme');
                 },
                 isSameItem: (PlansCard a, PlansCard b) => a.key == b.key,
               ),
@@ -120,7 +115,12 @@ class _PlanSectionState extends ConsumerState<PlanSection> {
 
   @override
   Widget build(BuildContext context) {
-    final plans = ref.watch(HomeProvider.plansProvider(widget.filter));
-    return plans.when(data: data, error: error, loading: loading);
+    var asyncPage = ref.watch(plansStreamProvider((filter: widget.filter, pageIndex: 0)));
+
+    return asyncPage.when(
+      data: data,
+      error: error,
+      loading: loading,
+    );
   }
 }

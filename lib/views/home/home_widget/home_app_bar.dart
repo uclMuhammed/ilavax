@@ -61,7 +61,7 @@ class HomeAppBar extends ConsumerWidget {
             ),
             const Spacer(),
             GestureDetector(
-              onTap: () => context.push(Routes.profile.name),
+              onTap: () => context.push(Routes.profile.value),
               child: Container(
                 decoration: const BoxDecoration(
                   shape: BoxShape.circle,

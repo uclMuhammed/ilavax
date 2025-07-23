@@ -27,7 +27,11 @@ class HeadingText extends StatelessWidget {
       textAlign: textAlign,
       maxLines: maxLines,
       overflow: overflow,
-      style: TextStyle().headingTextStyle,
+      style: TextStyle(
+        color: color,
+        fontSize: fontSize,
+        fontWeight: fontWeight,
+      ).headingTextStyle,
     );
   }
 }
@@ -58,7 +62,11 @@ class SubHeadingText extends StatelessWidget {
       overflow: overflow,
       maxLines: maxLines,
       textAlign: textAlign,
-      style: TextStyle().subHeadingTextStyle,
+      style: TextStyle(
+        color: color,
+        fontSize: fontSize,
+        fontWeight: fontWeight,
+      ).subHeadingTextStyle,
     );
   }
 }
@@ -89,7 +97,11 @@ class BodyText extends StatelessWidget {
       textAlign: textAlign,
       maxLines: maxLines,
       overflow: overflow,
-      style: TextStyle().bodyTextStyle,
+      style: TextStyle(
+        color: color,
+        fontSize: fontSize,
+        fontWeight: fontWeight,
+      ).bodyTextStyle,
     );
   }
 }
@@ -120,7 +132,11 @@ class DescriptionText extends StatelessWidget {
       textAlign: textAlign,
       maxLines: maxLines,
       overflow: overflow,
-      style: TextStyle().descriptionTextStyle,
+      style: TextStyle(
+        color: color,
+        fontSize: fontSize,
+        fontWeight: fontWeight,
+      ).descriptionTextStyle,
     );
   }
 }
@@ -128,25 +144,25 @@ class DescriptionText extends StatelessWidget {
 extension TextExtension on TextStyle {
   TextStyle get headingTextStyle => TextStyle(
         color: color,
-        fontSize: fontSize ?? AppConstants.headingLargeSize,
+        fontSize: fontSize ?? AppConstants.largeHeadingSize,
         fontWeight: fontWeight ?? FontWeight.w900,
       );
 
   TextStyle get subHeadingTextStyle => TextStyle(
         color: color,
-        fontSize: AppConstants.headingSmallSize,
+        fontSize: AppConstants.smallHeadingSize,
         fontWeight: FontWeight.w900,
       );
 
   TextStyle get bodyTextStyle => TextStyle(
         color: color,
-        fontSize: fontSize ?? AppConstants.bodyLargeSize,
+        fontSize: fontSize ?? AppConstants.largeBodySize,
         fontWeight: fontWeight ?? FontWeight.w400,
       );
 
   TextStyle get descriptionTextStyle => TextStyle(
         color: color,
-        fontSize: fontSize ?? AppConstants.bodyMediumSize,
+        fontSize: fontSize ?? AppConstants.defaultBodySize,
         fontWeight: fontWeight ?? FontWeight.w400,
       );
 }

@@ -1,6 +1,6 @@
-import 'package:core/utils/constants.dart';
+import 'package:core/core.dart';
 import 'package:flutter/material.dart';
-import 'package:theme/vintage_theme.dart';
+import 'package:theme/index.dart';
 import 'package:widget/my_text.dart';
 
 enum AlertType { error, success, warning, info }
@@ -8,13 +8,13 @@ enum AlertType { error, success, warning, info }
 Color getColor(AlertType type) {
   switch (type) {
     case AlertType.error:
-      return VintageColors.error;
+      return AppColors.error;
     case AlertType.success:
-      return VintageColors.success;
+      return AppColors.success;
     case AlertType.warning:
-      return VintageColors.alert;
+      return AppColors.warning;
     case AlertType.info:
-      return VintageColors.info;
+      return AppColors.info;
   }
 }
 
@@ -52,7 +52,7 @@ class AlertSystem extends StatelessWidget {
 
     return AlertDialog(
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppConstants.cardBorderRadius),
+        borderRadius: BorderRadius.circular(AppConstants.defaultBorderRadius),
       ),
       title: Row(
         children: [
@@ -100,7 +100,7 @@ void showISnackBar(
       backgroundColor: getColor(type),
       behavior: SnackBarBehavior.floating,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppConstants.cardBorderRadius),
+        borderRadius: BorderRadius.circular(AppConstants.defaultBorderRadius),
       ),
     ),
   );

@@ -14,39 +14,45 @@ class App extends ConsumerWidget {
     final GoRouter router = ref.watch(routerProvider);
     final themeMode = ref.watch(themeProvider);
 
-    final ThemeData themeData = Theme.of(context);
-    final Brightness brightness = themeData.brightness;
-    if (brightness == Brightness.light) {
-      SystemChrome.setSystemUIOverlayStyle(
-        const SystemUiOverlayStyle(
-          statusBarColor: Colors.black,
-          statusBarBrightness: Brightness.light,
-          statusBarIconBrightness: Brightness.light,
-          systemNavigationBarColor: Colors.transparent,
-          systemNavigationBarDividerColor: Colors.black,
-          systemNavigationBarIconBrightness: Brightness.light,
-        ),
-      );
-    } else {
-      SystemChrome.setSystemUIOverlayStyle(
-        const SystemUiOverlayStyle(
-          statusBarColor: Colors.black,
-          statusBarBrightness: Brightness.dark,
-          statusBarIconBrightness: Brightness.dark,
-          systemNavigationBarColor: Colors.transparent,
-          systemNavigationBarDividerColor: Colors.white,
-          systemNavigationBarIconBrightness: Brightness.dark,
-        ),
-      );
-    }
+    ref.listen<ThemeMode>(themeProvider, (previous, next) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        final Brightness brightness = WidgetsBinding.instance.window.platformBrightness;
+        if (next == ThemeMode.light || (next == ThemeMode.system && brightness == Brightness.light)) {
+          SystemChrome.setSystemUIOverlayStyle(
+            SystemUiOverlayStyle.light.copyWith(
+              statusBarColor: Colors.transparent,
+              systemNavigationBarColor: Colors.transparent,
+              systemNavigationBarContrastEnforced: false,
+            ),
+          );
+        } else {
+          SystemChrome.setSystemUIOverlayStyle(
+            SystemUiOverlayStyle.dark.copyWith(
+              statusBarColor: Colors.transparent,
+              systemNavigationBarColor: Colors.transparent,
+              systemNavigationBarContrastEnforced: false,
+            ),
+          );
+        }
+      });
+    });
 
-    return MaterialApp.router(
-      debugShowCheckedModeBanner: false,
-      title: AppConstants.appName,
-      theme: AppTheme.lightTheme,
-      darkTheme: AppTheme.darkTheme,
-      themeMode: themeMode,
-      routerConfig: router,
+    return AnimatedSwitcher(
+      duration: AppConstants.longAnimationDuration,
+      child: AnimatedTheme(
+        data: themeMode == ThemeMode.dark ? AppTheme.darkTheme : AppTheme.lightTheme,
+        duration: AppConstants.longAnimationDuration,
+        curve: Curves.easeInOut,
+        child: MaterialApp.router(
+          key: ValueKey(themeMode),
+          debugShowCheckedModeBanner: false,
+          title: AppConstants.appName,
+          theme: AppTheme.lightTheme,
+          darkTheme: AppTheme.darkTheme,
+          themeMode: themeMode,
+          routerConfig: router,
+        ),
+      ),
     );
   }
 }

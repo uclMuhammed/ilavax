@@ -1,9 +1,15 @@
-import 'package:core/utils/constants.dart';
+import 'package:core/core.dart';
 import 'package:flutter/material.dart';
 
 class AppTheme {
   // Light Theme ------------------------------------------------------------
   static final lightTheme = ThemeData(
+    pageTransitionsTheme: const PageTransitionsTheme(
+      builders: {
+        TargetPlatform.android: CupertinoPageTransitionsBuilder(),
+        TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
+      },
+    ),
     visualDensity: VisualDensity.adaptivePlatformDensity,
     brightness: Brightness.light,
     colorScheme: const ColorScheme(
@@ -23,12 +29,12 @@ class AppTheme {
     ),
     textTheme: const TextTheme(
       displayLarge: TextStyle(
-        fontSize: AppConstants.headingLargeSize,
+        fontSize: AppConstants.largeHeadingSize,
         fontWeight: FontWeight.bold,
         color: AppColors.black,
       ),
       bodyLarge: TextStyle(
-        fontSize: AppConstants.bodyLargeSize,
+        fontSize: AppConstants.largeBodySize,
         fontWeight: FontWeight.normal,
         color: AppColors.black,
       ),
@@ -42,7 +48,7 @@ class AppTheme {
         foregroundColor: AppColors.white,
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppConstants.buttonBorderRadius),
+          borderRadius: BorderRadius.circular(AppConstants.defaultBorderRadius),
         ),
       ),
     ),
@@ -64,7 +70,7 @@ class AppTheme {
         side: const BorderSide(color: AppColors.primary),
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppConstants.buttonBorderRadius),
+          borderRadius: BorderRadius.circular(AppConstants.defaultBorderRadius),
         ),
       ),
     ),
@@ -155,7 +161,7 @@ class AppTheme {
       labelStyle: const TextStyle(color: AppColors.black),
       padding: const EdgeInsets.symmetric(horizontal: 8),
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppConstants.chipBorderRadius),
+        borderRadius: BorderRadius.circular(AppConstants.defaultBorderRadius),
       ),
     ),
     // ------------------------------------------------------------------------
@@ -175,16 +181,16 @@ class AppTheme {
     dialogTheme: DialogThemeData(
       backgroundColor: AppColors.white,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppConstants.cardBorderRadius),
+        borderRadius: BorderRadius.circular(AppConstants.defaultBorderRadius),
       ),
       titleTextStyle: const TextStyle(
         color: AppColors.black,
-        fontSize: AppConstants.headingSmallSize,
+        fontSize: AppConstants.defaultHeadingSize,
         fontWeight: FontWeight.bold,
       ),
       contentTextStyle: const TextStyle(
         color: AppColors.black,
-        fontSize: AppConstants.bodyLargeSize,
+        fontSize: AppConstants.largeBodySize,
       ),
     ),
     // ------------------------------------------------------------------------
@@ -194,7 +200,7 @@ class AppTheme {
       color: AppColors.white,
       elevation: 2,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppConstants.cardBorderRadius),
+        borderRadius: BorderRadius.circular(AppConstants.defaultBorderRadius),
       ),
     ),
     // ------------------------------------------------------------------------
@@ -235,6 +241,12 @@ class AppTheme {
 
   // Dark Theme ------------------------------------------------------------
   static final darkTheme = ThemeData(
+    pageTransitionsTheme: const PageTransitionsTheme(
+      builders: {
+        TargetPlatform.android: CupertinoPageTransitionsBuilder(),
+        TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
+      },
+    ),
     visualDensity: VisualDensity.adaptivePlatformDensity,
     brightness: Brightness.dark,
     colorScheme: const ColorScheme(
@@ -256,12 +268,12 @@ class AppTheme {
     // Text Theme -------------------------------------------------------------
     textTheme: const TextTheme(
       displayLarge: TextStyle(
-        fontSize: AppConstants.headingLargeSize,
+        fontSize: AppConstants.largeHeadingSize,
         fontWeight: FontWeight.bold,
         color: Colors.white,
       ),
       bodyLarge: TextStyle(
-        fontSize: AppConstants.bodyLargeSize,
+        fontSize: AppConstants.largeBodySize,
         fontWeight: FontWeight.normal,
         color: Colors.white,
       ),
@@ -275,7 +287,7 @@ class AppTheme {
         foregroundColor: AppColors.black,
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppConstants.buttonBorderRadius),
+          borderRadius: BorderRadius.circular(AppConstants.defaultBorderRadius),
         ),
       ),
     ),
@@ -297,7 +309,7 @@ class AppTheme {
         side: const BorderSide(color: AppColors.secondary),
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppConstants.buttonBorderRadius),
+          borderRadius: BorderRadius.circular(AppConstants.defaultBorderRadius),
         ),
       ),
     ),
@@ -394,7 +406,7 @@ class AppTheme {
       labelStyle: const TextStyle(color: AppColors.white),
       padding: const EdgeInsets.symmetric(horizontal: 8),
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppConstants.chipBorderRadius),
+        borderRadius: BorderRadius.circular(AppConstants.defaultBorderRadius),
       ),
     ),
     // ------------------------------------------------------------------------
@@ -414,16 +426,16 @@ class AppTheme {
     dialogTheme: DialogThemeData(
       backgroundColor: AppColors.grey,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppConstants.cardBorderRadius),
+        borderRadius: BorderRadius.circular(AppConstants.defaultBorderRadius),
       ),
       titleTextStyle: const TextStyle(
         color: AppColors.white,
-        fontSize: AppConstants.headingSmallSize,
+        fontSize: AppConstants.defaultHeadingSize,
         fontWeight: FontWeight.bold,
       ),
       contentTextStyle: const TextStyle(
         color: AppColors.white,
-        fontSize: AppConstants.bodyLargeSize,
+        fontSize: AppConstants.largeBodySize,
       ),
     ),
     // ------------------------------------------------------------------------
@@ -433,7 +445,7 @@ class AppTheme {
       color: AppColors.grey,
       elevation: 2,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppConstants.cardBorderRadius),
+        borderRadius: BorderRadius.circular(AppConstants.defaultBorderRadius),
       ),
     ),
     // ------------------------------------------------------------------------

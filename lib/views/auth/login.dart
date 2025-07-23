@@ -4,7 +4,6 @@ import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:core/core.dart';
-import 'package:theme/index.dart';
 import 'package:widget/index.dart';
 
 part 'auth_mixin/login_mixin.dart';
@@ -81,7 +80,6 @@ class _LoginState extends ConsumerState<Login> with LoginMixin {
                   MyButton(
                     onPressed: _login,
                     enabled: !ref.watch(_isLoading),
-                    height: AppConstants.formButtonHeight,
                     child: ref.watch(_isLoading)
                         ? const CircularProgressIndicator()
                         : const SubHeadingText(
@@ -92,9 +90,8 @@ class _LoginState extends ConsumerState<Login> with LoginMixin {
                   MyOutlinedButton(
                     text: LoginStrings.signUp,
                     onPressed: () => context.push(
-                      Routes.register.path,
+                      Routes.register.value,
                     ),
-                    height: AppConstants.formButtonHeight,
                   ),
                   //
                   const SizedBox(
@@ -104,7 +101,7 @@ class _LoginState extends ConsumerState<Login> with LoginMixin {
                   MyTextButton(
                     buttonText: LoginStrings.forgotPassword,
                     onPressed: () => context.push(
-                      Routes.forgotPassword.path,
+                      Routes.forgotPassword.value,
                     ),
                   ),
                   //
