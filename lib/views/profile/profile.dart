@@ -26,7 +26,6 @@ class _ProfileState extends ConsumerState<Profile> with ProfileMixin {
   Widget build(BuildContext context) {
     listenProfileImageState();
     return Scaffold(
-      extendBody: true,
       extendBodyBehindAppBar: true,
       body: CustomScrollView(
         slivers: [

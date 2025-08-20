@@ -1,7 +1,7 @@
 import 'package:core/core.dart';
 
 class PageData {
-  final Plans note;
+  final PlansModel note;
   final String noteType;
 
   PageData({

@@ -2,7 +2,9 @@ import 'package:core/core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ilavax/views/home/home.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+@riverpod
 class HomeProvider extends Home {
   const HomeProvider({super.key});
 
@@ -10,14 +12,19 @@ class HomeProvider extends Home {
 
   static final selectedPlansProvider = StateProvider<Set<UserPlanSummary>>((ref) => {});
 
-  static double gridHeight(int itemCount, BuildContext context) {
+  static final gridCount = StateProvider<int>((ref) => 2);
+
+  static double gridHeight(int gridCount, int itemCount, BuildContext context) {
     if (itemCount == 0) return 0;
     double itemHeight = MediaQuery.of(context).size.height * 0.22; // Her öğenin yüksekliği
-    const int crossAxisCount = 2;
     const double spacing = 10;
-    final rows = (itemCount / crossAxisCount).ceil();
+    final rows = (itemCount / gridCount).ceil();
     return (rows * itemHeight) + ((rows - 1) * spacing) + AppConstants.largePadding * 3;
   }
+
+  static final planStream = StreamProvider.family<List<UserPlanSummary>, PlanFilter>((ref, filter) {
+    return ref.watch(plansRepoProvider.notifier).plansStream(filter);
+  });
 }
 
 class HomeReorderFunctions extends Home {
@@ -31,8 +38,14 @@ class HomeReorderFunctions extends Home {
     final currentSelection = selectionNotifier.state;
 
     selectionNotifier.state = currentSelection.contains(planSummary)
-        ? currentSelection.where((p) => p != planSummary).toSet()
+        ? currentSelection.where((p) => p.planId != planSummary.planId).toSet()
         : {...currentSelection, planSummary};
+
+    if (currentSelection.any((p) => p.planId == planSummary.planId)) {
+      selectionNotifier.state = currentSelection.where((p) => p.planId != planSummary.planId).toSet();
+    } else {
+      selectionNotifier.state = {...currentSelection, planSummary};
+    }
   }
 
   /// Plan sırasını yeniden düzenler ve sunucuya bildirir.
@@ -61,6 +74,5 @@ class HomeReorderFunctions extends Home {
     batch.update(docRefB, {'order': planA.order});
 
     await batch.commit();
-    ref.read(HomeProvider.selectedPlansProvider.notifier).state = {};
   }
 }

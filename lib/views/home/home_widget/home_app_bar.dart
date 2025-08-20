@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:core/core.dart';
+import 'package:ilavax/providers/home_provider.dart';
 import 'package:widget/index.dart';
 
 class HomeAppBar extends ConsumerWidget {
@@ -15,7 +16,6 @@ class HomeAppBar extends ConsumerWidget {
   }
 
   Widget appBar(BuildContext context, WidgetRef ref) {
-    final userPP = ref.watch(firebaseAuthProvider).currentUser!.photoURL;
     return AppBar(
       systemOverlayStyle:
           Theme.of(context).brightness == Brightness.light ? SystemUiOverlayStyle.dark : SystemUiOverlayStyle.light,
@@ -23,31 +23,34 @@ class HomeAppBar extends ConsumerWidget {
       flexibleSpace: Container(
         height: kToolbarHeight,
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(200),
+          borderRadius: BorderRadius.circular(AppConstants.largePadding * 2),
           border: Border.all(
             width: 1,
-            color: Theme.of(context).colorScheme.primaryContainer,
+            color: context.tertiaryColor,
           ),
-          color: Theme.of(context).colorScheme.surface,
+          color: context.surfaceColor,
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             IconButton(
-              icon: const Icon(Icons.menu),
+              icon: Icon(
+                Icons.menu,
+                color: context.onSurfaceColor,
+              ),
               onPressed: () {
                 Scaffold.of(context).openDrawer();
               },
-            ).leftSmallPadding,
+            ).horizontalSmallPadding,
             SizedBox(
-              width: MediaQuery.of(context).size.width * 0.6,
+              width: context.appWidth * 0.4,
               child: MyTextFomField(
                 controller: TextEditingController(),
                 decoration: InputDecoration(
                   contentPadding: EdgeInsets.symmetric(
-                    vertical: MediaQuery.of(context).size.height * 0.01,
-                    horizontal: MediaQuery.of(context).size.width * 0.03,
+                    vertical: context.appHeight * 0.01,
+                    horizontal: context.appWidth * 0.03,
                   ),
                   border: InputBorder.none,
                   errorBorder: InputBorder.none,
@@ -60,6 +63,17 @@ class HomeAppBar extends ConsumerWidget {
               ),
             ),
             const Spacer(),
+            IconButton(
+              onPressed: () {
+                ref.read(HomeProvider.gridCount.notifier).state =
+                    ref.read(HomeProvider.gridCount.notifier).state == 2 ? 1 : 2;
+              },
+              icon: Icon(
+                ref.watch(HomeProvider.gridCount) == 2 ? Icons.view_agenda_rounded : Icons.grid_view_rounded,
+                color: context.onSurfaceColor,
+              ),
+              color: context.tertiaryColor,
+            ),
             GestureDetector(
               onTap: () => context.push(Routes.profile.value),
               child: Container(
@@ -73,18 +87,9 @@ class HomeAppBar extends ConsumerWidget {
                     ),
                   ],
                 ),
-                child: CircleAvatar(
-                  radius: 22,
-                  child: (userPP != null && userPP.isNotEmpty)
-                      ? ClipOval(
-                          child: Image.network(
-                            userPP,
-                            width: 40,
-                            height: 40,
-                            fit: BoxFit.cover,
-                          ),
-                        )
-                      : const Icon(Icons.person),
+                child: const CircleAvatar(
+                  radius: 20,
+                  child: Icon(Icons.person),
                 ),
               ),
             ).rightSmallPadding,
@@ -92,8 +97,8 @@ class HomeAppBar extends ConsumerWidget {
         ),
       ).paddingOnly(
         top: MediaQuery.of(context).padding.top + AppConstants.smallPadding,
-        right: AppConstants.defaultPadding,
-        left: AppConstants.defaultPadding,
+        right: AppConstants.smallPadding,
+        left: AppConstants.smallPadding,
       ),
     );
   }

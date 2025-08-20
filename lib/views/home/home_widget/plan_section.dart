@@ -7,7 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:widget/widget.dart';
 
-import '../provider/home_provider.dart';
+import '../../../providers/home_provider.dart';
 import 'plans_card.dart';
 
 class PlanSection extends ConsumerStatefulWidget {
@@ -38,15 +38,20 @@ class _PlanSectionState extends ConsumerState<PlanSection> {
       );
 
   Widget data(List<UserPlanSummary> plans) {
+    double gridHeight = HomeProvider.gridHeight(ref.watch(HomeProvider.gridCount), plans.length, context);
+    int gridCount = ref.watch(HomeProvider.gridCount);
+
     return SliverToBoxAdapter(
       child: SizedBox(
-        height: HomeProvider.gridHeight(plans.length, context),
+        height: gridHeight,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             BodyText(text: widget.title).smallPadding,
             Expanded(
               child: AnimatedReorderableGridView<PlansCard>(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
                 padding: const EdgeInsets.all(AppConstants.smallPadding),
                 items: plans.map((p) {
                   return PlansCard(
@@ -59,7 +64,6 @@ class _PlanSectionState extends ConsumerState<PlanSection> {
                 itemBuilder: (context, index) {
                   final p = plans[index];
                   final isSelected = widget.selectedPlans.where((element) => element.planId == p.planId).isNotEmpty;
-
                   return PlansCard(
                     key: ValueKey(p.planId),
                     data: p,
@@ -75,9 +79,10 @@ class _PlanSectionState extends ConsumerState<PlanSection> {
                 },
                 enableSwap: true,
                 sliverGridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
+                  crossAxisCount: gridCount,
                   crossAxisSpacing: context.appWidth * 0.03,
                   mainAxisSpacing: context.appWidth * 0.03,
+                  mainAxisExtent: context.appHeight * 0.2,
                 ),
                 proxyDecorator: (child, index, animation) {
                   return AnimatedBuilder(
@@ -86,7 +91,7 @@ class _PlanSectionState extends ConsumerState<PlanSection> {
                       return Transform.rotate(
                         angle: animation.value * math.pi / 16,
                         child: Transform.scale(
-                          scale: 1.05,
+                          scale: 1.075,
                           child: Material(
                             elevation: 10,
                             borderRadius: BorderRadius.circular(AppConstants.largeBorderRadius),
@@ -115,7 +120,7 @@ class _PlanSectionState extends ConsumerState<PlanSection> {
 
   @override
   Widget build(BuildContext context) {
-    var asyncPage = ref.watch(plansStreamProvider((filter: widget.filter, pageIndex: 0)));
+    var asyncPage = ref.watch(HomeProvider.planStream(widget.filter));
 
     return asyncPage.when(
       data: data,

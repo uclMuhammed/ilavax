@@ -2,10 +2,11 @@ import 'package:core/core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:ilavax/providers/tags_provider.dart';
 import 'package:widget/widget.dart';
 
 import '../../../model/drawer_model.dart';
-import '../provider/home_provider.dart';
+import '../../../providers/home_provider.dart';
 
 class HomeDrawer extends ConsumerWidget {
   const HomeDrawer({
@@ -14,6 +15,7 @@ class HomeDrawer extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    ref.watch(TagsProvider.tagsStreamProvider);
     return MyDrawer(
       bodyItems: drawerModel.map(
         (e) {
@@ -32,6 +34,8 @@ class HomeDrawer extends ConsumerWidget {
                 context.pop();
                 ref.read(HomeProvider.selectedPlansProvider.notifier).state = {};
                 HomeProvider.filter = PlanFilter.trashed;
+              } else if (e.tag == 'new_label') {
+                context.pushNamed(Routes.tags.name);
               }
             },
             icon: e.icon,

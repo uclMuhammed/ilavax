@@ -4,59 +4,59 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:core/index.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'plans_repo.g.dart';
 
 @Riverpod(keepAlive: true)
-Stream<List<UserPlanSummary>> plansStream(Ref ref, ({PlanFilter filter, int pageIndex}) args) {
-  final firestore = ref.watch(firebaseFirestoreProvider);
-  final uid = ref.watch(firebaseAuthProvider).currentUser?.uid;
-  final filter = args.filter;
-
-  if (uid == null) return Stream.value([]);
-
-  Query<Map<String, dynamic>> baseQuery = firestore.collectionGroup('userPlanSummary').where('userId', isEqualTo: uid);
-
-  switch (filter) {
-    case PlanFilter.pinned:
-      baseQuery = baseQuery.where('pinned', isEqualTo: true).orderBy('order', descending: true);
-      break;
-    case PlanFilter.trashed:
-      baseQuery = baseQuery.where('trashed', isEqualTo: true).orderBy('order', descending: true);
-      break;
-    case PlanFilter.archived:
-      baseQuery = baseQuery.where('archived', isEqualTo: true).orderBy('order', descending: true);
-      break;
-    case PlanFilter.all:
-      baseQuery = baseQuery
-          .where('pinned', isEqualTo: false)
-          .where('trashed', isEqualTo: false)
-          .where('archived', isEqualTo: false)
-          .orderBy('order', descending: true);
-      break;
-  }
-
-  return baseQuery.snapshots().map((s) {
-    final docs = s.docs.toList();
-    return docs.map((d) => UserPlanSummary.fromJson(d.data())).toList();
-  });
-}
-
-@Riverpod(keepAlive: true)
 class PlansRepo extends _$PlansRepo {
   FirebaseFirestore get _firestore => ref.watch(firebaseFirestoreProvider);
   FirebaseFunctions get _functions => ref.watch(firebaseFunctionsProvider);
-
   static final PlanFilter filter = PlanFilter.all;
 
   @override
   PlansState build() => const PlansState.initial();
 
+  String get _userId {
+    final user = ref.read(firebaseAuthProvider).currentUser;
+    if (user == null) {
+      throw Exception('Authentication Error: User is not logged in.');
+    }
+    return user.uid;
+  }
+
   CollectionReference<Map<String, dynamic>> get _baseNoteCollection => _firestore.collection('plans');
 
-  CollectionReference<Map<String, dynamic>> get _userCollection => _firestore.collection('users');
+  Stream<List<UserPlanSummary>> plansStream(PlanFilter filter) {
+    if (_userId.isEmpty) return Stream.value([]);
+
+    Query<Map<String, dynamic>> baseQuery =
+        _firestore.collectionGroup('userPlanSummary').where('userId', isEqualTo: _userId);
+
+    switch (filter) {
+      case PlanFilter.pinned:
+        baseQuery = baseQuery.where('pinned', isEqualTo: true).orderBy('order', descending: true);
+        break;
+      case PlanFilter.trashed:
+        baseQuery = baseQuery.where('trashed', isEqualTo: true).orderBy('order', descending: true);
+        break;
+      case PlanFilter.archived:
+        baseQuery = baseQuery.where('archived', isEqualTo: true).orderBy('order', descending: true);
+        break;
+      case PlanFilter.all:
+        baseQuery = baseQuery
+            .where('pinned', isEqualTo: false)
+            .where('trashed', isEqualTo: false)
+            .where('archived', isEqualTo: false)
+            .orderBy('order', descending: true);
+        break;
+    }
+
+    return baseQuery.snapshots().map((s) {
+      final docs = s.docs.toList();
+      return docs.map((d) => UserPlanSummary.fromJson(d.data())).toList();
+    });
+  }
 
   Future<List<String>?> syncUserPlanIds() async {
     try {
@@ -111,7 +111,7 @@ class PlansRepo extends _$PlansRepo {
   }
 
   // Update Base Note
-  Future<void> update(Plans baseNote) async {
+  Future<void> update(PlansModel baseNote) async {
     state = const PlansState.update(isLoading: true);
     try {
       final updatedNote = baseNote.copyWith(
@@ -139,28 +139,15 @@ class PlansRepo extends _$PlansRepo {
     }
   }
 
-  Future<void> managePlanUser(String planId, String targetUserEmail, String action) async {
+  Future<void> managePlanUser(List<String> planId, String targetUserEmail, String action) async {
     state = const PlansState.managePlanUser(isLoading: true);
     try {
-      final snapShot = await _userCollection.where('email', isEqualTo: targetUserEmail).limit(1).get();
-
-      if (snapShot.docs.isEmpty) {
-        DevLog.warning('User not found', 'ManagePlanUser');
-        state = PlansState.managePlanUser(
-          isLoading: false,
-          isError: FirebaseException(plugin: 'firestore', message: 'User not found'),
-        );
-        return;
-      }
-
-      final targetUserId = snapShot.docs.first.id;
-
-      DevLog.debug('Target User ID: $targetUserId', 'ManagePlanUser');
+      DevLog.debug('Target User Email: $targetUserEmail', 'ManagePlanUser');
 
       final callable = _functions.httpsCallable('managePlanUser');
-      final result = await callable.call({
-        'planId': planId,
-        'targetUserId': targetUserId,
+      final result = await callable.call(<String, dynamic>{
+        'planIds': planId,
+        'targetUserEmail': targetUserEmail,
         'action': action,
       });
 
@@ -172,6 +159,7 @@ class PlansRepo extends _$PlansRepo {
         data: state.data,
       );
     } on FirebaseException catch (e) {
+      DevLog.error('Cloud function hatası: ${e.code} - ${e.message}', 'PlansRepo => managePlanUser');
       state = PlansState.managePlanUser(
         isLoading: false,
         isError: e,

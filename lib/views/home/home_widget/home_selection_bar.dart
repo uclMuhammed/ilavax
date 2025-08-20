@@ -5,7 +5,7 @@ import 'package:core/core.dart';
 import 'package:widget/index.dart';
 
 import '../../../model/selection_bar_model.dart';
-import '../provider/home_provider.dart';
+import '../../../providers/home_provider.dart';
 
 class HomeSelectionBar extends ConsumerWidget {
   final Set<UserPlanSummary> selectedPlans;

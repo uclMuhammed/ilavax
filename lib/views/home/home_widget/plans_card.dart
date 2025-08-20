@@ -74,7 +74,7 @@ class PlansCard extends ConsumerWidget {
             ),
             const Spacer(),
             SizedBox(
-              height: AppConstants.defaultPadding * 2,
+              height: context.appHeight * 0.04,
               child: Stack(
                 children: List.generate(data.userPhotoURLs.length, (index) {
                   final url = data.userPhotoURLs.values.toList();

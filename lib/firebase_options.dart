@@ -46,6 +46,7 @@ class DefaultFirebaseOptions {
     messagingSenderId: '471280443285',
     projectId: 'ilavax',
     authDomain: 'ilavax.firebaseapp.com',
+    databaseURL: 'https://ilavax-default-rtdb.firebaseio.com',
     storageBucket: 'ilavax.firebasestorage.app',
   );
 
@@ -54,6 +55,7 @@ class DefaultFirebaseOptions {
     appId: '1:471280443285:android:b6357bfbde035e9621209c',
     messagingSenderId: '471280443285',
     projectId: 'ilavax',
+    databaseURL: 'https://ilavax-default-rtdb.firebaseio.com',
     storageBucket: 'ilavax.firebasestorage.app',
   );
 
@@ -62,6 +64,7 @@ class DefaultFirebaseOptions {
     appId: '1:471280443285:ios:2a2bc83c51e28c8221209c',
     messagingSenderId: '471280443285',
     projectId: 'ilavax',
+    databaseURL: 'https://ilavax-default-rtdb.firebaseio.com',
     storageBucket: 'ilavax.firebasestorage.app',
     iosBundleId: 'com.ucelsoft.ilavax',
   );

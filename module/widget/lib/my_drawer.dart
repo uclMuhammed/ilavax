@@ -8,10 +8,12 @@ import 'my_text.dart';
 class MyDrawer extends StatefulWidget {
   final List<Widget> bodyItems;
   final List<Widget> footerItems;
+  final List tags;
   const MyDrawer({
     super.key,
     required this.bodyItems,
     required this.footerItems,
+    this.tags = const [],
   });
 
   @override
@@ -36,6 +38,9 @@ class _MyDrawerState extends State<MyDrawer> {
           _buildHeader().defaultPadding,
           Expanded(
             child: SingleChildScrollView(child: _buildBody(widget.bodyItems).smallPadding),
+          ),
+          Expanded(
+            child: SingleChildScrollView(child: _buildTags([...widget.tags]).smallPadding),
           ),
           _buildFooter(widget.footerItems).smallPadding,
           SizedBox(height: AppConstants.defaultPadding),
@@ -67,6 +72,12 @@ class _MyDrawerState extends State<MyDrawer> {
         spacing: AppConstants.defaultPadding,
         children: menuItems,
       ),
+    );
+  }
+
+  Widget _buildTags(List tags) {
+    return SizedBox(
+      child: Column(spacing: AppConstants.defaultPadding, children: [...tags]),
     );
   }
 

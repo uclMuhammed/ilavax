@@ -14,12 +14,12 @@ T _$identity<T>(T value) => value;
 final _privateConstructorUsedError = UnsupportedError(
     'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
 
-Plans _$PlansFromJson(Map<String, dynamic> json) {
+PlansModel _$PlansModelFromJson(Map<String, dynamic> json) {
   return _Plans.fromJson(json);
 }
 
 /// @nodoc
-mixin _$Plans {
+mixin _$PlansModel {
   String get id => throw _privateConstructorUsedError;
   String get title => throw _privateConstructorUsedError;
   String get ownerId => throw _privateConstructorUsedError;
@@ -30,19 +30,21 @@ mixin _$Plans {
   @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
   DateTime? get updatedAt => throw _privateConstructorUsedError;
 
-  /// Serializes this Plans to a JSON map.
+  /// Serializes this PlansModel to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
 
-  /// Create a copy of Plans
+  /// Create a copy of PlansModel
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
-  $PlansCopyWith<Plans> get copyWith => throw _privateConstructorUsedError;
+  $PlansModelCopyWith<PlansModel> get copyWith =>
+      throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class $PlansCopyWith<$Res> {
-  factory $PlansCopyWith(Plans value, $Res Function(Plans) then) =
-      _$PlansCopyWithImpl<$Res, Plans>;
+abstract class $PlansModelCopyWith<$Res> {
+  factory $PlansModelCopyWith(
+          PlansModel value, $Res Function(PlansModel) then) =
+      _$PlansModelCopyWithImpl<$Res, PlansModel>;
   @useResult
   $Res call(
       {String id,
@@ -57,16 +59,16 @@ abstract class $PlansCopyWith<$Res> {
 }
 
 /// @nodoc
-class _$PlansCopyWithImpl<$Res, $Val extends Plans>
-    implements $PlansCopyWith<$Res> {
-  _$PlansCopyWithImpl(this._value, this._then);
+class _$PlansModelCopyWithImpl<$Res, $Val extends PlansModel>
+    implements $PlansModelCopyWith<$Res> {
+  _$PlansModelCopyWithImpl(this._value, this._then);
 
   // ignore: unused_field
   final $Val _value;
   // ignore: unused_field
   final $Res Function($Val) _then;
 
-  /// Create a copy of Plans
+  /// Create a copy of PlansModel
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
@@ -113,7 +115,7 @@ class _$PlansCopyWithImpl<$Res, $Val extends Plans>
 }
 
 /// @nodoc
-abstract class _$$PlansImplCopyWith<$Res> implements $PlansCopyWith<$Res> {
+abstract class _$$PlansImplCopyWith<$Res> implements $PlansModelCopyWith<$Res> {
   factory _$$PlansImplCopyWith(
           _$PlansImpl value, $Res Function(_$PlansImpl) then) =
       __$$PlansImplCopyWithImpl<$Res>;
@@ -133,13 +135,13 @@ abstract class _$$PlansImplCopyWith<$Res> implements $PlansCopyWith<$Res> {
 
 /// @nodoc
 class __$$PlansImplCopyWithImpl<$Res>
-    extends _$PlansCopyWithImpl<$Res, _$PlansImpl>
+    extends _$PlansModelCopyWithImpl<$Res, _$PlansImpl>
     implements _$$PlansImplCopyWith<$Res> {
   __$$PlansImplCopyWithImpl(
       _$PlansImpl _value, $Res Function(_$PlansImpl) _then)
       : super(_value, _then);
 
-  /// Create a copy of Plans
+  /// Create a copy of PlansModel
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
@@ -235,7 +237,7 @@ class _$PlansImpl implements _Plans {
 
   @override
   String toString() {
-    return 'Plans(id: $id, title: $title, ownerId: $ownerId, userIds: $userIds, userPhotoURLs: $userPhotoURLs, createdAt: $createdAt, updatedAt: $updatedAt)';
+    return 'PlansModel(id: $id, title: $title, ownerId: $ownerId, userIds: $userIds, userPhotoURLs: $userPhotoURLs, createdAt: $createdAt, updatedAt: $updatedAt)';
   }
 
   @override
@@ -267,7 +269,7 @@ class _$PlansImpl implements _Plans {
       createdAt,
       updatedAt);
 
-  /// Create a copy of Plans
+  /// Create a copy of PlansModel
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
@@ -283,7 +285,7 @@ class _$PlansImpl implements _Plans {
   }
 }
 
-abstract class _Plans implements Plans {
+abstract class _Plans implements PlansModel {
   const factory _Plans(
       {required final String id,
       required final String title,
@@ -314,7 +316,7 @@ abstract class _Plans implements Plans {
   @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
   DateTime? get updatedAt;
 
-  /// Create a copy of Plans
+  /// Create a copy of PlansModel
   /// with the given fields replaced by the non-null parameter values.
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)

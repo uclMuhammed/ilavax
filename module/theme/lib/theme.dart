@@ -518,4 +518,37 @@ class AppColors {
   static const warningLight = Color(0xFFFFF3E0);
   static const info = Color(0xFF1976D2);
   static const infoLight = Color(0xFFE3F2FD);
+
+  static const famber = Colors.amber;
+  static const iamber = Color(0xffffc107);
+  static const fblack = Colors.black;
+  static const iblack = Color(0xff000000);
+  static const fblue = Colors.blue;
+  static const iblue = Color(0xff2196f3);
+  static const fbrown = Colors.brown;
+  static const ibrown = Color(0xff795548);
+  static const fcyan = Colors.cyan;
+  static const icyan = Color(0xff00bcd4);
+  static const fgreen = Colors.green;
+  static const igreen = Color(0xff4caf50);
+  static const fgrey = Colors.grey;
+  static const igrey = Color(0xff9e9e9e);
+  static const findigo = Colors.indigo;
+  static const iindigo = Color(0xff3f51b5);
+  static const flime = Colors.lime;
+  static const ilime = Color(0xffcddc39);
+  static const forange = Colors.orange;
+  static const iorange = Color(0xffff9800);
+  static const fpink = Colors.pink;
+  static const ipink = Color(0xffff4081);
+  static const fpurple = Colors.purple;
+  static const ipurple = Color(0xff9c27b0);
+  static const fred = Colors.red;
+  static const ired = Color(0xfff44336);
+  static const fteal = Colors.teal;
+  static const iteal = Color(0xff009688);
+  static const fwhite = Colors.white;
+  static const iwhite = Color(0xffffffff);
+  static const fyellow = Colors.yellow;
+  static const iyellow = Color(0xffffeb3b);
 }

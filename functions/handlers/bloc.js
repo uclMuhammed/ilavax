@@ -1,0 +1,1 @@
+// TODO : Bloc işlemlerine başlayınca bu kısma fonksiyonlarını oluştur. Ana yapı daha bitmedi 

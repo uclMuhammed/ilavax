@@ -137,7 +137,7 @@ class _PlansDetailState extends ConsumerState<PlansDetail> {
     );
   }
 
-  void _handleGoBack(BuildContext context, WidgetRef ref, List<Bloc> data, Plans plans) {
+  void _handleGoBack(BuildContext context, WidgetRef ref, List<Bloc> data, PlansModel plans) {
     if (data.isEmpty && plans.title.isEmpty) {
       _deleteNote(context, ref, plans.id);
     } else {
@@ -147,7 +147,6 @@ class _PlansDetailState extends ConsumerState<PlansDetail> {
 
   void _deleteNote(BuildContext context, WidgetRef ref, String noteId) {
     ref.read(plansRepoProvider.notifier).delete(noteId);
-    context.pop();
   }
 
   Widget _buildErrorScaffold(BuildContext context, WidgetRef ref, Object error, StackTrace stackTrace) {
@@ -197,7 +196,7 @@ class EditableText extends ConsumerWidget {
 }
 
 class BlocCard extends ConsumerWidget {
-  final Plans? plans;
+  final PlansModel? plans;
   const BlocCard({
     super.key,
     this.plans,

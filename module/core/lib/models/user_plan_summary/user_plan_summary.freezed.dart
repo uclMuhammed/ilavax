@@ -34,6 +34,7 @@ mixin _$UserPlanSummary {
   bool get archived => throw _privateConstructorUsedError;
   bool get trashed => throw _privateConstructorUsedError;
   int get order => throw _privateConstructorUsedError;
+  List<String> get tags => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _dateTimeFromJsonNonNull, toJson: _dateTimeToJsonNonNull)
   DateTime get createdAt => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
@@ -72,6 +73,7 @@ abstract class $UserPlanSummaryCopyWith<$Res> {
       bool archived,
       bool trashed,
       int order,
+      List<String> tags,
       @JsonKey(
           fromJson: _dateTimeFromJsonNonNull, toJson: _dateTimeToJsonNonNull)
       DateTime createdAt,
@@ -110,6 +112,7 @@ class _$UserPlanSummaryCopyWithImpl<$Res, $Val extends UserPlanSummary>
     Object? archived = null,
     Object? trashed = null,
     Object? order = null,
+    Object? tags = null,
     Object? createdAt = null,
     Object? updatedAt = freezed,
     Object? trashedAt = freezed,
@@ -171,6 +174,10 @@ class _$UserPlanSummaryCopyWithImpl<$Res, $Val extends UserPlanSummary>
           ? _value.order
           : order // ignore: cast_nullable_to_non_nullable
               as int,
+      tags: null == tags
+          ? _value.tags
+          : tags // ignore: cast_nullable_to_non_nullable
+              as List<String>,
       createdAt: null == createdAt
           ? _value.createdAt
           : createdAt // ignore: cast_nullable_to_non_nullable
@@ -210,6 +217,7 @@ abstract class _$$UserPlanSummaryImplCopyWith<$Res>
       bool archived,
       bool trashed,
       int order,
+      List<String> tags,
       @JsonKey(
           fromJson: _dateTimeFromJsonNonNull, toJson: _dateTimeToJsonNonNull)
       DateTime createdAt,
@@ -246,6 +254,7 @@ class __$$UserPlanSummaryImplCopyWithImpl<$Res>
     Object? archived = null,
     Object? trashed = null,
     Object? order = null,
+    Object? tags = null,
     Object? createdAt = null,
     Object? updatedAt = freezed,
     Object? trashedAt = freezed,
@@ -307,6 +316,10 @@ class __$$UserPlanSummaryImplCopyWithImpl<$Res>
           ? _value.order
           : order // ignore: cast_nullable_to_non_nullable
               as int,
+      tags: null == tags
+          ? _value._tags
+          : tags // ignore: cast_nullable_to_non_nullable
+              as List<String>,
       createdAt: null == createdAt
           ? _value.createdAt
           : createdAt // ignore: cast_nullable_to_non_nullable
@@ -341,6 +354,7 @@ class _$UserPlanSummaryImpl implements _UserPlanSummary {
       required this.archived,
       required this.trashed,
       required this.order,
+      required final List<String> tags,
       @JsonKey(
           fromJson: _dateTimeFromJsonNonNull, toJson: _dateTimeToJsonNonNull)
       required this.createdAt,
@@ -349,7 +363,8 @@ class _$UserPlanSummaryImpl implements _UserPlanSummary {
       @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
       required this.trashedAt})
       : _userIds = userIds,
-        _userPhotoURLs = userPhotoURLs;
+        _userPhotoURLs = userPhotoURLs,
+        _tags = tags;
 
   factory _$UserPlanSummaryImpl.fromJson(Map<String, dynamic> json) =>
       _$$UserPlanSummaryImplFromJson(json);
@@ -394,6 +409,14 @@ class _$UserPlanSummaryImpl implements _UserPlanSummary {
   final bool trashed;
   @override
   final int order;
+  final List<String> _tags;
+  @override
+  List<String> get tags {
+    if (_tags is EqualUnmodifiableListView) return _tags;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_tags);
+  }
+
   @override
   @JsonKey(fromJson: _dateTimeFromJsonNonNull, toJson: _dateTimeToJsonNonNull)
   final DateTime createdAt;
@@ -406,7 +429,7 @@ class _$UserPlanSummaryImpl implements _UserPlanSummary {
 
   @override
   String toString() {
-    return 'UserPlanSummary(id: $id, title: $title, ownerId: $ownerId, userId: $userId, planId: $planId, userIds: $userIds, userPhotoURLs: $userPhotoURLs, owner: $owner, writer: $writer, reader: $reader, pinned: $pinned, archived: $archived, trashed: $trashed, order: $order, createdAt: $createdAt, updatedAt: $updatedAt, trashedAt: $trashedAt)';
+    return 'UserPlanSummary(id: $id, title: $title, ownerId: $ownerId, userId: $userId, planId: $planId, userIds: $userIds, userPhotoURLs: $userPhotoURLs, owner: $owner, writer: $writer, reader: $reader, pinned: $pinned, archived: $archived, trashed: $trashed, order: $order, tags: $tags, createdAt: $createdAt, updatedAt: $updatedAt, trashedAt: $trashedAt)';
   }
 
   @override
@@ -430,6 +453,7 @@ class _$UserPlanSummaryImpl implements _UserPlanSummary {
                 other.archived == archived) &&
             (identical(other.trashed, trashed) || other.trashed == trashed) &&
             (identical(other.order, order) || other.order == order) &&
+            const DeepCollectionEquality().equals(other._tags, _tags) &&
             (identical(other.createdAt, createdAt) ||
                 other.createdAt == createdAt) &&
             (identical(other.updatedAt, updatedAt) ||
@@ -456,6 +480,7 @@ class _$UserPlanSummaryImpl implements _UserPlanSummary {
       archived,
       trashed,
       order,
+      const DeepCollectionEquality().hash(_tags),
       createdAt,
       updatedAt,
       trashedAt);
@@ -493,6 +518,7 @@ abstract class _UserPlanSummary implements UserPlanSummary {
       required final bool archived,
       required final bool trashed,
       required final int order,
+      required final List<String> tags,
       @JsonKey(
           fromJson: _dateTimeFromJsonNonNull, toJson: _dateTimeToJsonNonNull)
       required final DateTime createdAt,
@@ -532,6 +558,8 @@ abstract class _UserPlanSummary implements UserPlanSummary {
   bool get trashed;
   @override
   int get order;
+  @override
+  List<String> get tags;
   @override
   @JsonKey(fromJson: _dateTimeFromJsonNonNull, toJson: _dateTimeToJsonNonNull)
   DateTime get createdAt;

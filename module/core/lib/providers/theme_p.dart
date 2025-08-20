@@ -31,7 +31,7 @@ class ThemeNotifier extends StateNotifier<ThemeMode> {
       SystemChrome.setSystemUIOverlayStyle(
         SystemUiOverlayStyle.light.copyWith(
           statusBarColor: Colors.transparent,
-          systemNavigationBarColor: Colors.transparent,
+          systemNavigationBarColor: Colors.blue,
           systemNavigationBarContrastEnforced: false,
         ),
       );
@@ -39,7 +39,7 @@ class ThemeNotifier extends StateNotifier<ThemeMode> {
       SystemChrome.setSystemUIOverlayStyle(
         SystemUiOverlayStyle.dark.copyWith(
           statusBarColor: Colors.transparent,
-          systemNavigationBarColor: Colors.transparent,
+          systemNavigationBarColor: Colors.blue,
           systemNavigationBarContrastEnforced: false,
         ),
       );
@@ -49,7 +49,7 @@ class ThemeNotifier extends StateNotifier<ThemeMode> {
         SystemChrome.setSystemUIOverlayStyle(
           SystemUiOverlayStyle.light.copyWith(
             statusBarColor: Colors.transparent,
-            systemNavigationBarColor: Colors.transparent,
+            systemNavigationBarColor: Colors.blue,
             systemNavigationBarContrastEnforced: false,
           ),
         );
@@ -57,7 +57,7 @@ class ThemeNotifier extends StateNotifier<ThemeMode> {
         SystemChrome.setSystemUIOverlayStyle(
           SystemUiOverlayStyle.dark.copyWith(
             statusBarColor: Colors.transparent,
-            systemNavigationBarColor: Colors.transparent,
+            systemNavigationBarColor: Colors.blue,
             systemNavigationBarContrastEnforced: false,
           ),
         );

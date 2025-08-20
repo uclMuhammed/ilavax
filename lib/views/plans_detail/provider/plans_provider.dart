@@ -1,9 +1,9 @@
 import 'package:core/core.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-final plansProvider = StreamProvider.family<Plans, String>((ref, planId) {
+final plansProvider = StreamProvider.family<PlansModel, String>((ref, planId) {
   final firestore = ref.watch(firebaseFirestoreProvider);
-  return firestore.collection('plans').doc(planId).snapshots().map((s) => Plans.fromJson(s.data()!));
+  return firestore.collection('plans').doc(planId).snapshots().map((s) => PlansModel.fromJson(s.data()!));
 });
 
 final blocProvider = StreamProvider.family<List<Bloc>, String>((ref, planId) {

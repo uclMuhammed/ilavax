@@ -1,6 +1,7 @@
 {
   "project_info": {
     "project_number": "471280443285",
+    "firebase_url": "https://ilavax-default-rtdb.firebaseio.com",
     "project_id": "ilavax",
     "storage_bucket": "ilavax.firebasestorage.app"
   },

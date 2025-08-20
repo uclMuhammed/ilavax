@@ -5,25 +5,27 @@
 // gestures. You can also use WidgetTester to find child widgets in the widget
 // tree, read text, and verify that the values of widget properties are correct.
 
-import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ilavax/app.dart';
+import 'package:ilavax/views/auth/login.dart';
+import 'package:ilavax/views/home/home.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const App());
+  testWidgets('Uygulama başlangıç testi: Kullanıcı giriş yapmamışsa Login ekranı gösterilir',
+      (WidgetTester tester) async {
+    // Test ortamı için uygulamanızı bir ProviderScope ile sarmalayın.
+    // Bu, Riverpod kullanan uygulamanızın testlerde düzgün çalışması için gereklidir.
+    await tester.pumpWidget(
+      const ProviderScope(
+        child: App(),
+      ),
+    );
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
-
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    // Uygulama ilk açıldığında ve kullanıcı giriş yapmadığında,
+    // go_router yönlendirmesinin bizi Login ekranına götürmesini bekliyoruz.
+    // Bu yüzden Login widget'ının ekranda olup olmadığını kontrol edelim.
+    expect(find.byType(Login), findsOneWidget);
+    expect(find.byType(Home), findsNothing);
   });
 }

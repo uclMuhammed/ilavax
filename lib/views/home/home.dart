@@ -6,12 +6,15 @@ import 'package:ilavax/views/home/home_widget/home_app_bar.dart';
 import 'package:ilavax/views/home/home_widget/home_body.dart';
 import 'package:ilavax/views/home/home_widget/home_selection_bar.dart';
 import 'package:core/core.dart';
+import 'package:ilavax/views/home/home_widget/invite_member_dialog.dart';
 import 'package:widget/widget.dart';
 
 import '../../model/selection_bar_model.dart';
-import 'provider/home_provider.dart';
+import '../../providers/home_provider.dart';
 
 part 'home_mixin.dart';
+
+final isHomeLoading = StateProvider<bool>((ref) => false);
 
 class Home extends ConsumerStatefulWidget {
   const Home({super.key});
@@ -25,91 +28,7 @@ class _HomeState extends ConsumerState<Home> with HomeMixin {
     final selectedPlans = ref.watch(HomeProvider.selectedPlansProvider);
     final selectionMode = selectedPlans.isNotEmpty;
 
-    final selectionBarListAll = <SelectionBarModel>[
-      SelectionBarModel(
-        icon: Icons.push_pin,
-        tooltip: 'Sabitle',
-        onTap: () => _togglePinnedButton(selectedPlans.toList()),
-      ),
-      SelectionBarModel(
-        icon: Icons.notification_add_rounded,
-        tooltip: 'Alarm Kur',
-        onTap: () {},
-      ),
-      SelectionBarModel(
-        icon: Icons.label,
-        tooltip: 'Etiketle',
-        onTap: () {},
-      ),
-    ];
-
-    final selectionBarListArchived = <SelectionBarModel>[
-      SelectionBarModel(
-        icon: Icons.unarchive,
-        tooltip: 'Arşivden Çıkar',
-        onTap: () => _toggleArchivedButton(
-          selectedPlans.toList(),
-        ),
-      ),
-      SelectionBarModel(
-        icon: Icons.notification_add_rounded,
-        tooltip: 'Alarm Kur',
-        onTap: () {},
-      ),
-      SelectionBarModel(
-        icon: Icons.label,
-        tooltip: 'Etiketle',
-        onTap: () {},
-      ),
-    ];
-    final selectionBarListTrashed = <SelectionBarModel>[
-      SelectionBarModel(
-        icon: Icons.delete_sweep,
-        tooltip: 'Geri AL',
-        onTap: () => _toggleTrashedButton(selectedPlans.toList()),
-      ),
-    ];
-
-    final selectionPopupMenuListAll = <SelectionPopupMenuModel>[
-      SelectionPopupMenuModel(
-        name: 'Davet Et',
-        icon: Icons.person_add,
-        onTap: _inviteMember,
-      ),
-      SelectionPopupMenuModel(
-        name: 'Arşivle',
-        icon: Icons.archive,
-        onTap: () => _toggleArchivedButton(selectedPlans.toList()),
-      ),
-      SelectionPopupMenuModel(
-        name: 'Çöpe At',
-        icon: Icons.delete,
-        onTap: () => _toggleTrashedButton(selectedPlans.toList()),
-      ),
-    ];
-    final selectionPopupMenuListArchived = <SelectionPopupMenuModel>[
-      SelectionPopupMenuModel(
-        name: 'Çalışan Ekle',
-        icon: Icons.person_add,
-        onTap: () {},
-      ),
-      SelectionPopupMenuModel(
-        name: 'Çöpe At',
-        icon: Icons.delete,
-        onTap: () => _toggleTrashedButton(selectedPlans.toList()),
-      ),
-    ];
-    final selectionPopupMenuListTrashed = <SelectionPopupMenuModel>[
-      SelectionPopupMenuModel(
-        name: 'Temizle',
-        icon: Icons.delete_forever,
-        onTap: () {
-          DevLog.info('${selectedPlans.map((p) => p.planId).toList()}}', 'deleteOrleave');
-          _handleDeleteOrLeave(selectedPlans.map((p) => p.planId).toList());
-        },
-      ),
-    ];
-    listenInvite();
+    setupActionListeners();
 
     return Scaffold(
       extendBody: true,
@@ -122,6 +41,7 @@ class _HomeState extends ConsumerState<Home> with HomeMixin {
       floatingActionButton: FloatingActionButton(
         onPressed: () {
           final plan = _createPlans();
+          HomeProvider.filter = PlanFilter.all;
           context.push(Routes.plansDetail.value, extra: plan);
         },
         child: const Icon(Icons.add),
@@ -131,24 +51,8 @@ class _HomeState extends ConsumerState<Home> with HomeMixin {
           HomeSelectionBar(
             selectedPlans: selectedPlans,
             selectionMode: selectionMode,
-            selectionBarModel: [
-              if (HomeProvider.filter == PlanFilter.all) ...[
-                ...selectionBarListAll,
-              ] else if (HomeProvider.filter == PlanFilter.archived) ...[
-                ...selectionBarListArchived,
-              ] else if (HomeProvider.filter == PlanFilter.trashed) ...[
-                ...selectionBarListTrashed,
-              ],
-            ],
-            selectionPopupMenuModel: [
-              if (HomeProvider.filter == PlanFilter.all) ...[
-                ...selectionPopupMenuListAll,
-              ] else if (HomeProvider.filter == PlanFilter.archived) ...[
-                ...selectionPopupMenuListArchived,
-              ] else if (HomeProvider.filter == PlanFilter.trashed) ...[
-                ...selectionPopupMenuListTrashed,
-              ],
-            ],
+            selectionBarModel: getSelectionBarItems(selectedPlans),
+            selectionPopupMenuModel: getSelectionPopupMenuItems(selectedPlans),
           ),
           Expanded(
             child: HomeBody(

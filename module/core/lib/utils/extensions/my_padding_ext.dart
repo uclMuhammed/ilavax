@@ -144,4 +144,8 @@ extension MyEdge on BuildContext {
         horizontal: horizontal,
       );
   //
+  EdgeInsets edgeHorizontal(double value) => EdgeInsets.symmetric(horizontal: value);
+  //
+  EdgeInsets edgeVertical(double value) => EdgeInsets.symmetric(vertical: value);
+  //
 }

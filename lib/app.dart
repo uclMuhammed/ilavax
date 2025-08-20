@@ -21,7 +21,7 @@ class App extends ConsumerWidget {
           SystemChrome.setSystemUIOverlayStyle(
             SystemUiOverlayStyle.light.copyWith(
               statusBarColor: Colors.transparent,
-              systemNavigationBarColor: Colors.transparent,
+              systemNavigationBarColor: Colors.blue,
               systemNavigationBarContrastEnforced: false,
             ),
           );
@@ -29,7 +29,7 @@ class App extends ConsumerWidget {
           SystemChrome.setSystemUIOverlayStyle(
             SystemUiOverlayStyle.dark.copyWith(
               statusBarColor: Colors.transparent,
-              systemNavigationBarColor: Colors.transparent,
+              systemNavigationBarColor: Colors.blue,
               systemNavigationBarContrastEnforced: false,
             ),
           );

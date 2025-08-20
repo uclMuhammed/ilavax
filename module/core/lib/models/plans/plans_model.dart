@@ -5,8 +5,8 @@ part 'plans_model.freezed.dart';
 part 'plans_model.g.dart';
 
 @freezed
-class Plans with _$Plans {
-  const factory Plans({
+class PlansModel with _$PlansModel {
+  const factory PlansModel({
     required String id,
     required String title,
     required String ownerId,
@@ -16,9 +16,9 @@ class Plans with _$Plans {
     @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson) required DateTime? updatedAt,
   }) = _Plans;
 
-  factory Plans.fromJson(Map<String, dynamic> json) => _$PlansFromJson(json);
+  factory PlansModel.fromJson(Map<String, dynamic> json) => _$PlansModelFromJson(json);
 
-  factory Plans.empty() => Plans(
+  factory PlansModel.empty() => PlansModel(
         id: '',
         title: '',
         ownerId: '',
@@ -29,7 +29,7 @@ class Plans with _$Plans {
       );
 }
 
-extension PlanExtension on Plans {
+extension PlanExtension on PlansModel {
   Map<String, dynamic> toFirestore() {
     return {
       'id': id,

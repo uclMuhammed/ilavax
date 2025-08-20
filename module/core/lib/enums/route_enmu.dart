@@ -7,7 +7,8 @@ enum Routes {
   profile('/profile'),
   plansDetail('/plans_detail'),
   filteredPlans('/filtered_plans'),
-  testScreen('/test_screen');
+  testScreen('/test_screen'),
+  tags('/tags');
 
   final String value;
   const Routes(this.value);

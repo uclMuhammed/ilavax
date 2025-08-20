@@ -8,6 +8,7 @@ import 'package:ilavax/routing/shells/app_shell.dart';
 import 'package:ilavax/test/test.dart';
 import 'package:ilavax/views/plans_detail/plans_detail.dart';
 import 'package:ilavax/views/auth/register.dart';
+import 'package:ilavax/views/tags/tags.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../views/auth/forgot_pass.dart';
@@ -87,20 +88,25 @@ GoRouter router(Ref ref) {
               child: PlanManagementScreen(),
             ),
           ),
+          GoRoute(
+            path: Routes.tags.value,
+            name: Routes.tags.name,
+            pageBuilder: (context, state) => const NoTransitionPage(
+              child: Tags(),
+            ),
+          )
         ],
       )
     ],
     redirect: (context, state) {
-      final token = FirebaseAuth.instance.currentUser?.getIdToken();
+      final user = FirebaseAuth.instance.currentUser;
       final isAuthPage = state.matchedLocation.startsWith(Routes.login.value) ||
           state.matchedLocation.startsWith(Routes.register.value) ||
-          state.matchedLocation.startsWith(
-            Routes.forgotPassword.value,
-          );
-      if (token == null && !isAuthPage) {
+          state.matchedLocation.startsWith(Routes.forgotPassword.value);
+      if (user == null && !isAuthPage) {
         return Routes.login.value;
       }
-      if (token != null && isAuthPage) {
+      if (user != null && isAuthPage) {
         return Routes.home.value;
       }
       return null;
