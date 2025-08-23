@@ -15,7 +15,7 @@ class HomeDrawer extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    ref.watch(TagsProvider.tagsStreamProvider);
+    final tags = ref.watch(tagStreamProvider);
     return MyDrawer(
       bodyItems: drawerModel.map(
         (e) {
@@ -42,6 +42,17 @@ class HomeDrawer extends ConsumerWidget {
           );
         },
       ).toList(),
+      tags: tags.when(
+        data: (data) {
+          return data.map((e) => MenuButton(title: e.name, onTap: () {}, icon: Icons.label_outline)).toList();
+        },
+        error: (e, s) {
+          return [];
+        },
+        loading: () {
+          return [const Center(child: CircularProgressIndicator())];
+        },
+      ),
       footerItems: [
         MenuButton(
           title: 'İnfo => 📱',

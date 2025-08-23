@@ -120,7 +120,7 @@ class _PlanSectionState extends ConsumerState<PlanSection> {
 
   @override
   Widget build(BuildContext context) {
-    var asyncPage = ref.watch(HomeProvider.planStream(widget.filter));
+    var asyncPage = ref.watch(planStreamProvider(HomeProvider.filter));
 
     return asyncPage.when(
       data: data,

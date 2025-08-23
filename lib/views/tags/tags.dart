@@ -20,13 +20,8 @@ class Tags extends ConsumerStatefulWidget {
 class _TagsState extends ConsumerState<Tags> with TagsMixin {
   @override
   Widget build(BuildContext context) {
-    final tagsAsync = ref.watch(TagsProvider.tagsStreamProvider);
+    final tagsAsync = ref.watch(tagStreamProvider);
     listenTagStream();
-    final extra = GoRouterState.of(context).extra;
-    final plansString = <String>[];
-    if (extra != null && extra is List<UserPlanSummary>) {
-      extra.map((e) => plansString.add(e.planId));
-    }
 
     return Scaffold(
       extendBody: true,

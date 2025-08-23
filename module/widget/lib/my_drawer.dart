@@ -31,20 +31,18 @@ class _MyDrawerState extends State<MyDrawer> {
           bottomRight: Radius.circular(AppConstants.defaultBorderRadius),
         ),
       ),
-      child: Column(
-        spacing: AppConstants.defaultPadding,
-        children: [
-          SizedBox(height: MediaQuery.of(context).padding.top - AppConstants.smallPadding),
-          _buildHeader().defaultPadding,
-          Expanded(
-            child: SingleChildScrollView(child: _buildBody(widget.bodyItems).smallPadding),
-          ),
-          Expanded(
-            child: SingleChildScrollView(child: _buildTags([...widget.tags]).smallPadding),
-          ),
-          _buildFooter(widget.footerItems).smallPadding,
-          SizedBox(height: AppConstants.defaultPadding),
-        ],
+      child: SingleChildScrollView(
+        child: Column(
+          spacing: AppConstants.defaultPadding,
+          children: [
+            SizedBox(height: MediaQuery.of(context).padding.top - AppConstants.smallPadding),
+            _buildHeader().defaultPadding,
+            _buildBody(widget.bodyItems).smallPadding,
+            _buildTags([...widget.tags]).smallPadding,
+            _buildFooter(widget.footerItems).smallPadding,
+            SizedBox(height: AppConstants.defaultPadding),
+          ],
+        ),
       ),
     );
   }
@@ -76,9 +74,7 @@ class _MyDrawerState extends State<MyDrawer> {
   }
 
   Widget _buildTags(List tags) {
-    return SizedBox(
-      child: Column(spacing: AppConstants.defaultPadding, children: [...tags]),
-    );
+    return SizedBox(child: Column(spacing: AppConstants.defaultPadding, children: [...tags]));
   }
 
   Widget _buildFooter(List<Widget> footerItems) {

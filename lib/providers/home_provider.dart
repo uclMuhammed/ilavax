@@ -4,7 +4,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ilavax/views/home/home.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-@riverpod
+part 'home_provider.g.dart';
+
+@Riverpod(keepAlive: true)
+class PlanStream extends _$PlanStream {
+  @override
+  Stream<List<UserPlanSummary>> build(PlanFilter filter) {
+    return ref.watch(plansRepoProvider.notifier).plansStream(filter);
+  }
+}
+
 class HomeProvider extends Home {
   const HomeProvider({super.key});
 
@@ -21,10 +30,6 @@ class HomeProvider extends Home {
     final rows = (itemCount / gridCount).ceil();
     return (rows * itemHeight) + ((rows - 1) * spacing) + AppConstants.largePadding * 3;
   }
-
-  static final planStream = StreamProvider.family<List<UserPlanSummary>, PlanFilter>((ref, filter) {
-    return ref.watch(plansRepoProvider.notifier).plansStream(filter);
-  });
 }
 
 class HomeReorderFunctions extends Home {
