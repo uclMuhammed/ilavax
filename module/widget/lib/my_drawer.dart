@@ -1,7 +1,6 @@
 import 'package:core/core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:theme/theme.dart';
 
 import 'my_text.dart';
 
@@ -35,10 +34,19 @@ class _MyDrawerState extends State<MyDrawer> {
         child: Column(
           spacing: AppConstants.defaultPadding,
           children: [
-            SizedBox(height: MediaQuery.of(context).padding.top - AppConstants.smallPadding),
-            _buildHeader().defaultPadding,
-            _buildBody(widget.bodyItems).smallPadding,
-            _buildTags([...widget.tags]).smallPadding,
+            SizedBox(
+              height: MediaQuery.of(context).padding.top -
+                  AppConstants.smallPadding,
+            ),
+            _buildHeader().topDefaultPadding,
+            Column(
+              children: [
+                _buildBody(widget.bodyItems).smallPadding,
+                if (widget.tags.isNotEmpty)
+                  MenuTitle(title: 'Etiketler', icon: Icons.label).smallPadding,
+                _buildTags([...widget.tags]).smallPadding,
+              ],
+            ),
             _buildFooter(widget.footerItems).smallPadding,
             SizedBox(height: AppConstants.defaultPadding),
           ],
@@ -74,7 +82,9 @@ class _MyDrawerState extends State<MyDrawer> {
   }
 
   Widget _buildTags(List tags) {
-    return SizedBox(child: Column(spacing: AppConstants.defaultPadding, children: [...tags]));
+    return SizedBox(
+        child:
+            Column(spacing: AppConstants.defaultPadding, children: [...tags]));
   }
 
   Widget _buildFooter(List<Widget> footerItems) {
@@ -92,12 +102,14 @@ class MenuButton extends StatelessWidget {
   final Function() onTap;
   final IconData icon;
   final bool isSelected;
+  final Color? color;
   const MenuButton({
     super.key,
     required this.title,
     required this.onTap,
     required this.icon,
     this.isSelected = false,
+    this.color,
   });
 
   @override
@@ -111,14 +123,20 @@ class MenuButton extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(AppConstants.smallBorderRadius),
             border: Border.all(
-              color: isSelected ? AppColors.primary : AppColors.grey,
+              color: isSelected
+                  ? context.primaryColor
+                  : color ?? context.onSurfaceColor,
               width: isSelected ? 2 : 1.5,
             ),
           ),
           height: 40,
           child: Row(
             children: [
-              Expanded(child: Icon(icon)),
+              Expanded(
+                  child: Icon(
+                icon,
+                color: color ?? context.onSurfaceColor,
+              )),
               Expanded(
                 flex: 3,
                 child: BodyText(text: title),

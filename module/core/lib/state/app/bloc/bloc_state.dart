@@ -6,48 +6,55 @@ part 'bloc_state.freezed.dart';
 part 'bloc_state.g.dart';
 
 @freezed
-class BlocState with _$BlocState {
+abstract class BlocState with _$BlocState {
   const factory BlocState.initial({
     @Default(false) bool isLoading,
     @Default(false) bool isSuccess,
-    @JsonKey(includeFromJson: false, includeToJson: false) FirebaseException? isError,
+    @JsonKey(includeFromJson: false, includeToJson: false)
+    FirebaseException? isError,
     @Default([]) List<Bloc> bloc,
   }) = _Initial;
 
   const factory BlocState.get({
     @Default(false) bool isLoading,
     @Default(false) bool isSuccess,
-    @JsonKey(includeFromJson: false, includeToJson: false) FirebaseException? isError,
+    @JsonKey(includeFromJson: false, includeToJson: false)
+    FirebaseException? isError,
     @Default([]) List<Bloc> bloc,
   }) = _Get;
 
   const factory BlocState.getById({
     @Default(false) bool isLoading,
     @Default(false) bool isSuccess,
-    @JsonKey(includeFromJson: false, includeToJson: false) FirebaseException? isError,
+    @JsonKey(includeFromJson: false, includeToJson: false)
+    FirebaseException? isError,
     @Default([]) List<Bloc> bloc,
   }) = _GetById;
 
   const factory BlocState.create({
     @Default(false) bool isLoading,
     @Default(false) bool isSuccess,
-    @JsonKey(includeFromJson: false, includeToJson: false) FirebaseException? isError,
+    @JsonKey(includeFromJson: false, includeToJson: false)
+    FirebaseException? isError,
     @Default([]) List<Bloc> bloc,
   }) = _Create;
 
   const factory BlocState.update({
     @Default(false) bool isLoading,
     @Default(false) bool isSuccess,
-    @JsonKey(includeFromJson: false, includeToJson: false) FirebaseException? isError,
+    @JsonKey(includeFromJson: false, includeToJson: false)
+    FirebaseException? isError,
     @Default([]) List<Bloc> bloc,
   }) = _Update;
 
   const factory BlocState.delete({
     @Default(false) bool isLoading,
     @Default(false) bool isSuccess,
-    @JsonKey(includeFromJson: false, includeToJson: false) FirebaseException? isError,
+    @JsonKey(includeFromJson: false, includeToJson: false)
+    FirebaseException? isError,
     @Default([]) List<Bloc> bloc,
   }) = _Delete;
 
-  factory BlocState.fromJson(Map<String, dynamic> json) => _$BlocStateFromJson(json);
+  factory BlocState.fromJson(Map<String, dynamic> json) =>
+      _$BlocStateFromJson(json);
 }

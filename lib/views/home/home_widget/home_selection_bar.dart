@@ -11,13 +11,11 @@ class HomeSelectionBar extends ConsumerWidget {
   final Set<UserPlanSummary> selectedPlans;
   final bool selectionMode;
   final List<SelectionBarModel> selectionBarModel;
-  final List<SelectionPopupMenuModel> selectionPopupMenuModel;
   const HomeSelectionBar({
     super.key,
     required this.selectedPlans,
     required this.selectionMode,
     required this.selectionBarModel,
-    required this.selectionPopupMenuModel,
   });
 
   @override
@@ -39,7 +37,8 @@ class HomeSelectionBar extends ConsumerWidget {
               bottomRight: Radius.circular(AppConstants.smallPadding),
             ),
             border: Border(
-              bottom: BorderSide(color: Theme.of(context).colorScheme.primary, width: 2),
+              bottom: BorderSide(
+                  color: Theme.of(context).colorScheme.primary, width: 2),
             ),
           ),
           child: Column(
@@ -52,7 +51,9 @@ class HomeSelectionBar extends ConsumerWidget {
                   IconButton(
                     icon: const Icon(Icons.clear),
                     onPressed: () {
-                      ref.read(HomeProvider.selectedPlansProvider.notifier).state = {};
+                      ref
+                          .read(HomeProvider.selectedPlansProvider.notifier)
+                          .state = {};
                     },
                     tooltip: 'Seçimi temizle',
                   ).scale(
@@ -71,7 +72,6 @@ class HomeSelectionBar extends ConsumerWidget {
                       return IconButton(
                         visualDensity: const VisualDensity(
                           horizontal: VisualDensity.minimumDensity,
-                          vertical: VisualDensity.minimumDensity,
                         ),
                         icon: Icon(e.icon),
                         onPressed: e.onTap,
@@ -79,20 +79,7 @@ class HomeSelectionBar extends ConsumerWidget {
                       );
                     },
                   ),
-                  PopupMenuButton(itemBuilder: (context) {
-                    return selectionPopupMenuModel.map((e) {
-                      return PopupMenuItem(
-                        onTap: e.onTap,
-                        child: Row(
-                          children: [
-                            Icon(e.icon),
-                            const SizedBox(width: AppConstants.defaultPadding),
-                            Text(e.name),
-                          ],
-                        ),
-                      );
-                    }).toList();
-                  }),
+                  const SizedBox(width: AppConstants.smallPadding),
                 ],
               ),
             ],

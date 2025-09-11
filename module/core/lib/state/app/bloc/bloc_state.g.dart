@@ -6,8 +6,7 @@ part of 'bloc_state.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$InitialImpl _$$InitialImplFromJson(Map<String, dynamic> json) =>
-    _$InitialImpl(
+_Initial _$InitialFromJson(Map<String, dynamic> json) => _Initial(
       isLoading: json['isLoading'] as bool? ?? false,
       isSuccess: json['isSuccess'] as bool? ?? false,
       bloc: (json['bloc'] as List<dynamic>?)
@@ -17,15 +16,14 @@ _$InitialImpl _$$InitialImplFromJson(Map<String, dynamic> json) =>
       $type: json['runtimeType'] as String?,
     );
 
-Map<String, dynamic> _$$InitialImplToJson(_$InitialImpl instance) =>
-    <String, dynamic>{
+Map<String, dynamic> _$InitialToJson(_Initial instance) => <String, dynamic>{
       'isLoading': instance.isLoading,
       'isSuccess': instance.isSuccess,
       'bloc': instance.bloc,
       'runtimeType': instance.$type,
     };
 
-_$GetImpl _$$GetImplFromJson(Map<String, dynamic> json) => _$GetImpl(
+_Get _$GetFromJson(Map<String, dynamic> json) => _Get(
       isLoading: json['isLoading'] as bool? ?? false,
       isSuccess: json['isSuccess'] as bool? ?? false,
       bloc: (json['bloc'] as List<dynamic>?)
@@ -35,15 +33,14 @@ _$GetImpl _$$GetImplFromJson(Map<String, dynamic> json) => _$GetImpl(
       $type: json['runtimeType'] as String?,
     );
 
-Map<String, dynamic> _$$GetImplToJson(_$GetImpl instance) => <String, dynamic>{
+Map<String, dynamic> _$GetToJson(_Get instance) => <String, dynamic>{
       'isLoading': instance.isLoading,
       'isSuccess': instance.isSuccess,
       'bloc': instance.bloc,
       'runtimeType': instance.$type,
     };
 
-_$GetByIdImpl _$$GetByIdImplFromJson(Map<String, dynamic> json) =>
-    _$GetByIdImpl(
+_GetById _$GetByIdFromJson(Map<String, dynamic> json) => _GetById(
       isLoading: json['isLoading'] as bool? ?? false,
       isSuccess: json['isSuccess'] as bool? ?? false,
       bloc: (json['bloc'] as List<dynamic>?)
@@ -53,15 +50,14 @@ _$GetByIdImpl _$$GetByIdImplFromJson(Map<String, dynamic> json) =>
       $type: json['runtimeType'] as String?,
     );
 
-Map<String, dynamic> _$$GetByIdImplToJson(_$GetByIdImpl instance) =>
-    <String, dynamic>{
+Map<String, dynamic> _$GetByIdToJson(_GetById instance) => <String, dynamic>{
       'isLoading': instance.isLoading,
       'isSuccess': instance.isSuccess,
       'bloc': instance.bloc,
       'runtimeType': instance.$type,
     };
 
-_$CreateImpl _$$CreateImplFromJson(Map<String, dynamic> json) => _$CreateImpl(
+_Create _$CreateFromJson(Map<String, dynamic> json) => _Create(
       isLoading: json['isLoading'] as bool? ?? false,
       isSuccess: json['isSuccess'] as bool? ?? false,
       bloc: (json['bloc'] as List<dynamic>?)
@@ -71,15 +67,14 @@ _$CreateImpl _$$CreateImplFromJson(Map<String, dynamic> json) => _$CreateImpl(
       $type: json['runtimeType'] as String?,
     );
 
-Map<String, dynamic> _$$CreateImplToJson(_$CreateImpl instance) =>
-    <String, dynamic>{
+Map<String, dynamic> _$CreateToJson(_Create instance) => <String, dynamic>{
       'isLoading': instance.isLoading,
       'isSuccess': instance.isSuccess,
       'bloc': instance.bloc,
       'runtimeType': instance.$type,
     };
 
-_$UpdateImpl _$$UpdateImplFromJson(Map<String, dynamic> json) => _$UpdateImpl(
+_Update _$UpdateFromJson(Map<String, dynamic> json) => _Update(
       isLoading: json['isLoading'] as bool? ?? false,
       isSuccess: json['isSuccess'] as bool? ?? false,
       bloc: (json['bloc'] as List<dynamic>?)
@@ -89,15 +84,14 @@ _$UpdateImpl _$$UpdateImplFromJson(Map<String, dynamic> json) => _$UpdateImpl(
       $type: json['runtimeType'] as String?,
     );
 
-Map<String, dynamic> _$$UpdateImplToJson(_$UpdateImpl instance) =>
-    <String, dynamic>{
+Map<String, dynamic> _$UpdateToJson(_Update instance) => <String, dynamic>{
       'isLoading': instance.isLoading,
       'isSuccess': instance.isSuccess,
       'bloc': instance.bloc,
       'runtimeType': instance.$type,
     };
 
-_$DeleteImpl _$$DeleteImplFromJson(Map<String, dynamic> json) => _$DeleteImpl(
+_Delete _$DeleteFromJson(Map<String, dynamic> json) => _Delete(
       isLoading: json['isLoading'] as bool? ?? false,
       isSuccess: json['isSuccess'] as bool? ?? false,
       bloc: (json['bloc'] as List<dynamic>?)
@@ -107,8 +101,7 @@ _$DeleteImpl _$$DeleteImplFromJson(Map<String, dynamic> json) => _$DeleteImpl(
       $type: json['runtimeType'] as String?,
     );
 
-Map<String, dynamic> _$$DeleteImplToJson(_$DeleteImpl instance) =>
-    <String, dynamic>{
+Map<String, dynamic> _$DeleteToJson(_Delete instance) => <String, dynamic>{
       'isLoading': instance.isLoading,
       'isSuccess': instance.isSuccess,
       'bloc': instance.bloc,

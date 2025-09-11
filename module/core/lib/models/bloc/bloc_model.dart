@@ -8,7 +8,7 @@ part 'bloc_model.freezed.dart';
 part 'bloc_model.g.dart';
 
 @freezed
-class Bloc with _$Bloc {
+abstract class Bloc with _$Bloc {
   const factory Bloc({
     required String id,
     required String? title,
@@ -16,9 +16,12 @@ class Bloc with _$Bloc {
     required List<Messages> messages,
     required bool isCompleted,
     required int order,
-    @JsonKey(fromJson: _dateTimeFromJsonNonNull, toJson: _dateTimeToJson) required DateTime createdAt,
-    @JsonKey(fromJson: _dateTimeFromJsonNonNull, toJson: _dateTimeToJson) required DateTime updatedAt,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson) required DateTime? completedAt,
+    @JsonKey(fromJson: _dateTimeFromJsonNonNull, toJson: _dateTimeToJson)
+    required DateTime createdAt,
+    @JsonKey(fromJson: _dateTimeFromJsonNonNull, toJson: _dateTimeToJson)
+    required DateTime updatedAt,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    required DateTime? completedAt,
   }) = BlocList;
 
   factory Bloc.fromJson(Map<String, dynamic> json) => _$BlocFromJson(json);

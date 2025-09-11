@@ -24,7 +24,8 @@ class TagsRepo extends _$TagsRepo {
   Stream<List<TagsModel>> tagsStream() {
     if (_userId.isEmpty) return Stream.value([]);
     try {
-      Query<Map<String, dynamic>> baseQuery = _firestore.collection('users').doc(_userId).collection('tags');
+      Query<Map<String, dynamic>> baseQuery =
+          _firestore.collection('users').doc(_userId).collection('tags');
 
       return baseQuery.orderBy('order').snapshots().map((s) {
         final docs = s.docs.toList();
@@ -39,10 +40,66 @@ class TagsRepo extends _$TagsRepo {
     }
   }
 
-  Future<TagsModel> createTag({required String name, required String color, int? order}) async {
+  Future<void> manageTag({
+    required String action,
+    required TagsModel? tagData,
+    required String tagId,
+  }) async {
+    state = const TagsState.manage(isLoading: true);
+    final callable = _functions.httpsCallable('manageTag');
+    try {
+      switch (action) {
+        case 'create':
+          final result = await callable.call(<String, dynamic>{
+            'action': action,
+            'tagData': tagData?.toJson(),
+            'tagId': tagId,
+          });
+          state = const TagsState.manage(
+            isSuccess: true,
+            isLoading: false,
+          );
+          return result.data;
+        case 'update':
+          final result = await callable.call(<String, dynamic>{
+            'action': action,
+            'tagData': tagData?.toJson(),
+            'tagId': tagId,
+          });
+          state = const TagsState.manage(
+            isSuccess: true,
+            isLoading: false,
+          );
+          return result.data;
+        case 'delete':
+          final result = await callable.call(<String, dynamic>{
+            'action': action,
+            'tagData': null,
+            'tagId': tagId,
+          });
+          state = const TagsState.manage(
+            isSuccess: true,
+            isLoading: false,
+          );
+          return result.data;
+        default:
+          throw Exception('Invalid action: $action');
+      }
+    } on FirebaseFunctionsException catch (e) {
+      state = TagsState.manage(
+          isError: FirebaseException(
+              plugin: 'Functions', code: e.code, message: e.message));
+    } on FirebaseException catch (e) {
+      state = TagsState.manage(isError: e);
+    }
+  }
+
+  Future<TagsModel> createTag(
+      {required String name, required String color, int? order}) async {
     state = const TagsState.create(isLoading: true);
     try {
-      final tagsCollection = _firestore.collection('users').doc(_userId).collection('tags');
+      final tagsCollection =
+          _firestore.collection('users').doc(_userId).collection('tags');
 
       final newTagRef = tagsCollection.doc();
       final newTag = TagsModel(
@@ -99,7 +156,12 @@ class TagsRepo extends _$TagsRepo {
 
       updateData['updatedAt'] = FieldValue.serverTimestamp();
 
-      await _firestore.collection('users').doc(_userId).collection('tags').doc(tagId).update(updateData);
+      await _firestore
+          .collection('users')
+          .doc(_userId)
+          .collection('tags')
+          .doc(tagId)
+          .update(updateData);
       state = const TagsState.update(
         isSuccess: true,
         isLoading: false,
@@ -117,11 +179,6 @@ class TagsRepo extends _$TagsRepo {
       isLoading: true,
     );
     try {
-      await _firestore.collection('users').doc(_userId).collection('tags').doc(tagId).delete();
-      // Not: Bir etiket silindiğinde, diğer etiketlerin 'order' değerlerini
-      // yeniden düzenlemek gerekebilir. Bu, daha karmaşık bir işlem gerektirir
-      // ve şimdilik kapsam dışı bırakılmıştır. En iyi yöntem, bunu bir Cloud Function
-      // ile tetiklemektir.
       state = const TagsState.delete(
         isSuccess: true,
         isLoading: false,
@@ -134,13 +191,9 @@ class TagsRepo extends _$TagsRepo {
     }
   }
 
-  // Bu fonksiyon, toplu sıralama güncellemesi için en verimli yöntem
-  // olduğundan bir Cloud Function olarak kalmalıdır.
   Future<void> updateTagsOrder(List<TagsModel> tags) async {
     state = const TagsState.reorder(isLoading: true);
     try {
-      // Bu fonksiyonun çalışması için `functions/index.js` içinde
-      // `updateTagsOrder` adında bir Cloud Function olmalıdır.
       final callable = _functions.httpsCallable('updateTagsOrder');
       final orderedTagIds = tags.map((tag) => tag.id).toList();
       await callable.call(<String, dynamic>{
@@ -148,7 +201,9 @@ class TagsRepo extends _$TagsRepo {
       });
       state = const TagsState.reorder(isSuccess: true);
     } on FirebaseFunctionsException catch (e) {
-      state = TagsState.reorder(isError: FirebaseException(plugin: 'Functions', code: e.code, message: e.message));
+      state = TagsState.reorder(
+          isError: FirebaseException(
+              plugin: 'Functions', code: e.code, message: e.message));
     } on FirebaseException catch (e) {
       state = TagsState.reorder(isError: e);
     }

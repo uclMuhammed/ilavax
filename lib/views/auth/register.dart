@@ -1,3 +1,4 @@
+import 'package:core/state/auth/auth_state.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -83,7 +84,8 @@ class _RegisterState extends ConsumerState<Register> with RegisterMixin {
                     text: RegisterStrings.showPassword,
                     value: ref.watch(_isPasswordVisible),
                     onChanged: (value) {
-                      ref.read(_isPasswordVisible.notifier).state = value ?? false;
+                      ref.read(_isPasswordVisible.notifier).state =
+                          value ?? false;
                     },
                   ),
                   MyButton(

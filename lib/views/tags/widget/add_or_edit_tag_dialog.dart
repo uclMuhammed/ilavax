@@ -14,7 +14,8 @@ class AddOrEditTagDialog extends ConsumerStatefulWidget {
   final int? order;
 
   @override
-  ConsumerState<ConsumerStatefulWidget> createState() => _AddOrEditTagDialogState();
+  ConsumerState<ConsumerStatefulWidget> createState() =>
+      _AddOrEditTagDialogState();
 }
 
 class _AddOrEditTagDialogState extends ConsumerState<AddOrEditTagDialog> {
@@ -23,11 +24,13 @@ class _AddOrEditTagDialogState extends ConsumerState<AddOrEditTagDialog> {
   @override
   Widget build(BuildContext context) {
     final isEditing = widget.tag != null;
-    final nameControllerProvider = StateProvider.autoDispose<TextEditingController>(
-        (ref) => TextEditingController(text: isEditing ? widget.tag!.name : ''));
-    final selectedColorProvider =
-        StateProvider.autoDispose<Color>((ref) => isEditing ? widget.tag!.color.toColor() : Colors.blue);
-    final hexControllerProvider = StateProvider.autoDispose<TextEditingController>((ref) {
+    final nameControllerProvider =
+        StateProvider.autoDispose<TextEditingController>((ref) =>
+            TextEditingController(text: isEditing ? widget.tag!.name : ''));
+    final selectedColorProvider = StateProvider.autoDispose<Color>(
+        (ref) => isEditing ? widget.tag!.color.toColor() : Colors.blue);
+    final hexControllerProvider =
+        StateProvider.autoDispose<TextEditingController>((ref) {
       final color = ref.watch(selectedColorProvider);
       return TextEditingController(
         text: '#${color.value.toRadixString(16).substring(2).toUpperCase()}',
@@ -42,7 +45,8 @@ class _AddOrEditTagDialogState extends ConsumerState<AddOrEditTagDialog> {
 
       // Renk seçildiğinde hex kodunu güncellemek için listener
       ref.listen(selectedColorProvider, (previous, next) {
-        final currentHex = '#${next.value.toRadixString(16).substring(2).toUpperCase()}';
+        final currentHex =
+            '#${next.value.toRadixString(16).substring(2).toUpperCase()}';
         if (hexController.text != currentHex) {
           hexController.text = currentHex;
         }
@@ -59,7 +63,8 @@ class _AddOrEditTagDialogState extends ConsumerState<AddOrEditTagDialog> {
               if (mounted) context.pop();
             } else if (isError != null) {
               if (mounted) context.pop();
-              showISnackBar(context, message: isError.message.toString(), type: AlertType.error);
+              showISnackBar(context,
+                  message: isError.message.toString(), type: AlertType.error);
             }
           },
           create: (isLoading, isError, isSuccess) {
@@ -68,7 +73,21 @@ class _AddOrEditTagDialogState extends ConsumerState<AddOrEditTagDialog> {
             } else if (!isLoading) {
               ref.read(TagsProvider.loading.notifier).state = false;
             } else if (isError != null) {
-              showISnackBar(context, message: isError.message.toString(), type: AlertType.error);
+              showISnackBar(context,
+                  message: isError.message.toString(), type: AlertType.error);
+            }
+          },
+          manage: (isLoading, isError, isSuccess) {
+            if (isLoading) {
+              ref.read(TagsProvider.loading.notifier).state = true;
+            } else if (!isLoading) {
+              ref.read(TagsProvider.loading.notifier).state = false;
+            } else if (isSuccess) {
+              if (mounted) context.pop();
+            } else if (isError != null) {
+              if (mounted) context.pop();
+              showISnackBar(context,
+                  message: isError.message.toString(), type: AlertType.error);
             }
           },
         );
@@ -97,7 +116,8 @@ class _AddOrEditTagDialogState extends ConsumerState<AddOrEditTagDialog> {
                   },
                 ),
                 const SizedBox(height: AppConstants.defaultPadding),
-                Text('Renk Seç', style: Theme.of(context).textTheme.titleMedium),
+                Text('Renk Seç',
+                    style: Theme.of(context).textTheme.titleMedium),
                 const SizedBox(height: AppConstants.smallPadding),
                 Center(
                   child: Wrap(
@@ -109,10 +129,12 @@ class _AddOrEditTagDialogState extends ConsumerState<AddOrEditTagDialog> {
                       Colors.primaries.length,
                       (index) {
                         final color = Colors.primaries[index];
-                        final bool isSelected = selectedColor.value == color.value;
+                        final bool isSelected =
+                            selectedColor.value == color.value;
                         return GestureDetector(
                           onTap: () {
-                            ref.read(selectedColorProvider.notifier).state = color;
+                            ref.read(selectedColorProvider.notifier).state =
+                                color;
                           },
                           child: Container(
                             width: context.appWidth * 0.1,
@@ -122,9 +144,14 @@ class _AddOrEditTagDialogState extends ConsumerState<AddOrEditTagDialog> {
                               borderRadius: const BorderRadius.all(
                                 Radius.circular(AppConstants.smallBorderRadius),
                               ),
-                              border: isSelected ? Border.all(color: context.onSurfaceColor, width: 2.5) : null,
+                              border: isSelected
+                                  ? Border.all(
+                                      color: context.onSurfaceColor, width: 2.5)
+                                  : null,
                             ),
-                            child: isSelected ? Icon(Icons.check, color: context.surfaceColor) : null,
+                            child: isSelected
+                                ? Icon(Icons.check, color: context.surfaceColor)
+                                : null,
                           ),
                         );
                       },
@@ -193,15 +220,26 @@ class _AddOrEditTagDialogState extends ConsumerState<AddOrEditTagDialog> {
                 if (formKey.currentState?.validate() ?? false) {
                   final repo = ref.read(tagsRepoProvider.notifier);
                   final future = isEditing
-                      ? repo.updateTag(
-                          widget.tag!.id,
-                          name: nameController.text,
-                          color: hexController.text,
+                      ? repo.manageTag(
+                          action: 'update',
+                          tagData: widget.tag?.copyWith(
+                            name: nameController.text.trim(),
+                            color: hexController.text.trim(),
+                            updatedAt: DateTime.now(),
+                          ),
+                          tagId: widget.tag!.id,
                         )
-                      : repo.createTag(
-                          name: nameController.text,
-                          color: hexController.text,
-                          order: widget.order,
+                      : repo.manageTag(
+                          action: 'create',
+                          tagData: TagsModel(
+                            id: '',
+                            name: nameController.text.trim(),
+                            color: hexController.text.trim(),
+                            order: widget.order ?? 1,
+                            createdAt: DateTime.now(),
+                            updatedAt: DateTime.now(),
+                          ),
+                          tagId: '',
                         );
 
                   // await ile işlemin bitmesini bekle

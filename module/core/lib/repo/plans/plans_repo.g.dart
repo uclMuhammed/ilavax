@@ -6,7 +6,7 @@ part of 'plans_repo.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$plansRepoHash() => r'b1c85e6e24e284d1e9d9807d42afe6fa7e18af8a';
+String _$plansRepoHash() => r'0ba8f007806b465f86be2fbfb8fec4411660cfbe';
 
 /// See also [PlansRepo].
 @ProviderFor(PlansRepo)

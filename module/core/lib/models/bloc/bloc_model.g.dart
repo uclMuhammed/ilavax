@@ -6,8 +6,7 @@ part of 'bloc_model.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$BlocListImpl _$$BlocListImplFromJson(Map<String, dynamic> json) =>
-    _$BlocListImpl(
+BlocList _$BlocListFromJson(Map<String, dynamic> json) => BlocList(
       id: json['id'] as String,
       title: json['title'] as String?,
       contentList: (json['contentList'] as List<dynamic>)
@@ -23,8 +22,7 @@ _$BlocListImpl _$$BlocListImplFromJson(Map<String, dynamic> json) =>
       completedAt: _dateTimeFromJson(json['completedAt']),
     );
 
-Map<String, dynamic> _$$BlocListImplToJson(_$BlocListImpl instance) =>
-    <String, dynamic>{
+Map<String, dynamic> _$BlocListToJson(BlocList instance) => <String, dynamic>{
       'id': instance.id,
       'title': instance.title,
       'contentList': instance.contentList,

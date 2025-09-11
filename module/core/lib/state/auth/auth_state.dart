@@ -28,57 +28,65 @@ class UserConverter implements JsonConverter<User?, Map<String, dynamic>?> {
 }
 
 @freezed
-class AuthState with _$AuthState {
+abstract class AuthState with _$AuthState {
   const factory AuthState.signIn({
     @Default(false) bool isLoading,
-    @JsonKey(includeFromJson: false, includeToJson: false) FirebaseAuthException? error,
+    @JsonKey(includeFromJson: false, includeToJson: false)
+    FirebaseAuthException? error,
     @UserConverter() User? user,
     @Default(false) bool isSuccess,
   }) = _SignIn;
 
   const factory AuthState.signUp({
     @Default(false) bool isLoading,
-    @JsonKey(includeFromJson: false, includeToJson: false) FirebaseAuthException? error,
+    @JsonKey(includeFromJson: false, includeToJson: false)
+    FirebaseAuthException? error,
     @UserConverter() User? user,
     @Default(false) bool isSuccess,
   }) = _SignUp;
 
   const factory AuthState.signOut({
     @Default(false) bool isLoading,
-    @JsonKey(includeFromJson: false, includeToJson: false) FirebaseAuthException? error,
+    @JsonKey(includeFromJson: false, includeToJson: false)
+    FirebaseAuthException? error,
     @UserConverter() User? user,
     @Default(false) bool isSuccess,
   }) = _SignOut;
 
   const factory AuthState.reload({
     @Default(false) bool isLoading,
-    @JsonKey(includeFromJson: false, includeToJson: false) FirebaseAuthException? error,
+    @JsonKey(includeFromJson: false, includeToJson: false)
+    FirebaseAuthException? error,
     @UserConverter() User? user,
     @Default(false) bool isSuccess,
   }) = _Reload;
 
   const factory AuthState.verify({
     @Default(false) bool isLoading,
-    @JsonKey(includeFromJson: false, includeToJson: false) FirebaseAuthException? error,
+    @JsonKey(includeFromJson: false, includeToJson: false)
+    FirebaseAuthException? error,
     @UserConverter() User? user,
     @Default(false) bool isSuccess,
   }) = _Verify;
 
   const factory AuthState.reset({
     @Default(false) bool isLoading,
-    @JsonKey(includeFromJson: false, includeToJson: false) FirebaseAuthException? error,
+    @JsonKey(includeFromJson: false, includeToJson: false)
+    FirebaseAuthException? error,
     @UserConverter() User? user,
     @Default(false) bool isSuccess,
   }) = _Reset;
 
   const factory AuthState.initial({
     @Default(false) bool isLoading,
-    @JsonKey(includeFromJson: false, includeToJson: false) FirebaseAuthException? error,
+    @JsonKey(includeFromJson: false, includeToJson: false)
+    FirebaseAuthException? error,
     @UserConverter() User? user,
     @Default(false) bool isSuccess,
   }) = _Initial;
 
-  factory AuthState.fromJson(Map<String, dynamic> json) => _$AuthStateFromJson(json);
+  factory AuthState.fromJson(Map<String, dynamic> json) =>
+      _$AuthStateFromJson(json);
 }
 
 // Extension Methods

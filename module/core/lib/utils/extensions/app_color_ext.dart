@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 extension AppColorExt on BuildContext {
   //
+  Brightness get brightness => Theme.of(this).brightness;
+  //
   Color get primaryColor => Theme.of(this).colorScheme.primary;
   //
   Color get secondaryColor => Theme.of(this).colorScheme.secondary;

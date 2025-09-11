@@ -6,9 +6,8 @@ part of 'user_plan_summary.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$UserPlanSummaryImpl _$$UserPlanSummaryImplFromJson(
-        Map<String, dynamic> json) =>
-    _$UserPlanSummaryImpl(
+_UserPlanSummary _$UserPlanSummaryFromJson(Map<String, dynamic> json) =>
+    _UserPlanSummary(
       id: json['id'] as String,
       title: json['title'] as String,
       ownerId: json['ownerId'] as String,
@@ -30,8 +29,7 @@ _$UserPlanSummaryImpl _$$UserPlanSummaryImplFromJson(
       trashedAt: _dateTimeFromJson(json['trashedAt']),
     );
 
-Map<String, dynamic> _$$UserPlanSummaryImplToJson(
-        _$UserPlanSummaryImpl instance) =>
+Map<String, dynamic> _$UserPlanSummaryToJson(_UserPlanSummary instance) =>
     <String, dynamic>{
       'id': instance.id,
       'title': instance.title,

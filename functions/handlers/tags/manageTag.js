@@ -1,31 +1,6 @@
-
 const functions = require("firebase-functions");
-const { admin, db } = require("../utils/admin");
+const { admin, db } = require("../../utils/admin");
 
-// 8. Kullanıcının etiketlerini getiren fonksiyon
-exports.getTags = functions.https.onCall(async (data, context) => {
-  try {
-    if (!context.auth) {
-      throw new functions.https.HttpsError("unauthenticated", "Bu işlemi yapmak için giriş yapmalısınız.");
-    }
-    const userId = context.auth.uid;
-
-    const tagsSnapshot = await db.collection("users").doc(userId).collection("tags").orderBy("order").get();
-    
-    const tags = tagsSnapshot.docs.map(doc => doc.data());
-
-    return { success: true, tags: tags };
-
-  } catch (error) {
-    console.error("Etiketleri getirme hatası:", error);
-    if (error instanceof functions.https.HttpsError) {
-      throw error;
-    }
-    throw new functions.https.HttpsError("internal", "Etiketler getirilemedi.");
-  }
-});
-
-// 9. Etiket oluşturma, güncelleme ve silme
 exports.manageTag = functions.https.onCall(async (data, context) => {
   try {
     if (!context.auth) {
@@ -67,8 +42,31 @@ exports.manageTag = functions.https.onCall(async (data, context) => {
         if (!tagId) {
           throw new functions.https.HttpsError("invalid-argument", "Etiket silmek için `tagId` gereklidir.");
         }
-        await userTagsRef.doc(tagId).delete();
-        return { success: true, tagId: tagId };
+
+        // 1. Atomik işlemler için bir batch oluştur.
+        const batch = db.batch();
+
+        // 2. Etiketin kendisini silme işlemini batch'e ekle.
+        const tagRef = userTagsRef.doc(tagId);
+        batch.delete(tagRef);
+
+        // 3. Bu etiketi kullanan tüm userPlanSummary belgelerini bul.
+        // collectionGroup sorgusu, tüm 'plans' altındaki 'userPlanSummary' koleksiyonlarını tarar.
+        const summariesSnapshot = await db.collectionGroup('userPlanSummary')
+          .where('userId', '==', userId)
+          .where('tags', 'array-contains', tagId)
+          .get();
+
+        // 4. Bulunan her summary belgesinden etiket ID'sini kaldır.
+        summariesSnapshot.forEach(doc => {
+          batch.update(doc.ref, { tags: admin.firestore.FieldValue.arrayRemove(tagId) });
+        });
+
+        // 5. Tüm işlemleri tek seferde gerçekleştir.
+        await batch.commit();
+
+        console.log(`Etiket ${tagId} silindi ve ${summariesSnapshot.size} plandan referansı temizlendi.`);
+        return { success: true, tagId: tagId, cleanedSummaries: summariesSnapshot.size };
       }
       default:
         throw new functions.https.HttpsError("invalid-argument", 'Geçersiz `action` belirtildi. "create", "update", veya "delete" olmalıdır.');
@@ -77,33 +75,5 @@ exports.manageTag = functions.https.onCall(async (data, context) => {
     console.error("Etiket yönetimi hatası:", error);
     if (error instanceof functions.https.HttpsError) throw error;
     throw new functions.https.HttpsError("internal", "Etiket işlemi başarısız oldu.");
-  }
-});
-
-// 10. Etiketlerin sırasını toplu olarak güncelleyen fonksiyon
-exports.updateTagsOrder = functions.https.onCall(async (data, context) => {
-  try {
-    if (!context.auth) {
-      throw new functions.https.HttpsError("unauthenticated", "Bu işlemi yapmak için giriş yapmalısınız.");
-    }
-    const userId = context.auth.uid;
-    const { orderedTagIds } = data;
-
-    if (!Array.isArray(orderedTagIds)) {
-      throw new functions.https.HttpsError("invalid-argument", "`orderedTagIds` geçerli bir dizi olmalıdır.");
-    }
-
-    const batch = db.batch();
-    const userTagsRef = db.collection("users").doc(userId).collection("tags");
-
-    orderedTagIds.forEach((tagId, index) => {
-      batch.update(userTagsRef.doc(tagId), { order: index });
-    });
-
-    await batch.commit();
-    return { success: true };
-  } catch (error) {
-    console.error("Etiket sırasını güncelleme hatası:", error);
-    throw new functions.https.HttpsError("internal", "Etiket sırası güncellenemedi.");
   }
 });

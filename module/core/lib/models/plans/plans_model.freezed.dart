@@ -1,5 +1,5 @@
-// coverage:ignore-file
 // GENERATED CODE - DO NOT MODIFY BY HAND
+// coverage:ignore-file
 // ignore_for_file: type=lint
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
@@ -9,117 +9,74 @@ part of 'plans_model.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// dart format off
 T _$identity<T>(T value) => value;
-
-final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
-
 PlansModel _$PlansModelFromJson(Map<String, dynamic> json) {
   return _Plans.fromJson(json);
 }
 
 /// @nodoc
 mixin _$PlansModel {
-  String get id => throw _privateConstructorUsedError;
-  String get title => throw _privateConstructorUsedError;
-  String get ownerId => throw _privateConstructorUsedError;
-  List<String> get userIds => throw _privateConstructorUsedError;
-  Map<String, String> get userPhotoURLs => throw _privateConstructorUsedError;
+  String get id;
+  String get title;
+  String get ownerId;
+  List<String> get userIds;
+  Map<String, String> get userPhotoURLs;
   @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeFromJson)
-  DateTime? get createdAt => throw _privateConstructorUsedError;
+  DateTime? get createdAt;
   @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
-  DateTime? get updatedAt => throw _privateConstructorUsedError;
-
-  /// Serializes this PlansModel to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  DateTime? get updatedAt;
 
   /// Create a copy of PlansModel
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
-  $PlansModelCopyWith<PlansModel> get copyWith =>
-      throw _privateConstructorUsedError;
-}
-
-/// @nodoc
-abstract class $PlansModelCopyWith<$Res> {
-  factory $PlansModelCopyWith(
-          PlansModel value, $Res Function(PlansModel) then) =
-      _$PlansModelCopyWithImpl<$Res, PlansModel>;
-  @useResult
-  $Res call(
-      {String id,
-      String title,
-      String ownerId,
-      List<String> userIds,
-      Map<String, String> userPhotoURLs,
-      @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeFromJson)
-      DateTime? createdAt,
-      @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
-      DateTime? updatedAt});
-}
-
-/// @nodoc
-class _$PlansModelCopyWithImpl<$Res, $Val extends PlansModel>
-    implements $PlansModelCopyWith<$Res> {
-  _$PlansModelCopyWithImpl(this._value, this._then);
-
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
-
-  /// Create a copy of PlansModel
-  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
+  $PlansModelCopyWith<PlansModel> get copyWith =>
+      _$PlansModelCopyWithImpl<PlansModel>(this as PlansModel, _$identity);
+
+  /// Serializes this PlansModel to a JSON map.
+  Map<String, dynamic> toJson();
+
   @override
-  $Res call({
-    Object? id = null,
-    Object? title = null,
-    Object? ownerId = null,
-    Object? userIds = null,
-    Object? userPhotoURLs = null,
-    Object? createdAt = freezed,
-    Object? updatedAt = freezed,
-  }) {
-    return _then(_value.copyWith(
-      id: null == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as String,
-      title: null == title
-          ? _value.title
-          : title // ignore: cast_nullable_to_non_nullable
-              as String,
-      ownerId: null == ownerId
-          ? _value.ownerId
-          : ownerId // ignore: cast_nullable_to_non_nullable
-              as String,
-      userIds: null == userIds
-          ? _value.userIds
-          : userIds // ignore: cast_nullable_to_non_nullable
-              as List<String>,
-      userPhotoURLs: null == userPhotoURLs
-          ? _value.userPhotoURLs
-          : userPhotoURLs // ignore: cast_nullable_to_non_nullable
-              as Map<String, String>,
-      createdAt: freezed == createdAt
-          ? _value.createdAt
-          : createdAt // ignore: cast_nullable_to_non_nullable
-              as DateTime?,
-      updatedAt: freezed == updatedAt
-          ? _value.updatedAt
-          : updatedAt // ignore: cast_nullable_to_non_nullable
-              as DateTime?,
-    ) as $Val);
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is PlansModel &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.title, title) || other.title == title) &&
+            (identical(other.ownerId, ownerId) || other.ownerId == ownerId) &&
+            const DeepCollectionEquality().equals(other.userIds, userIds) &&
+            const DeepCollectionEquality()
+                .equals(other.userPhotoURLs, userPhotoURLs) &&
+            (identical(other.createdAt, createdAt) ||
+                other.createdAt == createdAt) &&
+            (identical(other.updatedAt, updatedAt) ||
+                other.updatedAt == updatedAt));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+      runtimeType,
+      id,
+      title,
+      ownerId,
+      const DeepCollectionEquality().hash(userIds),
+      const DeepCollectionEquality().hash(userPhotoURLs),
+      createdAt,
+      updatedAt);
+
+  @override
+  String toString() {
+    return 'PlansModel(id: $id, title: $title, ownerId: $ownerId, userIds: $userIds, userPhotoURLs: $userPhotoURLs, createdAt: $createdAt, updatedAt: $updatedAt)';
   }
 }
 
 /// @nodoc
-abstract class _$$PlansImplCopyWith<$Res> implements $PlansModelCopyWith<$Res> {
-  factory _$$PlansImplCopyWith(
-          _$PlansImpl value, $Res Function(_$PlansImpl) then) =
-      __$$PlansImplCopyWithImpl<$Res>;
-  @override
+abstract mixin class $PlansModelCopyWith<$Res> {
+  factory $PlansModelCopyWith(
+          PlansModel value, $Res Function(PlansModel) _then) =
+      _$PlansModelCopyWithImpl;
   @useResult
   $Res call(
       {String id,
@@ -134,12 +91,11 @@ abstract class _$$PlansImplCopyWith<$Res> implements $PlansModelCopyWith<$Res> {
 }
 
 /// @nodoc
-class __$$PlansImplCopyWithImpl<$Res>
-    extends _$PlansModelCopyWithImpl<$Res, _$PlansImpl>
-    implements _$$PlansImplCopyWith<$Res> {
-  __$$PlansImplCopyWithImpl(
-      _$PlansImpl _value, $Res Function(_$PlansImpl) _then)
-      : super(_value, _then);
+class _$PlansModelCopyWithImpl<$Res> implements $PlansModelCopyWith<$Res> {
+  _$PlansModelCopyWithImpl(this._self, this._then);
+
+  final PlansModel _self;
+  final $Res Function(PlansModel) _then;
 
   /// Create a copy of PlansModel
   /// with the given fields replaced by the non-null parameter values.
@@ -154,43 +110,233 @@ class __$$PlansImplCopyWithImpl<$Res>
     Object? createdAt = freezed,
     Object? updatedAt = freezed,
   }) {
-    return _then(_$PlansImpl(
+    return _then(_self.copyWith(
       id: null == id
-          ? _value.id
+          ? _self.id
           : id // ignore: cast_nullable_to_non_nullable
               as String,
       title: null == title
-          ? _value.title
+          ? _self.title
           : title // ignore: cast_nullable_to_non_nullable
               as String,
       ownerId: null == ownerId
-          ? _value.ownerId
+          ? _self.ownerId
           : ownerId // ignore: cast_nullable_to_non_nullable
               as String,
       userIds: null == userIds
-          ? _value._userIds
+          ? _self.userIds
           : userIds // ignore: cast_nullable_to_non_nullable
               as List<String>,
       userPhotoURLs: null == userPhotoURLs
-          ? _value._userPhotoURLs
+          ? _self.userPhotoURLs
           : userPhotoURLs // ignore: cast_nullable_to_non_nullable
               as Map<String, String>,
       createdAt: freezed == createdAt
-          ? _value.createdAt
+          ? _self.createdAt
           : createdAt // ignore: cast_nullable_to_non_nullable
               as DateTime?,
       updatedAt: freezed == updatedAt
-          ? _value.updatedAt
+          ? _self.updatedAt
           : updatedAt // ignore: cast_nullable_to_non_nullable
               as DateTime?,
     ));
   }
 }
 
+/// Adds pattern-matching-related methods to [PlansModel].
+extension PlansModelPatterns on PlansModel {
+  /// A variant of `map` that fallback to returning `orElse`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>(
+    TResult Function(_Plans value)? $default, {
+    required TResult orElse(),
+  }) {
+    final _that = this;
+    switch (_that) {
+      case _Plans() when $default != null:
+        return $default(_that);
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// Callbacks receives the raw object, upcasted.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case final Subclass2 value:
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>(
+    TResult Function(_Plans value) $default,
+  ) {
+    final _that = this;
+    switch (_that) {
+      case _Plans():
+        return $default(_that);
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `map` that fallback to returning `null`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>(
+    TResult? Function(_Plans value)? $default,
+  ) {
+    final _that = this;
+    switch (_that) {
+      case _Plans() when $default != null:
+        return $default(_that);
+      case _:
+        return null;
+    }
+  }
+
+  /// A variant of `when` that fallback to an `orElse` callback.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>(
+    TResult Function(
+            String id,
+            String title,
+            String ownerId,
+            List<String> userIds,
+            Map<String, String> userPhotoURLs,
+            @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeFromJson)
+            DateTime? createdAt,
+            @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+            DateTime? updatedAt)?
+        $default, {
+    required TResult orElse(),
+  }) {
+    final _that = this;
+    switch (_that) {
+      case _Plans() when $default != null:
+        return $default(_that.id, _that.title, _that.ownerId, _that.userIds,
+            _that.userPhotoURLs, _that.createdAt, _that.updatedAt);
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// As opposed to `map`, this offers destructuring.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case Subclass2(:final field2):
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>(
+    TResult Function(
+            String id,
+            String title,
+            String ownerId,
+            List<String> userIds,
+            Map<String, String> userPhotoURLs,
+            @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeFromJson)
+            DateTime? createdAt,
+            @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+            DateTime? updatedAt)
+        $default,
+  ) {
+    final _that = this;
+    switch (_that) {
+      case _Plans():
+        return $default(_that.id, _that.title, _that.ownerId, _that.userIds,
+            _that.userPhotoURLs, _that.createdAt, _that.updatedAt);
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `when` that fallback to returning `null`
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>(
+    TResult? Function(
+            String id,
+            String title,
+            String ownerId,
+            List<String> userIds,
+            Map<String, String> userPhotoURLs,
+            @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeFromJson)
+            DateTime? createdAt,
+            @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+            DateTime? updatedAt)?
+        $default,
+  ) {
+    final _that = this;
+    switch (_that) {
+      case _Plans() when $default != null:
+        return $default(_that.id, _that.title, _that.ownerId, _that.userIds,
+            _that.userPhotoURLs, _that.createdAt, _that.updatedAt);
+      case _:
+        return null;
+    }
+  }
+}
+
 /// @nodoc
 @JsonSerializable()
-class _$PlansImpl implements _Plans {
-  const _$PlansImpl(
+class _Plans implements PlansModel {
+  const _Plans(
       {required this.id,
       required this.title,
       required this.ownerId,
@@ -202,9 +348,7 @@ class _$PlansImpl implements _Plans {
       required this.updatedAt})
       : _userIds = userIds,
         _userPhotoURLs = userPhotoURLs;
-
-  factory _$PlansImpl.fromJson(Map<String, dynamic> json) =>
-      _$$PlansImplFromJson(json);
+  factory _Plans.fromJson(Map<String, dynamic> json) => _$PlansFromJson(json);
 
   @override
   final String id;
@@ -235,16 +379,26 @@ class _$PlansImpl implements _Plans {
   @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
   final DateTime? updatedAt;
 
+  /// Create a copy of PlansModel
+  /// with the given fields replaced by the non-null parameter values.
   @override
-  String toString() {
-    return 'PlansModel(id: $id, title: $title, ownerId: $ownerId, userIds: $userIds, userPhotoURLs: $userPhotoURLs, createdAt: $createdAt, updatedAt: $updatedAt)';
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  _$PlansCopyWith<_Plans> get copyWith =>
+      __$PlansCopyWithImpl<_Plans>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$PlansToJson(
+      this,
+    );
   }
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$PlansImpl &&
+            other is _Plans &&
             (identical(other.id, id) || other.id == id) &&
             (identical(other.title, title) || other.title == title) &&
             (identical(other.ownerId, ownerId) || other.ownerId == ownerId) &&
@@ -269,57 +423,82 @@ class _$PlansImpl implements _Plans {
       createdAt,
       updatedAt);
 
-  /// Create a copy of PlansModel
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  @pragma('vm:prefer-inline')
-  _$$PlansImplCopyWith<_$PlansImpl> get copyWith =>
-      __$$PlansImplCopyWithImpl<_$PlansImpl>(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$PlansImplToJson(
-      this,
-    );
+  String toString() {
+    return 'PlansModel(id: $id, title: $title, ownerId: $ownerId, userIds: $userIds, userPhotoURLs: $userPhotoURLs, createdAt: $createdAt, updatedAt: $updatedAt)';
   }
 }
 
-abstract class _Plans implements PlansModel {
-  const factory _Plans(
-      {required final String id,
-      required final String title,
-      required final String ownerId,
-      required final List<String> userIds,
-      required final Map<String, String> userPhotoURLs,
+/// @nodoc
+abstract mixin class _$PlansCopyWith<$Res>
+    implements $PlansModelCopyWith<$Res> {
+  factory _$PlansCopyWith(_Plans value, $Res Function(_Plans) _then) =
+      __$PlansCopyWithImpl;
+  @override
+  @useResult
+  $Res call(
+      {String id,
+      String title,
+      String ownerId,
+      List<String> userIds,
+      Map<String, String> userPhotoURLs,
       @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeFromJson)
-      required final DateTime? createdAt,
+      DateTime? createdAt,
       @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
-      required final DateTime? updatedAt}) = _$PlansImpl;
+      DateTime? updatedAt});
+}
 
-  factory _Plans.fromJson(Map<String, dynamic> json) = _$PlansImpl.fromJson;
+/// @nodoc
+class __$PlansCopyWithImpl<$Res> implements _$PlansCopyWith<$Res> {
+  __$PlansCopyWithImpl(this._self, this._then);
 
-  @override
-  String get id;
-  @override
-  String get title;
-  @override
-  String get ownerId;
-  @override
-  List<String> get userIds;
-  @override
-  Map<String, String> get userPhotoURLs;
-  @override
-  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeFromJson)
-  DateTime? get createdAt;
-  @override
-  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
-  DateTime? get updatedAt;
+  final _Plans _self;
+  final $Res Function(_Plans) _then;
 
   /// Create a copy of PlansModel
   /// with the given fields replaced by the non-null parameter values.
   @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$PlansImplCopyWith<_$PlansImpl> get copyWith =>
-      throw _privateConstructorUsedError;
+  @pragma('vm:prefer-inline')
+  $Res call({
+    Object? id = null,
+    Object? title = null,
+    Object? ownerId = null,
+    Object? userIds = null,
+    Object? userPhotoURLs = null,
+    Object? createdAt = freezed,
+    Object? updatedAt = freezed,
+  }) {
+    return _then(_Plans(
+      id: null == id
+          ? _self.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as String,
+      title: null == title
+          ? _self.title
+          : title // ignore: cast_nullable_to_non_nullable
+              as String,
+      ownerId: null == ownerId
+          ? _self.ownerId
+          : ownerId // ignore: cast_nullable_to_non_nullable
+              as String,
+      userIds: null == userIds
+          ? _self._userIds
+          : userIds // ignore: cast_nullable_to_non_nullable
+              as List<String>,
+      userPhotoURLs: null == userPhotoURLs
+          ? _self._userPhotoURLs
+          : userPhotoURLs // ignore: cast_nullable_to_non_nullable
+              as Map<String, String>,
+      createdAt: freezed == createdAt
+          ? _self.createdAt
+          : createdAt // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
+      updatedAt: freezed == updatedAt
+          ? _self.updatedAt
+          : updatedAt // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
+    ));
+  }
 }
+
+// dart format on

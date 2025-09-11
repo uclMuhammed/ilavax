@@ -24,16 +24,21 @@ class HomeDrawer extends ConsumerWidget {
             onTap: () {
               if (e.tag == 'home') {
                 context.pop();
-                ref.read(HomeProvider.selectedPlansProvider.notifier).state = {};
-                HomeProvider.filter = PlanFilter.all;
+                ref.read(HomeProvider.selectedPlansProvider.notifier).state =
+                    {};
+                ref.read(HomeProvider.filter.notifier).state = PlanFilter.all;
               } else if (e.tag == 'archive') {
                 context.pop();
-                ref.read(HomeProvider.selectedPlansProvider.notifier).state = {};
-                HomeProvider.filter = PlanFilter.archived;
+                ref.read(HomeProvider.selectedPlansProvider.notifier).state =
+                    {};
+                ref.read(HomeProvider.filter.notifier).state =
+                    PlanFilter.archived;
               } else if (e.tag == 'trash') {
                 context.pop();
-                ref.read(HomeProvider.selectedPlansProvider.notifier).state = {};
-                HomeProvider.filter = PlanFilter.trashed;
+                ref.read(HomeProvider.selectedPlansProvider.notifier).state =
+                    {};
+                ref.read(HomeProvider.filter.notifier).state =
+                    PlanFilter.trashed;
               } else if (e.tag == 'new_label') {
                 context.pushNamed(Routes.tags.name);
               }
@@ -44,7 +49,18 @@ class HomeDrawer extends ConsumerWidget {
       ).toList(),
       tags: tags.when(
         data: (data) {
-          return data.map((e) => MenuButton(title: e.name, onTap: () {}, icon: Icons.label_outline)).toList();
+          return data
+              .map(
+                (e) => MenuButton(
+                  title: e.name,
+                  onTap: () {
+                    HomeReorderFunctions.toggleTagSelection(e, ref);
+                  },
+                  icon: Icons.label,
+                  color: e.color.toColor(),
+                ),
+              )
+              .toList();
         },
         error: (e, s) {
           return [];

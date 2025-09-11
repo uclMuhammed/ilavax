@@ -6,7 +6,7 @@ part of 'home_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$planStreamHash() => r'60ffec3d8f72fd1824df4d1e09f13035b5f578ea';
+String _$planStreamHash() => r'01c90ffc3214e839abb278f5a141e8b25f4812c4';
 
 /// Copied from Dart SDK
 class _SystemHash {
@@ -30,7 +30,7 @@ class _SystemHash {
 }
 
 abstract class _$PlanStream
-    extends BuildlessStreamNotifier<List<UserPlanSummary>> {
+    extends BuildlessAutoDisposeStreamNotifier<List<UserPlanSummary>> {
   late final PlanFilter filter;
 
   Stream<List<UserPlanSummary>> build(
@@ -81,8 +81,8 @@ class PlanStreamFamily extends Family<AsyncValue<List<UserPlanSummary>>> {
 }
 
 /// See also [PlanStream].
-class PlanStreamProvider
-    extends StreamNotifierProviderImpl<PlanStream, List<UserPlanSummary>> {
+class PlanStreamProvider extends AutoDisposeStreamNotifierProviderImpl<
+    PlanStream, List<UserPlanSummary>> {
   /// See also [PlanStream].
   PlanStreamProvider(
     PlanFilter filter,
@@ -138,7 +138,7 @@ class PlanStreamProvider
   }
 
   @override
-  StreamNotifierProviderElement<PlanStream, List<UserPlanSummary>>
+  AutoDisposeStreamNotifierProviderElement<PlanStream, List<UserPlanSummary>>
       createElement() {
     return _PlanStreamProviderElement(this);
   }
@@ -159,14 +159,15 @@ class PlanStreamProvider
 
 @Deprecated('Will be removed in 3.0. Use Ref instead')
 // ignore: unused_element
-mixin PlanStreamRef on StreamNotifierProviderRef<List<UserPlanSummary>> {
+mixin PlanStreamRef
+    on AutoDisposeStreamNotifierProviderRef<List<UserPlanSummary>> {
   /// The parameter `filter` of this provider.
   PlanFilter get filter;
 }
 
 class _PlanStreamProviderElement
-    extends StreamNotifierProviderElement<PlanStream, List<UserPlanSummary>>
-    with PlanStreamRef {
+    extends AutoDisposeStreamNotifierProviderElement<PlanStream,
+        List<UserPlanSummary>> with PlanStreamRef {
   _PlanStreamProviderElement(super.provider);
 
   @override

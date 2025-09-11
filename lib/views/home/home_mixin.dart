@@ -4,6 +4,36 @@ mixin HomeMixin on ConsumerState<Home> {
   final addMemberEmail = TextEditingController(text: 'uclmuhammed1@gmail.com');
   final showInfo = StateProvider<bool>((ref) => false);
 
+  void _showTagSelectionDialog(List<UserPlanSummary> plans) {
+    if (plans.isEmpty) return;
+
+    final initialTagIds = plans.first.tags;
+
+    showDialog(
+      context: context,
+      builder: (context) {
+        return TagSelectionDialog(
+          initialSelectedTagIds: initialTagIds,
+          onTagsSelected: (selectedTagIds) {
+            final planIds = plans.map((p) => p.planId).toList();
+            _updatePlanTags(planIds, selectedTagIds);
+            context.pop();
+          },
+        );
+      },
+    );
+  }
+
+  void _updatePlanTags(List<String> planIds, List<String> tagIds) async {
+    if (planIds.isEmpty) return;
+    await ref.read(plansRepoProvider.notifier).updatePlanTags(
+          planIds: planIds,
+          tagIds: tagIds,
+        );
+    DevLog.info('Planlar güncelleniyor: $planIds, Yeni Etiketler: $tagIds', '');
+    ref.read(HomeProvider.selectedPlansProvider.notifier).state = {};
+  }
+
   void setupActionListeners() {
     ref.listen(
       plansRepoProvider,
@@ -12,25 +42,30 @@ mixin HomeMixin on ConsumerState<Home> {
           managePlanUser: (loading, error, success, data) {
             ref.read(isHomeLoading.notifier).state = loading;
             if (error != null) {
-              showISnackBar(context, message: error.message ?? '', type: AlertType.error);
+              showISnackBar(context,
+                  message: error.message ?? '', type: AlertType.error);
               if (context.canPop()) context.pop();
             } else if (success == true) {
-              showISnackBar(context, message: 'Davet Başarılı', type: AlertType.success);
+              showISnackBar(context,
+                  message: 'Davet Başarılı', type: AlertType.success);
               if (context.canPop()) context.pop();
             }
           },
           delete: (isLoading, error, isSuccess, data) {
             ref.read(isHomeLoading.notifier).state = isLoading;
             if (error != null) {
-              showISnackBar(context, message: error.message ?? '', type: AlertType.error);
+              showISnackBar(context,
+                  message: error.message ?? '', type: AlertType.error);
             } else if (isSuccess == true) {
-              showISnackBar(context, message: 'Silme İşlemi Başarılı', type: AlertType.success);
+              showISnackBar(context,
+                  message: 'Silme İşlemi Başarılı', type: AlertType.success);
             }
           },
           update: (isLoading, isError, isSuccess, data) {
             ref.read(isHomeLoading.notifier).state = isLoading;
             if (isError != null) {
-              showISnackBar(context, message: isError.message ?? '', type: AlertType.error);
+              showISnackBar(context,
+                  message: isError.message ?? '', type: AlertType.error);
             }
           },
         );
@@ -134,9 +169,11 @@ mixin HomeMixin on ConsumerState<Home> {
     );
   }
 
-  List<SelectionBarModel> getSelectionBarItems(Set<UserPlanSummary> selectedPlans) {
+  List<SelectionBarModel> getSelectionBarItems(
+      Set<UserPlanSummary> selectedPlans) {
     final plans = selectedPlans.toList();
-    switch (HomeProvider.filter) {
+    final filter = ref.watch(HomeProvider.filter);
+    switch (filter) {
       case PlanFilter.archived:
         return [
           SelectionBarModel(
@@ -145,14 +182,14 @@ mixin HomeMixin on ConsumerState<Home> {
             onTap: () => _toggleArchivedButton(plans),
           ),
           SelectionBarModel(
-            icon: Icons.notification_add_rounded,
-            tooltip: 'Alarm Kur',
-            onTap: () {},
-          ),
-          SelectionBarModel(
             icon: Icons.label,
             tooltip: 'Etiketle',
-            onTap: () => context.pushNamed(Routes.tags.name),
+            onTap: () => _showTagSelectionDialog(plans),
+          ),
+          SelectionBarModel(
+            icon: Icons.delete,
+            tooltip: 'Çöpe At',
+            onTap: () => _toggleTrashedButton(plans),
           ),
         ];
       case PlanFilter.trashed:
@@ -162,73 +199,55 @@ mixin HomeMixin on ConsumerState<Home> {
             tooltip: 'Geri Al',
             onTap: () => _toggleTrashedButton(plans),
           ),
+          SelectionBarModel(
+            icon: Icons.delete_forever,
+            tooltip: 'Kalıcı Olarak Sil',
+            onTap: () =>
+                _handleDeleteOrLeave(plans.map((p) => p.planId).toList()),
+          ),
         ];
       case PlanFilter.all:
       default:
         final isPinned = plans.isNotEmpty ? plans.first.pinned : false;
         return [
           SelectionBarModel(
-              icon: isPinned ? Icons.push_pin : Icons.push_pin_outlined,
-              tooltip: isPinned ? 'Sabitlemeyi Kaldır' : 'Sabitle',
-              onTap: () => _togglePinnedButton(plans)),
+            icon: isPinned ? Icons.push_pin : Icons.push_pin_outlined,
+            tooltip: isPinned ? 'Sabitlemeyi Kaldır' : 'Sabitle',
+            onTap: () => _togglePinnedButton(plans),
+          ),
           SelectionBarModel(
-            icon: Icons.notification_add_rounded,
-            tooltip: 'Alarm Kur',
-            onTap: () {},
+            icon: Icons.archive,
+            tooltip: 'Arşivle',
+            onTap: () => _toggleArchivedButton(plans),
+          ),
+          SelectionBarModel(
+            icon: Icons.delete,
+            tooltip: 'Çöpe At',
+            onTap: () => _toggleTrashedButton(plans),
           ),
           SelectionBarModel(
             icon: Icons.label,
             tooltip: 'Etiketle',
-            onTap: () => context.pushNamed(Routes.tags.name, extra: plans),
+            onTap: () => _showTagSelectionDialog(plans),
+          ),
+          SelectionBarModel(
+            icon: Icons.person_add,
+            tooltip: 'Davet Et',
+            onTap: _inviteMember,
           ),
         ];
     }
   }
 
-  List<SelectionPopupMenuModel> getSelectionPopupMenuItems(Set<UserPlanSummary> selectedPlans) {
-    final plans = selectedPlans.toList();
-    switch (HomeProvider.filter) {
-      case PlanFilter.archived:
-        return [
-          SelectionPopupMenuModel(name: 'Davet Et', icon: Icons.person_add, onTap: _inviteMember),
-          SelectionPopupMenuModel(
-            name: 'Çöpe At',
-            icon: Icons.delete,
-            onTap: () => _toggleTrashedButton(plans),
-          ),
-        ];
-      case PlanFilter.trashed:
-        return [
-          SelectionPopupMenuModel(
-              name: 'Kalıcı Olarak Sil',
-              icon: Icons.delete_forever,
-              onTap: () => _handleDeleteOrLeave(plans.map((p) => p.planId).toList())),
-        ];
-      case PlanFilter.all:
-      default:
-        return [
-          SelectionPopupMenuModel(name: 'Davet Et', icon: Icons.person_add, onTap: _inviteMember),
-          SelectionPopupMenuModel(
-            name: 'Arşivle',
-            icon: Icons.archive,
-            onTap: () => _toggleArchivedButton(plans),
-          ),
-          SelectionPopupMenuModel(
-            name: 'Çöpe At',
-            icon: Icons.delete,
-            onTap: () => _toggleTrashedButton(plans),
-          ),
-        ];
-    }
-  }
-
-  void _handlePlanMember(List<UserPlanSummary> plans, String userEmail, AddOrRemoveMember addOrRemoveMember) async {
+  void _handlePlanMember(List<UserPlanSummary> plans, String userEmail,
+      AddOrRemoveMember addOrRemoveMember) async {
     final userId = ref.watch(firebaseAuthProvider).currentUser?.uid;
 
     if (userId != null) {
       final ids = plans
           .map((p) => p.planId)
-          .where((id) => id.isNotEmpty) // id'nin null veya boş olmadığını kontrol et
+          .where((id) =>
+              id.isNotEmpty) // id'nin null veya boş olmadığını kontrol et
           .toList();
       DevLog.info('$ids', '_handlePlanMember ids');
       try {

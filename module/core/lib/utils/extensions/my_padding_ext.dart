@@ -115,12 +115,19 @@ extension MyPadding on Widget {
       );
   //
   Padding paddingsymmetric(double horizontal, double vertical) => Padding(
-        padding: EdgeInsets.symmetric(horizontal: horizontal, vertical: vertical),
+        padding:
+            EdgeInsets.symmetric(horizontal: horizontal, vertical: vertical),
         child: this,
       );
   //
-  Padding paddingOnly({double top = 0, double bottom = 0, double left = 0, double right = 0}) => Padding(
-        padding: EdgeInsets.only(top: top, bottom: bottom, left: left, right: right),
+  Padding paddingOnly(
+          {double top = 0,
+          double bottom = 0,
+          double left = 0,
+          double right = 0}) =>
+      Padding(
+        padding:
+            EdgeInsets.only(top: top, bottom: bottom, left: left, right: right),
         child: this,
       );
   //
@@ -130,22 +137,36 @@ extension MyEdge on BuildContext {
   //
   EdgeInsets get edgeZero => EdgeInsets.zero;
   //
+  EdgeInsets get edgeSmall => EdgeInsets.all(AppConstants.smallPadding);
+  //
+  EdgeInsets get edgeDefault => EdgeInsets.all(AppConstants.defaultPadding);
+  //
+  EdgeInsets get edgeLarge => EdgeInsets.all(AppConstants.largePadding);
+  //
   EdgeInsets edgeAll(double value) => EdgeInsets.all(value);
   //
-  EdgeInsets edgeOnly({double left = 0, double right = 0, double top = 0, double bottom = 0}) => EdgeInsets.only(
+  EdgeInsets edgeOnly(
+          {double left = 0,
+          double right = 0,
+          double top = 0,
+          double bottom = 0}) =>
+      EdgeInsets.only(
         left: left,
         right: right,
         top: top,
         bottom: bottom,
       );
   //
-  EdgeInsets edgeSymmetric({double vertical = 0, double horizontal = 0}) => EdgeInsets.symmetric(
+  EdgeInsets edgeSymmetric({double vertical = 0, double horizontal = 0}) =>
+      EdgeInsets.symmetric(
         vertical: vertical,
         horizontal: horizontal,
       );
   //
-  EdgeInsets edgeHorizontal(double value) => EdgeInsets.symmetric(horizontal: value);
+  EdgeInsets edgeHorizontal(double value) =>
+      EdgeInsets.symmetric(horizontal: value);
   //
-  EdgeInsets edgeVertical(double value) => EdgeInsets.symmetric(vertical: value);
+  EdgeInsets edgeVertical(double value) =>
+      EdgeInsets.symmetric(vertical: value);
   //
 }

@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:core/core.dart';
+import 'package:core/state/auth/auth_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:widget/index.dart';
@@ -66,7 +67,8 @@ class _ForgotPassState extends ConsumerState<ForgotPass> with ForgotPassMixin {
                       text: 'Bağlantıyı Gönder ',
                     ),
                     SubHeadingText(
-                      text: ref.watch(_time) != 60 ? '(${ref.watch(_time)})' : '',
+                      text:
+                          ref.watch(_time) != 60 ? '(${ref.watch(_time)})' : '',
                     ),
                   ],
                 ),

@@ -5,18 +5,21 @@ part 'plans_model.freezed.dart';
 part 'plans_model.g.dart';
 
 @freezed
-class PlansModel with _$PlansModel {
+abstract class PlansModel with _$PlansModel {
   const factory PlansModel({
     required String id,
     required String title,
     required String ownerId,
     required List<String> userIds,
     required Map<String, String> userPhotoURLs,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeFromJson) required DateTime? createdAt,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson) required DateTime? updatedAt,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeFromJson)
+    required DateTime? createdAt,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    required DateTime? updatedAt,
   }) = _Plans;
 
-  factory PlansModel.fromJson(Map<String, dynamic> json) => _$PlansModelFromJson(json);
+  factory PlansModel.fromJson(Map<String, dynamic> json) =>
+      _$PlansModelFromJson(json);
 
   factory PlansModel.empty() => PlansModel(
         id: '',

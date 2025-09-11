@@ -1,5 +1,5 @@
-// coverage:ignore-file
 // GENERATED CODE - DO NOT MODIFY BY HAND
+// coverage:ignore-file
 // ignore_for_file: type=lint
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
@@ -9,132 +9,97 @@ part of 'bloc_model.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// dart format off
 T _$identity<T>(T value) => value;
-
-final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
-
 Bloc _$BlocFromJson(Map<String, dynamic> json) {
   return BlocList.fromJson(json);
 }
 
 /// @nodoc
-mixin _$Bloc {
-  String get id => throw _privateConstructorUsedError;
-  String? get title => throw _privateConstructorUsedError;
-  List<BlocCheckListModel> get contentList =>
-      throw _privateConstructorUsedError;
-  List<Messages> get messages => throw _privateConstructorUsedError;
-  bool get isCompleted => throw _privateConstructorUsedError;
-  int get order => throw _privateConstructorUsedError;
+mixin _$Bloc implements DiagnosticableTreeMixin {
+  String get id;
+  String? get title;
+  List<BlocCheckListModel> get contentList;
+  List<Messages> get messages;
+  bool get isCompleted;
+  int get order;
   @JsonKey(fromJson: _dateTimeFromJsonNonNull, toJson: _dateTimeToJson)
-  DateTime get createdAt => throw _privateConstructorUsedError;
+  DateTime get createdAt;
   @JsonKey(fromJson: _dateTimeFromJsonNonNull, toJson: _dateTimeToJson)
-  DateTime get updatedAt => throw _privateConstructorUsedError;
+  DateTime get updatedAt;
   @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
-  DateTime? get completedAt => throw _privateConstructorUsedError;
-
-  /// Serializes this Bloc to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  DateTime? get completedAt;
 
   /// Create a copy of Bloc
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
-  $BlocCopyWith<Bloc> get copyWith => throw _privateConstructorUsedError;
-}
-
-/// @nodoc
-abstract class $BlocCopyWith<$Res> {
-  factory $BlocCopyWith(Bloc value, $Res Function(Bloc) then) =
-      _$BlocCopyWithImpl<$Res, Bloc>;
-  @useResult
-  $Res call(
-      {String id,
-      String? title,
-      List<BlocCheckListModel> contentList,
-      List<Messages> messages,
-      bool isCompleted,
-      int order,
-      @JsonKey(fromJson: _dateTimeFromJsonNonNull, toJson: _dateTimeToJson)
-      DateTime createdAt,
-      @JsonKey(fromJson: _dateTimeFromJsonNonNull, toJson: _dateTimeToJson)
-      DateTime updatedAt,
-      @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
-      DateTime? completedAt});
-}
-
-/// @nodoc
-class _$BlocCopyWithImpl<$Res, $Val extends Bloc>
-    implements $BlocCopyWith<$Res> {
-  _$BlocCopyWithImpl(this._value, this._then);
-
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
-
-  /// Create a copy of Bloc
-  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
+  $BlocCopyWith<Bloc> get copyWith =>
+      _$BlocCopyWithImpl<Bloc>(this as Bloc, _$identity);
+
+  /// Serializes this Bloc to a JSON map.
+  Map<String, dynamic> toJson();
+
   @override
-  $Res call({
-    Object? id = null,
-    Object? title = freezed,
-    Object? contentList = null,
-    Object? messages = null,
-    Object? isCompleted = null,
-    Object? order = null,
-    Object? createdAt = null,
-    Object? updatedAt = null,
-    Object? completedAt = freezed,
-  }) {
-    return _then(_value.copyWith(
-      id: null == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as String,
-      title: freezed == title
-          ? _value.title
-          : title // ignore: cast_nullable_to_non_nullable
-              as String?,
-      contentList: null == contentList
-          ? _value.contentList
-          : contentList // ignore: cast_nullable_to_non_nullable
-              as List<BlocCheckListModel>,
-      messages: null == messages
-          ? _value.messages
-          : messages // ignore: cast_nullable_to_non_nullable
-              as List<Messages>,
-      isCompleted: null == isCompleted
-          ? _value.isCompleted
-          : isCompleted // ignore: cast_nullable_to_non_nullable
-              as bool,
-      order: null == order
-          ? _value.order
-          : order // ignore: cast_nullable_to_non_nullable
-              as int,
-      createdAt: null == createdAt
-          ? _value.createdAt
-          : createdAt // ignore: cast_nullable_to_non_nullable
-              as DateTime,
-      updatedAt: null == updatedAt
-          ? _value.updatedAt
-          : updatedAt // ignore: cast_nullable_to_non_nullable
-              as DateTime,
-      completedAt: freezed == completedAt
-          ? _value.completedAt
-          : completedAt // ignore: cast_nullable_to_non_nullable
-              as DateTime?,
-    ) as $Val);
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    properties
+      ..add(DiagnosticsProperty('type', 'Bloc'))
+      ..add(DiagnosticsProperty('id', id))
+      ..add(DiagnosticsProperty('title', title))
+      ..add(DiagnosticsProperty('contentList', contentList))
+      ..add(DiagnosticsProperty('messages', messages))
+      ..add(DiagnosticsProperty('isCompleted', isCompleted))
+      ..add(DiagnosticsProperty('order', order))
+      ..add(DiagnosticsProperty('createdAt', createdAt))
+      ..add(DiagnosticsProperty('updatedAt', updatedAt))
+      ..add(DiagnosticsProperty('completedAt', completedAt));
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is Bloc &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.title, title) || other.title == title) &&
+            const DeepCollectionEquality()
+                .equals(other.contentList, contentList) &&
+            const DeepCollectionEquality().equals(other.messages, messages) &&
+            (identical(other.isCompleted, isCompleted) ||
+                other.isCompleted == isCompleted) &&
+            (identical(other.order, order) || other.order == order) &&
+            (identical(other.createdAt, createdAt) ||
+                other.createdAt == createdAt) &&
+            (identical(other.updatedAt, updatedAt) ||
+                other.updatedAt == updatedAt) &&
+            (identical(other.completedAt, completedAt) ||
+                other.completedAt == completedAt));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+      runtimeType,
+      id,
+      title,
+      const DeepCollectionEquality().hash(contentList),
+      const DeepCollectionEquality().hash(messages),
+      isCompleted,
+      order,
+      createdAt,
+      updatedAt,
+      completedAt);
+
+  @override
+  String toString({DiagnosticLevel minLevel = DiagnosticLevel.info}) {
+    return 'Bloc(id: $id, title: $title, contentList: $contentList, messages: $messages, isCompleted: $isCompleted, order: $order, createdAt: $createdAt, updatedAt: $updatedAt, completedAt: $completedAt)';
   }
 }
 
 /// @nodoc
-abstract class _$$BlocListImplCopyWith<$Res> implements $BlocCopyWith<$Res> {
-  factory _$$BlocListImplCopyWith(
-          _$BlocListImpl value, $Res Function(_$BlocListImpl) then) =
-      __$$BlocListImplCopyWithImpl<$Res>;
-  @override
+abstract mixin class $BlocCopyWith<$Res> {
+  factory $BlocCopyWith(Bloc value, $Res Function(Bloc) _then) =
+      _$BlocCopyWithImpl;
   @useResult
   $Res call(
       {String id,
@@ -152,12 +117,11 @@ abstract class _$$BlocListImplCopyWith<$Res> implements $BlocCopyWith<$Res> {
 }
 
 /// @nodoc
-class __$$BlocListImplCopyWithImpl<$Res>
-    extends _$BlocCopyWithImpl<$Res, _$BlocListImpl>
-    implements _$$BlocListImplCopyWith<$Res> {
-  __$$BlocListImplCopyWithImpl(
-      _$BlocListImpl _value, $Res Function(_$BlocListImpl) _then)
-      : super(_value, _then);
+class _$BlocCopyWithImpl<$Res> implements $BlocCopyWith<$Res> {
+  _$BlocCopyWithImpl(this._self, this._then);
+
+  final Bloc _self;
+  final $Res Function(Bloc) _then;
 
   /// Create a copy of Bloc
   /// with the given fields replaced by the non-null parameter values.
@@ -174,51 +138,280 @@ class __$$BlocListImplCopyWithImpl<$Res>
     Object? updatedAt = null,
     Object? completedAt = freezed,
   }) {
-    return _then(_$BlocListImpl(
+    return _then(_self.copyWith(
       id: null == id
-          ? _value.id
+          ? _self.id
           : id // ignore: cast_nullable_to_non_nullable
               as String,
       title: freezed == title
-          ? _value.title
+          ? _self.title
           : title // ignore: cast_nullable_to_non_nullable
               as String?,
       contentList: null == contentList
-          ? _value._contentList
+          ? _self.contentList
           : contentList // ignore: cast_nullable_to_non_nullable
               as List<BlocCheckListModel>,
       messages: null == messages
-          ? _value._messages
+          ? _self.messages
           : messages // ignore: cast_nullable_to_non_nullable
               as List<Messages>,
       isCompleted: null == isCompleted
-          ? _value.isCompleted
+          ? _self.isCompleted
           : isCompleted // ignore: cast_nullable_to_non_nullable
               as bool,
       order: null == order
-          ? _value.order
+          ? _self.order
           : order // ignore: cast_nullable_to_non_nullable
               as int,
       createdAt: null == createdAt
-          ? _value.createdAt
+          ? _self.createdAt
           : createdAt // ignore: cast_nullable_to_non_nullable
               as DateTime,
       updatedAt: null == updatedAt
-          ? _value.updatedAt
+          ? _self.updatedAt
           : updatedAt // ignore: cast_nullable_to_non_nullable
               as DateTime,
       completedAt: freezed == completedAt
-          ? _value.completedAt
+          ? _self.completedAt
           : completedAt // ignore: cast_nullable_to_non_nullable
               as DateTime?,
     ));
   }
 }
 
+/// Adds pattern-matching-related methods to [Bloc].
+extension BlocPatterns on Bloc {
+  /// A variant of `map` that fallback to returning `orElse`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>(
+    TResult Function(BlocList value)? $default, {
+    required TResult orElse(),
+  }) {
+    final _that = this;
+    switch (_that) {
+      case BlocList() when $default != null:
+        return $default(_that);
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// Callbacks receives the raw object, upcasted.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case final Subclass2 value:
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>(
+    TResult Function(BlocList value) $default,
+  ) {
+    final _that = this;
+    switch (_that) {
+      case BlocList():
+        return $default(_that);
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `map` that fallback to returning `null`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>(
+    TResult? Function(BlocList value)? $default,
+  ) {
+    final _that = this;
+    switch (_that) {
+      case BlocList() when $default != null:
+        return $default(_that);
+      case _:
+        return null;
+    }
+  }
+
+  /// A variant of `when` that fallback to an `orElse` callback.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>(
+    TResult Function(
+            String id,
+            String? title,
+            List<BlocCheckListModel> contentList,
+            List<Messages> messages,
+            bool isCompleted,
+            int order,
+            @JsonKey(
+                fromJson: _dateTimeFromJsonNonNull, toJson: _dateTimeToJson)
+            DateTime createdAt,
+            @JsonKey(
+                fromJson: _dateTimeFromJsonNonNull, toJson: _dateTimeToJson)
+            DateTime updatedAt,
+            @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+            DateTime? completedAt)?
+        $default, {
+    required TResult orElse(),
+  }) {
+    final _that = this;
+    switch (_that) {
+      case BlocList() when $default != null:
+        return $default(
+            _that.id,
+            _that.title,
+            _that.contentList,
+            _that.messages,
+            _that.isCompleted,
+            _that.order,
+            _that.createdAt,
+            _that.updatedAt,
+            _that.completedAt);
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// As opposed to `map`, this offers destructuring.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case Subclass2(:final field2):
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>(
+    TResult Function(
+            String id,
+            String? title,
+            List<BlocCheckListModel> contentList,
+            List<Messages> messages,
+            bool isCompleted,
+            int order,
+            @JsonKey(
+                fromJson: _dateTimeFromJsonNonNull, toJson: _dateTimeToJson)
+            DateTime createdAt,
+            @JsonKey(
+                fromJson: _dateTimeFromJsonNonNull, toJson: _dateTimeToJson)
+            DateTime updatedAt,
+            @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+            DateTime? completedAt)
+        $default,
+  ) {
+    final _that = this;
+    switch (_that) {
+      case BlocList():
+        return $default(
+            _that.id,
+            _that.title,
+            _that.contentList,
+            _that.messages,
+            _that.isCompleted,
+            _that.order,
+            _that.createdAt,
+            _that.updatedAt,
+            _that.completedAt);
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `when` that fallback to returning `null`
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>(
+    TResult? Function(
+            String id,
+            String? title,
+            List<BlocCheckListModel> contentList,
+            List<Messages> messages,
+            bool isCompleted,
+            int order,
+            @JsonKey(
+                fromJson: _dateTimeFromJsonNonNull, toJson: _dateTimeToJson)
+            DateTime createdAt,
+            @JsonKey(
+                fromJson: _dateTimeFromJsonNonNull, toJson: _dateTimeToJson)
+            DateTime updatedAt,
+            @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+            DateTime? completedAt)?
+        $default,
+  ) {
+    final _that = this;
+    switch (_that) {
+      case BlocList() when $default != null:
+        return $default(
+            _that.id,
+            _that.title,
+            _that.contentList,
+            _that.messages,
+            _that.isCompleted,
+            _that.order,
+            _that.createdAt,
+            _that.updatedAt,
+            _that.completedAt);
+      case _:
+        return null;
+    }
+  }
+}
+
 /// @nodoc
 @JsonSerializable()
-class _$BlocListImpl with DiagnosticableTreeMixin implements BlocList {
-  const _$BlocListImpl(
+class BlocList with DiagnosticableTreeMixin implements Bloc {
+  const BlocList(
       {required this.id,
       required this.title,
       required final List<BlocCheckListModel> contentList,
@@ -233,9 +426,8 @@ class _$BlocListImpl with DiagnosticableTreeMixin implements BlocList {
       required this.completedAt})
       : _contentList = contentList,
         _messages = messages;
-
-  factory _$BlocListImpl.fromJson(Map<String, dynamic> json) =>
-      _$$BlocListImplFromJson(json);
+  factory BlocList.fromJson(Map<String, dynamic> json) =>
+      _$BlocListFromJson(json);
 
   @override
   final String id;
@@ -271,14 +463,23 @@ class _$BlocListImpl with DiagnosticableTreeMixin implements BlocList {
   @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
   final DateTime? completedAt;
 
+  /// Create a copy of Bloc
+  /// with the given fields replaced by the non-null parameter values.
   @override
-  String toString({DiagnosticLevel minLevel = DiagnosticLevel.info}) {
-    return 'Bloc(id: $id, title: $title, contentList: $contentList, messages: $messages, isCompleted: $isCompleted, order: $order, createdAt: $createdAt, updatedAt: $updatedAt, completedAt: $completedAt)';
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $BlocListCopyWith<BlocList> get copyWith =>
+      _$BlocListCopyWithImpl<BlocList>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$BlocListToJson(
+      this,
+    );
   }
 
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-    super.debugFillProperties(properties);
     properties
       ..add(DiagnosticsProperty('type', 'Bloc'))
       ..add(DiagnosticsProperty('id', id))
@@ -296,7 +497,7 @@ class _$BlocListImpl with DiagnosticableTreeMixin implements BlocList {
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$BlocListImpl &&
+            other is BlocList &&
             (identical(other.id, id) || other.id == id) &&
             (identical(other.title, title) || other.title == title) &&
             const DeepCollectionEquality()
@@ -327,66 +528,94 @@ class _$BlocListImpl with DiagnosticableTreeMixin implements BlocList {
       updatedAt,
       completedAt);
 
-  /// Create a copy of Bloc
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  @pragma('vm:prefer-inline')
-  _$$BlocListImplCopyWith<_$BlocListImpl> get copyWith =>
-      __$$BlocListImplCopyWithImpl<_$BlocListImpl>(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$BlocListImplToJson(
-      this,
-    );
+  String toString({DiagnosticLevel minLevel = DiagnosticLevel.info}) {
+    return 'Bloc(id: $id, title: $title, contentList: $contentList, messages: $messages, isCompleted: $isCompleted, order: $order, createdAt: $createdAt, updatedAt: $updatedAt, completedAt: $completedAt)';
   }
 }
 
-abstract class BlocList implements Bloc {
-  const factory BlocList(
-      {required final String id,
-      required final String? title,
-      required final List<BlocCheckListModel> contentList,
-      required final List<Messages> messages,
-      required final bool isCompleted,
-      required final int order,
+/// @nodoc
+abstract mixin class $BlocListCopyWith<$Res> implements $BlocCopyWith<$Res> {
+  factory $BlocListCopyWith(BlocList value, $Res Function(BlocList) _then) =
+      _$BlocListCopyWithImpl;
+  @override
+  @useResult
+  $Res call(
+      {String id,
+      String? title,
+      List<BlocCheckListModel> contentList,
+      List<Messages> messages,
+      bool isCompleted,
+      int order,
       @JsonKey(fromJson: _dateTimeFromJsonNonNull, toJson: _dateTimeToJson)
-      required final DateTime createdAt,
+      DateTime createdAt,
       @JsonKey(fromJson: _dateTimeFromJsonNonNull, toJson: _dateTimeToJson)
-      required final DateTime updatedAt,
+      DateTime updatedAt,
       @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
-      required final DateTime? completedAt}) = _$BlocListImpl;
+      DateTime? completedAt});
+}
 
-  factory BlocList.fromJson(Map<String, dynamic> json) =
-      _$BlocListImpl.fromJson;
+/// @nodoc
+class _$BlocListCopyWithImpl<$Res> implements $BlocListCopyWith<$Res> {
+  _$BlocListCopyWithImpl(this._self, this._then);
 
-  @override
-  String get id;
-  @override
-  String? get title;
-  @override
-  List<BlocCheckListModel> get contentList;
-  @override
-  List<Messages> get messages;
-  @override
-  bool get isCompleted;
-  @override
-  int get order;
-  @override
-  @JsonKey(fromJson: _dateTimeFromJsonNonNull, toJson: _dateTimeToJson)
-  DateTime get createdAt;
-  @override
-  @JsonKey(fromJson: _dateTimeFromJsonNonNull, toJson: _dateTimeToJson)
-  DateTime get updatedAt;
-  @override
-  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
-  DateTime? get completedAt;
+  final BlocList _self;
+  final $Res Function(BlocList) _then;
 
   /// Create a copy of Bloc
   /// with the given fields replaced by the non-null parameter values.
   @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$BlocListImplCopyWith<_$BlocListImpl> get copyWith =>
-      throw _privateConstructorUsedError;
+  @pragma('vm:prefer-inline')
+  $Res call({
+    Object? id = null,
+    Object? title = freezed,
+    Object? contentList = null,
+    Object? messages = null,
+    Object? isCompleted = null,
+    Object? order = null,
+    Object? createdAt = null,
+    Object? updatedAt = null,
+    Object? completedAt = freezed,
+  }) {
+    return _then(BlocList(
+      id: null == id
+          ? _self.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as String,
+      title: freezed == title
+          ? _self.title
+          : title // ignore: cast_nullable_to_non_nullable
+              as String?,
+      contentList: null == contentList
+          ? _self._contentList
+          : contentList // ignore: cast_nullable_to_non_nullable
+              as List<BlocCheckListModel>,
+      messages: null == messages
+          ? _self._messages
+          : messages // ignore: cast_nullable_to_non_nullable
+              as List<Messages>,
+      isCompleted: null == isCompleted
+          ? _self.isCompleted
+          : isCompleted // ignore: cast_nullable_to_non_nullable
+              as bool,
+      order: null == order
+          ? _self.order
+          : order // ignore: cast_nullable_to_non_nullable
+              as int,
+      createdAt: null == createdAt
+          ? _self.createdAt
+          : createdAt // ignore: cast_nullable_to_non_nullable
+              as DateTime,
+      updatedAt: null == updatedAt
+          ? _self.updatedAt
+          : updatedAt // ignore: cast_nullable_to_non_nullable
+              as DateTime,
+      completedAt: freezed == completedAt
+          ? _self.completedAt
+          : completedAt // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
+    ));
+  }
 }
+
+// dart format on

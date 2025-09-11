@@ -10,10 +10,12 @@ class Messages with _$Messages {
     required String id,
     required String senderId,
     required String content,
-    @JsonKey(fromJson: _dateTimeFromJsonNonNull, toJson: _dateTimeToJson) required DateTime sentAt,
+    @JsonKey(fromJson: _dateTimeFromJsonNonNull, toJson: _dateTimeToJson)
+    required DateTime sentAt,
   }) = _Messages;
 
-  factory Messages.fromJson(Map<String, dynamic> json) => _$MessagesFromJson(json);
+  factory Messages.fromJson(Map<String, dynamic> json) =>
+      _$MessagesFromJson(json);
 }
 
 DateTime _dateTimeFromJsonNonNull(dynamic value) {

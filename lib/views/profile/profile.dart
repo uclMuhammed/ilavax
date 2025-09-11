@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:core/index.dart';
+import 'package:core/state/auth/auth_state.dart';
 import 'package:flutter/services.dart';
 import 'package:theme/theme.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -63,12 +64,17 @@ class _ProfileState extends ConsumerState<Profile> with ProfileMixin {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 spacing: AppConstants.defaultPadding,
                 children: [
-                  if (ref.watch(firebaseAuthProvider).currentUser!.emailVerified == false) ...[
+                  if (ref
+                          .watch(firebaseAuthProvider)
+                          .currentUser!
+                          .emailVerified ==
+                      false) ...[
                     Container(
                       padding: context.edgeAll(AppConstants.defaultPadding),
                       decoration: BoxDecoration(
                         color: AppColors.warning.withAlpha(80),
-                        borderRadius: BorderRadius.circular(AppConstants.defaultBorderRadius),
+                        borderRadius: BorderRadius.circular(
+                            AppConstants.defaultBorderRadius),
                       ),
                       child: Row(
                         spacing: AppConstants.defaultPadding / 2,
@@ -100,7 +106,8 @@ class _ProfileState extends ConsumerState<Profile> with ProfileMixin {
                           const BodyText(text: 'Email Doğrula'),
                           const Icon(Icons.send),
                           //
-                          if (ref.watch(_time) != 60) BodyText(text: '(${ref.watch(_time)})'),
+                          if (ref.watch(_time) != 60)
+                            BodyText(text: '(${ref.watch(_time)})'),
                         ],
                       ),
                     ),
@@ -117,14 +124,20 @@ class _ProfileState extends ConsumerState<Profile> with ProfileMixin {
                         mainAxisAlignment: MainAxisAlignment.start,
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          BodyText(text: snapshot.data?.data()?['displayName'] ?? 'İsimsiz Kullanıcı'),
+                          BodyText(
+                              text: snapshot.data?.data()?['displayName'] ??
+                                  'İsimsiz Kullanıcı'),
                           BodyText(text: snapshot.data?.data()?['email'] ?? ''),
                         ],
                       );
                     },
                   ),
                   const Divider(),
-                  if (ref.watch(firebaseAuthProvider).currentUser!.emailVerified == true) ...[
+                  if (ref
+                          .watch(firebaseAuthProvider)
+                          .currentUser!
+                          .emailVerified ==
+                      true) ...[
                     Row(
                       children: [
                         const SubHeadingText(text: 'Dostlarım'),
@@ -202,7 +215,8 @@ class _ProfileState extends ConsumerState<Profile> with ProfileMixin {
                         prefixIcon: Icons.person,
                         suffixIcon: IconButton(
                           onPressed: _changeNameButton,
-                          icon: Icon(Icons.save, color: Theme.of(context).colorScheme.tertiary),
+                          icon: Icon(Icons.save,
+                              color: Theme.of(context).colorScheme.tertiary),
                         ),
                         validator: (value) => value!.nameValidator(),
                         onFieldSubmitted: (p0) => _changeNameButton(),
@@ -270,7 +284,11 @@ class _ProfileState extends ConsumerState<Profile> with ProfileMixin {
 
   Widget _buildProfilePhoto() {
     return StreamBuilder<DocumentSnapshot>(
-      stream: ref.read(firebaseFirestoreProvider).collection('users').doc(ref.watch(userProvider)!.uid).snapshots(),
+      stream: ref
+          .read(firebaseFirestoreProvider)
+          .collection('users')
+          .doc(ref.watch(userProvider)!.uid)
+          .snapshots(),
       builder: (context, snapshot) {
         if (snapshot.hasError) {
           return const CircleAvatar(
@@ -311,7 +329,8 @@ class _ProfileState extends ConsumerState<Profile> with ProfileMixin {
                   CircleAvatar(
                     backgroundColor: Theme.of(context).colorScheme.onSurface,
                     radius: 65,
-                    backgroundImage: photoURL != null ? NetworkImage(photoURL) : null,
+                    backgroundImage:
+                        photoURL != null ? NetworkImage(photoURL) : null,
                     child: photoURL == null
                         ? Icon(
                             Icons.person,

@@ -6,29 +6,71 @@ part of 'plans_state.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$GetImpl _$$GetImplFromJson(Map<String, dynamic> json) => _$GetImpl(
+_Get _$GetFromJson(Map<String, dynamic> json) => _Get(
       isLoading: json['isLoading'] as bool? ?? false,
       isSuccess: json['isSuccess'] as bool? ?? false,
       data: json['data'] ?? const [],
       $type: json['runtimeType'] as String?,
     );
 
-Map<String, dynamic> _$$GetImplToJson(_$GetImpl instance) => <String, dynamic>{
+Map<String, dynamic> _$GetToJson(_Get instance) => <String, dynamic>{
       'isLoading': instance.isLoading,
       'isSuccess': instance.isSuccess,
       'data': instance.data,
       'runtimeType': instance.$type,
     };
 
-_$GetByIdImpl _$$GetByIdImplFromJson(Map<String, dynamic> json) =>
-    _$GetByIdImpl(
+_GetById _$GetByIdFromJson(Map<String, dynamic> json) => _GetById(
       isLoading: json['isLoading'] as bool? ?? false,
       isSuccess: json['isSuccess'] as bool? ?? false,
       data: json['data'] ?? const [],
       $type: json['runtimeType'] as String?,
     );
 
-Map<String, dynamic> _$$GetByIdImplToJson(_$GetByIdImpl instance) =>
+Map<String, dynamic> _$GetByIdToJson(_GetById instance) => <String, dynamic>{
+      'isLoading': instance.isLoading,
+      'isSuccess': instance.isSuccess,
+      'data': instance.data,
+      'runtimeType': instance.$type,
+    };
+
+_Create _$CreateFromJson(Map<String, dynamic> json) => _Create(
+      isLoading: json['isLoading'] as bool? ?? false,
+      isSuccess: json['isSuccess'] as bool? ?? false,
+      data: json['data'] ?? const [],
+      $type: json['runtimeType'] as String?,
+    );
+
+Map<String, dynamic> _$CreateToJson(_Create instance) => <String, dynamic>{
+      'isLoading': instance.isLoading,
+      'isSuccess': instance.isSuccess,
+      'data': instance.data,
+      'runtimeType': instance.$type,
+    };
+
+_Update _$UpdateFromJson(Map<String, dynamic> json) => _Update(
+      isLoading: json['isLoading'] as bool? ?? false,
+      isSuccess: json['isSuccess'] as bool? ?? false,
+      data: json['data'] ?? const [],
+      $type: json['runtimeType'] as String?,
+    );
+
+Map<String, dynamic> _$UpdateToJson(_Update instance) => <String, dynamic>{
+      'isLoading': instance.isLoading,
+      'isSuccess': instance.isSuccess,
+      'data': instance.data,
+      'runtimeType': instance.$type,
+    };
+
+_ManagePlanUser _$ManagePlanUserFromJson(Map<String, dynamic> json) =>
+    _ManagePlanUser(
+      isLoading: json['isLoading'] as bool? ?? false,
+      isSuccess: json['isSuccess'] as bool? ?? false,
+      data: json['data'] ?? const [],
+      $type: json['runtimeType'] as String?,
+    );
+
+Map<String, dynamic> _$ManagePlanUserToJson(_ManagePlanUser instance) =>
     <String, dynamic>{
       'isLoading': instance.isLoading,
       'isSuccess': instance.isSuccess,
@@ -36,78 +78,28 @@ Map<String, dynamic> _$$GetByIdImplToJson(_$GetByIdImpl instance) =>
       'runtimeType': instance.$type,
     };
 
-_$CreateImpl _$$CreateImplFromJson(Map<String, dynamic> json) => _$CreateImpl(
+_Delete _$DeleteFromJson(Map<String, dynamic> json) => _Delete(
       isLoading: json['isLoading'] as bool? ?? false,
       isSuccess: json['isSuccess'] as bool? ?? false,
       data: json['data'] ?? const [],
       $type: json['runtimeType'] as String?,
     );
 
-Map<String, dynamic> _$$CreateImplToJson(_$CreateImpl instance) =>
-    <String, dynamic>{
+Map<String, dynamic> _$DeleteToJson(_Delete instance) => <String, dynamic>{
       'isLoading': instance.isLoading,
       'isSuccess': instance.isSuccess,
       'data': instance.data,
       'runtimeType': instance.$type,
     };
 
-_$UpdateImpl _$$UpdateImplFromJson(Map<String, dynamic> json) => _$UpdateImpl(
+_Initial _$InitialFromJson(Map<String, dynamic> json) => _Initial(
       isLoading: json['isLoading'] as bool? ?? false,
       isSuccess: json['isSuccess'] as bool? ?? false,
       data: json['data'] ?? const [],
       $type: json['runtimeType'] as String?,
     );
 
-Map<String, dynamic> _$$UpdateImplToJson(_$UpdateImpl instance) =>
-    <String, dynamic>{
-      'isLoading': instance.isLoading,
-      'isSuccess': instance.isSuccess,
-      'data': instance.data,
-      'runtimeType': instance.$type,
-    };
-
-_$ManagePlanUserImpl _$$ManagePlanUserImplFromJson(Map<String, dynamic> json) =>
-    _$ManagePlanUserImpl(
-      isLoading: json['isLoading'] as bool? ?? false,
-      isSuccess: json['isSuccess'] as bool? ?? false,
-      data: json['data'] ?? const {},
-      $type: json['runtimeType'] as String?,
-    );
-
-Map<String, dynamic> _$$ManagePlanUserImplToJson(
-        _$ManagePlanUserImpl instance) =>
-    <String, dynamic>{
-      'isLoading': instance.isLoading,
-      'isSuccess': instance.isSuccess,
-      'data': instance.data,
-      'runtimeType': instance.$type,
-    };
-
-_$DeleteImpl _$$DeleteImplFromJson(Map<String, dynamic> json) => _$DeleteImpl(
-      isLoading: json['isLoading'] as bool? ?? false,
-      isSuccess: json['isSuccess'] as bool? ?? false,
-      data: json['data'] ?? const [],
-      $type: json['runtimeType'] as String?,
-    );
-
-Map<String, dynamic> _$$DeleteImplToJson(_$DeleteImpl instance) =>
-    <String, dynamic>{
-      'isLoading': instance.isLoading,
-      'isSuccess': instance.isSuccess,
-      'data': instance.data,
-      'runtimeType': instance.$type,
-    };
-
-_$initialImpl _$$initialImplFromJson(Map<String, dynamic> json) =>
-    _$initialImpl(
-      isLoading: json['isLoading'] as bool? ?? false,
-      isSuccess: json['isSuccess'] as bool? ?? false,
-      data: json['data'] ?? const [],
-      $type: json['runtimeType'] as String?,
-    );
-
-Map<String, dynamic> _$$initialImplToJson(_$initialImpl instance) =>
-    <String, dynamic>{
+Map<String, dynamic> _$InitialToJson(_Initial instance) => <String, dynamic>{
       'isLoading': instance.isLoading,
       'isSuccess': instance.isSuccess,
       'data': instance.data,

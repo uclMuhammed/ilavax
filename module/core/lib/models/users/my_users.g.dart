@@ -6,8 +6,7 @@ part of 'my_users.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$MyUsersImpl _$$MyUsersImplFromJson(Map<String, dynamic> json) =>
-    _$MyUsersImpl(
+_MyUsers _$MyUsersFromJson(Map<String, dynamic> json) => _MyUsers(
       uid: json['uid'] as String,
       email: json['email'] as String,
       displayName: json['displayName'] as String,
@@ -20,8 +19,7 @@ _$MyUsersImpl _$$MyUsersImplFromJson(Map<String, dynamic> json) =>
       lastLogin: _dateTimeFromJsonNonNull(json['lastLogin']),
     );
 
-Map<String, dynamic> _$$MyUsersImplToJson(_$MyUsersImpl instance) =>
-    <String, dynamic>{
+Map<String, dynamic> _$MyUsersToJson(_MyUsers instance) => <String, dynamic>{
       'uid': instance.uid,
       'email': instance.email,
       'displayName': instance.displayName,

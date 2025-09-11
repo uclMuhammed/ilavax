@@ -17,8 +17,9 @@ class HomeAppBar extends ConsumerWidget {
 
   Widget appBar(BuildContext context, WidgetRef ref) {
     return AppBar(
-      systemOverlayStyle:
-          Theme.of(context).brightness == Brightness.light ? SystemUiOverlayStyle.dark : SystemUiOverlayStyle.light,
+      systemOverlayStyle: Theme.of(context).brightness == Brightness.light
+          ? SystemUiOverlayStyle.dark
+          : SystemUiOverlayStyle.light,
       automaticallyImplyLeading: false,
       flexibleSpace: Container(
         height: kToolbarHeight,
@@ -46,7 +47,6 @@ class HomeAppBar extends ConsumerWidget {
             SizedBox(
               width: context.appWidth * 0.4,
               child: MyTextFomField(
-                controller: TextEditingController(),
                 decoration: InputDecoration(
                   contentPadding: EdgeInsets.symmetric(
                     vertical: context.appHeight * 0.01,
@@ -59,17 +59,24 @@ class HomeAppBar extends ConsumerWidget {
                   disabledBorder: InputBorder.none,
                   hintText: 'Ara...',
                 ),
-                onChanged: (value) {},
+                onChanged: (value) {
+                  ref.read(HomeProvider.searchQueryProvider.notifier).state =
+                      value;
+                },
               ),
             ),
             const Spacer(),
             IconButton(
               onPressed: () {
                 ref.read(HomeProvider.gridCount.notifier).state =
-                    ref.read(HomeProvider.gridCount.notifier).state == 2 ? 1 : 2;
+                    ref.read(HomeProvider.gridCount.notifier).state == 2
+                        ? 1
+                        : 2;
               },
               icon: Icon(
-                ref.watch(HomeProvider.gridCount) == 2 ? Icons.view_agenda_rounded : Icons.grid_view_rounded,
+                ref.watch(HomeProvider.gridCount) == 2
+                    ? Icons.view_agenda_rounded
+                    : Icons.grid_view_rounded,
                 color: context.onSurfaceColor,
               ),
               color: context.tertiaryColor,

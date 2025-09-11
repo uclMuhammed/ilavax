@@ -1,3 +1,4 @@
+import 'package:core/state/auth/auth_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
@@ -71,7 +72,8 @@ class _LoginState extends ConsumerState<Login> with LoginMixin {
                         text: LoginStrings.showPassword,
                         value: ref.watch(_isPasswordVisible),
                         onChanged: (value) {
-                          ref.read(_isPasswordVisible.notifier).state = value ?? false;
+                          ref.read(_isPasswordVisible.notifier).state =
+                              value ?? false;
                         },
                       ),
                     ],

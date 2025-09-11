@@ -12,7 +12,6 @@ part 'plans_repo.g.dart';
 class PlansRepo extends _$PlansRepo {
   FirebaseFirestore get _firestore => ref.watch(firebaseFirestoreProvider);
   FirebaseFunctions get _functions => ref.watch(firebaseFunctionsProvider);
-  static final PlanFilter filter = PlanFilter.all;
 
   @override
   PlansState build() => const PlansState.initial();
@@ -25,23 +24,31 @@ class PlansRepo extends _$PlansRepo {
     return user.uid;
   }
 
-  CollectionReference<Map<String, dynamic>> get _baseNoteCollection => _firestore.collection('plans');
+  CollectionReference<Map<String, dynamic>> get _baseNoteCollection =>
+      _firestore.collection('plans');
 
   Stream<List<UserPlanSummary>> plansStream(PlanFilter filter) {
     if (_userId.isEmpty) return Stream.value([]);
 
-    Query<Map<String, dynamic>> baseQuery =
-        _firestore.collectionGroup('userPlanSummary').where('userId', isEqualTo: _userId);
+    Query<Map<String, dynamic>> baseQuery = _firestore
+        .collectionGroup('userPlanSummary')
+        .where('userId', isEqualTo: _userId);
 
     switch (filter) {
       case PlanFilter.pinned:
-        baseQuery = baseQuery.where('pinned', isEqualTo: true).orderBy('order', descending: true);
+        baseQuery = baseQuery
+            .where('pinned', isEqualTo: true)
+            .orderBy('order', descending: true);
         break;
       case PlanFilter.trashed:
-        baseQuery = baseQuery.where('trashed', isEqualTo: true).orderBy('order', descending: true);
+        baseQuery = baseQuery
+            .where('trashed', isEqualTo: true)
+            .orderBy('order', descending: true);
         break;
       case PlanFilter.archived:
-        baseQuery = baseQuery.where('archived', isEqualTo: true).orderBy('order', descending: true);
+        baseQuery = baseQuery
+            .where('archived', isEqualTo: true)
+            .orderBy('order', descending: true);
         break;
       case PlanFilter.all:
         baseQuery = baseQuery
@@ -110,6 +117,31 @@ class PlansRepo extends _$PlansRepo {
     }
   }
 
+  Future<void> updatePlanTags({
+    required List<String> planIds,
+    required List<String> tagIds,
+  }) async {
+    state = const PlansState.update(isLoading: true);
+    try {
+      final function = _functions.httpsCallable('updatePlanTags');
+      final response = await function.call({
+        'planIds': planIds,
+        'tagIds': tagIds,
+      });
+      state = PlansState.update(
+        isSuccess: true,
+        isLoading: false,
+        data: state.data,
+      );
+      DevLog.debug('Tags updated: ${response.data}', 'PlansRepo');
+    } on FirebaseFunctionsException catch (e, st) {
+      // Hata durumunu ayarla (listener bunu yakalayacak)
+      state = const PlansState.update(isLoading: true);
+      DevLog.error(e.message.toString(), 'PlansRepo - updatePlanTags',
+          error: e, stackTrace: st);
+    }
+  }
+
   // Update Base Note
   Future<void> update(PlansModel baseNote) async {
     state = const PlansState.update(isLoading: true);
@@ -139,7 +171,8 @@ class PlansRepo extends _$PlansRepo {
     }
   }
 
-  Future<void> managePlanUser(List<String> planId, String targetUserEmail, String action) async {
+  Future<void> managePlanUser(
+      List<String> planId, String targetUserEmail, String action) async {
     state = const PlansState.managePlanUser(isLoading: true);
     try {
       DevLog.debug('Target User Email: $targetUserEmail', 'ManagePlanUser');
@@ -151,7 +184,8 @@ class PlansRepo extends _$PlansRepo {
         'action': action,
       });
 
-      DevLog.debug('Manage Plan User Result: ${result.data} || ${state.data} ', 'ManagePlanUser');
+      DevLog.debug('Manage Plan User Result: ${result.data} || ${state.data} ',
+          'ManagePlanUser');
 
       state = PlansState.managePlanUser(
         isLoading: false,
@@ -159,7 +193,8 @@ class PlansRepo extends _$PlansRepo {
         data: state.data,
       );
     } on FirebaseException catch (e) {
-      DevLog.error('Cloud function hatası: ${e.code} - ${e.message}', 'PlansRepo => managePlanUser');
+      DevLog.error('Cloud function hatası: ${e.code} - ${e.message}',
+          'PlansRepo => managePlanUser');
       state = PlansState.managePlanUser(
         isLoading: false,
         isError: e,
@@ -184,14 +219,16 @@ class PlansRepo extends _$PlansRepo {
   Future<void> delete(String noteId) async {
     state = const PlansState.delete(isLoading: true);
     try {
-      final membersSnap = await _baseNoteCollection.doc(noteId).collection('members').get();
+      final membersSnap =
+          await _baseNoteCollection.doc(noteId).collection('members').get();
       for (final doc in membersSnap.docs) {
         await doc.reference.delete();
       }
       await _baseNoteCollection.doc(noteId).delete();
 
       final currentData = state.data;
-      final updatedData = currentData.where((note) => note.id != noteId).toList();
+      final updatedData =
+          currentData.where((note) => note.id != noteId).toList();
 
       state = PlansState.delete(
         isLoading: false,

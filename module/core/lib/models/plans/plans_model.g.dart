@@ -6,7 +6,7 @@ part of 'plans_model.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$PlansImpl _$$PlansImplFromJson(Map<String, dynamic> json) => _$PlansImpl(
+_Plans _$PlansFromJson(Map<String, dynamic> json) => _Plans(
       id: json['id'] as String,
       title: json['title'] as String,
       ownerId: json['ownerId'] as String,
@@ -17,8 +17,7 @@ _$PlansImpl _$$PlansImplFromJson(Map<String, dynamic> json) => _$PlansImpl(
       updatedAt: _dateTimeFromJson(json['updatedAt']),
     );
 
-Map<String, dynamic> _$$PlansImplToJson(_$PlansImpl instance) =>
-    <String, dynamic>{
+Map<String, dynamic> _$PlansToJson(_Plans instance) => <String, dynamic>{
       'id': instance.id,
       'title': instance.title,
       'ownerId': instance.ownerId,

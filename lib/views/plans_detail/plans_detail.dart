@@ -1,11 +1,11 @@
 import 'package:animated_reorderable_list/animated_reorderable_list.dart';
 import 'package:core/core.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:widget/index.dart';
 
+import 'detail_widget/bloc_card.dart';
 import 'provider/plans_provider.dart';
 
 class PlansDetail extends ConsumerStatefulWidget {
@@ -15,31 +15,70 @@ class PlansDetail extends ConsumerStatefulWidget {
   ConsumerState<ConsumerStatefulWidget> createState() => _PlansDetailState();
 }
 
-class _PlansDetailState extends ConsumerState<PlansDetail> {
+class _PlansDetailState extends ConsumerState<ConsumerStatefulWidget> {
   @override
   Widget build(BuildContext context) {
     final planDetail = GoRouterState.of(context).extra;
 
-    Map<String, dynamic> mapData;
+    DevLog.debug('$planDetail, ${planDetail.runtimeType}', 'PlansDetail');
 
-    if (planDetail is Future<Map<String, dynamic>?>) {
+    if (planDetail is UserPlanSummary) {
+      final mapData = planDetail.toJson();
+      DevLog.info(
+        'Mevcut Plan Açıldı: ${mapData['planId'].toString()}',
+        'PlansDetail',
+      );
+      return _buildNoteDetail(
+        context,
+        ref,
+        mapData['planId'].toString(),
+      );
+    } else if (planDetail is Map) {
+      final mapData = planDetail as Map<String, dynamic>;
+      DevLog.info(
+        'Yeni Plan Oluşturuldu: ${mapData['planId'].toString()}',
+        'PlansDetail',
+      );
+      return _buildNoteDetail(
+        context,
+        ref,
+        mapData['planId'].toString(),
+      );
+    } else if (planDetail is Future<Map<String, dynamic>?>) {
       return FutureBuilder<Map<String, dynamic>?>(
         future: planDetail,
         builder: (context, snapshot) {
-          if (snapshot.hasData) {
-            mapData = snapshot.data!;
-            return _buildNoteDetail(context, ref, mapData['planId'].toString());
-          } else if (snapshot.hasError) {
-            return _buildErrorScaffold(context, ref, snapshot.error!, snapshot.stackTrace!);
-          } else {
+          if (snapshot.connectionState == ConnectionState.waiting) {
             return const Center(child: CircularProgressIndicator());
+          }
+          if (snapshot.hasData && snapshot.data != null) {
+            final mapData = snapshot.data!;
+            DevLog.info(
+              'Yeni Plan Oluşturuldu (Future): ${mapData['planId'].toString()}',
+              'PlansDetail',
+            );
+            return _buildNoteDetail(
+              context,
+              ref,
+              mapData['planId'].toString(),
+            );
+          } else {
+            return _buildErrorScaffold(
+              context,
+              ref,
+              snapshot.error ?? 'Future did not return data',
+              snapshot.stackTrace ?? StackTrace.current,
+            );
           }
         },
       );
-    } else if (planDetail is UserPlanSummary) {
-      return _buildNoteDetail(context, ref, planDetail.planId);
     } else {
-      return const SizedBox.shrink();
+      return _buildErrorScaffold(
+        context,
+        ref,
+        'Geçersiz plan detayı türü: ${planDetail.runtimeType}',
+        StackTrace.current,
+      );
     }
   }
 
@@ -53,13 +92,11 @@ class _PlansDetailState extends ConsumerState<PlansDetail> {
           data: (blocData) {
             return Scaffold(
               appBar: AppBar(
-                systemOverlayStyle: Theme.of(context).brightness == Brightness.light
-                    ? SystemUiOverlayStyle.dark
-                    : SystemUiOverlayStyle.light,
                 automaticallyImplyLeading: false,
                 leading: IconButton(
                   icon: const Icon(Icons.arrow_back_ios_new_rounded),
-                  onPressed: () => _handleGoBack(context, ref, blocData, planData),
+                  onPressed: () =>
+                      _handleGoBack(context, ref, blocData, planData),
                 ),
                 title: TextField(
                   controller: TextEditingController(text: planData.title),
@@ -72,14 +109,18 @@ class _PlansDetailState extends ConsumerState<PlansDetail> {
                     enabled: true,
                     hintText: 'Untitled',
                     labelStyle: const TextStyle().headingTextStyle,
-                    hintStyle: const TextStyle()
-                        .subHeadingTextStyle
-                        .copyWith(color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5)),
+                    hintStyle: const TextStyle().subHeadingTextStyle.copyWith(
+                        color: Theme.of(context)
+                            .colorScheme
+                            .onSurface
+                            .withValues(alpha: 0.5)),
                   ),
                   style: const TextStyle().subHeadingTextStyle,
                   keyboardType: TextInputType.text,
                   onSubmitted: (value) {
-                    ref.read(plansRepoProvider.notifier).update(planData.copyWith(title: value));
+                    ref.read(plansRepoProvider.notifier).update(
+                          planData.copyWith(title: value),
+                        );
                   },
                   maxLength: 48,
                 ).topDefaultPadding,
@@ -106,7 +147,9 @@ class _PlansDetailState extends ConsumerState<PlansDetail> {
               ),
               floatingActionButton: FloatingActionButton(
                 onPressed: () {
-                  ref.read(blocRepoProvider.notifier).create(planData.id, Bloc.empty());
+                  ref
+                      .read(blocRepoProvider.notifier)
+                      .create(planData.id, Bloc.empty());
                 },
                 child: const Icon(Icons.add),
               ),
@@ -137,7 +180,8 @@ class _PlansDetailState extends ConsumerState<PlansDetail> {
     );
   }
 
-  void _handleGoBack(BuildContext context, WidgetRef ref, List<Bloc> data, PlansModel plans) {
+  void _handleGoBack(
+      BuildContext context, WidgetRef ref, List<Bloc> data, PlansModel plans) {
     if (data.isEmpty && plans.title.isEmpty) {
       _deleteNote(context, ref, plans.id);
     } else {
@@ -149,7 +193,8 @@ class _PlansDetailState extends ConsumerState<PlansDetail> {
     ref.read(plansRepoProvider.notifier).delete(noteId);
   }
 
-  Widget _buildErrorScaffold(BuildContext context, WidgetRef ref, Object error, StackTrace stackTrace) {
+  Widget _buildErrorScaffold(BuildContext context, WidgetRef ref, Object error,
+      StackTrace stackTrace) {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Error'),
@@ -158,136 +203,5 @@ class _PlansDetailState extends ConsumerState<PlansDetail> {
         child: Text('Error: $error,\n\nStack Trace: $stackTrace'),
       ),
     );
-  }
-}
-
-class EditableText extends ConsumerWidget {
-  final String controllerText;
-  final void Function(String)? onSubmitted;
-  const EditableText({
-    super.key,
-    this.controllerText = '',
-    this.onSubmitted,
-  });
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    return TextField(
-      controller: TextEditingController(text: controllerText),
-      decoration: InputDecoration(
-        border: InputBorder.none,
-        enabledBorder: InputBorder.none,
-        focusedBorder: InputBorder.none,
-        disabledBorder: InputBorder.none,
-        errorBorder: InputBorder.none,
-        enabled: true,
-        hintText: 'Untitled',
-        labelStyle: const TextStyle().headingTextStyle,
-        hintStyle: const TextStyle()
-            .subHeadingTextStyle
-            .copyWith(color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5)),
-      ),
-      style: const TextStyle().subHeadingTextStyle,
-      keyboardType: TextInputType.text,
-      onSubmitted: onSubmitted,
-      maxLength: 48,
-    );
-  }
-}
-
-class BlocCard extends ConsumerWidget {
-  final PlansModel? plans;
-  const BlocCard({
-    super.key,
-    this.plans,
-  });
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    return RepaintBoundary(
-      child: Container(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(AppConstants.defaultBorderRadius),
-          color: Theme.of(context).colorScheme.tertiary,
-          boxShadow: [
-            BoxShadow(
-              color: Theme.of(context).colorScheme.shadow,
-              blurRadius: 10,
-              offset: const Offset(0, 4),
-            ),
-          ],
-        ),
-        child: Column(
-          children: [
-            Row(
-              children: [
-                Checkbox(
-                  visualDensity: const VisualDensity(
-                    horizontal: VisualDensity.minimumDensity,
-                    vertical: VisualDensity.minimumDensity,
-                  ),
-                  value: false,
-                  onChanged: (value) {},
-                ),
-                const SubHeadingText(text: 'Data Card Title'),
-                const Spacer(),
-                const BodyText(text: '1/10'),
-                PopupMenuButton(
-                  style: const ButtonStyle(
-                    visualDensity: VisualDensity(
-                      horizontal: VisualDensity.minimumDensity,
-                      vertical: VisualDensity.minimumDensity,
-                    ),
-                  ),
-                  icon: const Icon(Icons.more_vert_rounded),
-                  itemBuilder: (context) => [
-                    const PopupMenuItem(
-                      value: 'Tag',
-                      child: Text('🏷 Tag'),
-                    ),
-                    const PopupMenuItem(
-                      value: 'delete',
-                      child: Text('🗑 Delete'),
-                    ),
-                  ],
-                )
-              ],
-            ).leftDefaultPadding.topSmallPadding,
-            Container(
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(AppConstants.defaultBorderRadius),
-                color: Theme.of(context).colorScheme.surface,
-              ),
-              child: Column(
-                children: [
-                  dataCartListContent(),
-                  dataCartListContent(),
-                  dataCartListContent(),
-                  dataCartListContent(),
-                ],
-              ),
-            ).smallPadding,
-          ],
-        ),
-      ).defaultPadding,
-    );
-  }
-
-  Widget dataCartListContent() {
-    return Row(
-      children: [
-        Checkbox(
-          visualDensity: const VisualDensity(
-            horizontal: VisualDensity.minimumDensity,
-            vertical: VisualDensity.minimumDensity,
-          ),
-          splashRadius: 0,
-          value: false,
-          onChanged: (value) {},
-        ),
-        const BodyText(text: 'Data Card Item'),
-        const Spacer(),
-      ],
-    ).smallPadding;
   }
 }

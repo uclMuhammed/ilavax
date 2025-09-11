@@ -17,7 +17,8 @@ mixin ProfileMixin on ConsumerState<Profile> {
   //----------------------------------------------------------------------------
 
   // Name Provider
-  final _name = StateProvider<TextEditingController>((ref) => TextEditingController());
+  final _name =
+      StateProvider<TextEditingController>((ref) => TextEditingController());
 
   TextEditingController get name => ref.read(_name);
 
@@ -25,7 +26,8 @@ mixin ProfileMixin on ConsumerState<Profile> {
 
   String? get displayName => ref.watch(profileNameProvider);
 
-  String? get checkDisplayName => ref.watch(firebaseAuthProvider).currentUser!.displayName;
+  String? get checkDisplayName =>
+      ref.watch(firebaseAuthProvider).currentUser!.displayName;
   //----------------------------------------------------------------------------
 
   // Timer Provider
@@ -105,7 +107,8 @@ mixin ProfileMixin on ConsumerState<Profile> {
               _startTimer();
               showISnackBar(
                 context,
-                message: handleAuthException(error).message ?? 'Bir hata oluştu',
+                message:
+                    handleAuthException(error).message ?? 'Bir hata oluştu',
                 type: AlertType.error,
               );
             }
@@ -231,7 +234,11 @@ mixin ProfileMixin on ConsumerState<Profile> {
   // Change Name Button
   void _changeNameButton() {
     if (_nameKey.currentState!.validate()) {
-      ref.read(firebaseFirestoreProvider).collection('users').doc(ref.watch(userProvider)!.uid).update({
+      ref
+          .read(firebaseFirestoreProvider)
+          .collection('users')
+          .doc(ref.watch(userProvider)!.uid)
+          .update({
         'displayName': name.text.trim(),
         'updatedAt': FieldValue.serverTimestamp(),
       });

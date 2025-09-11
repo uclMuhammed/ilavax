@@ -6,3 +6,4 @@ export 'my_fab_button.dart';
 export 'expanded_fab.dart';
 export 'animated_widget.dart';
 export 'alert_system.dart';
+export 'reorderable_staggered_view.dart';

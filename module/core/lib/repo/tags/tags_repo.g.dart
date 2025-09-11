@@ -6,7 +6,7 @@ part of 'tags_repo.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$tagsRepoHash() => r'bb9821584b84d607bcae7d03a9d7cf9ddab1c6ab';
+String _$tagsRepoHash() => r'f3cc37c651151acbcde02dc00e7d8e77ddbff46f';
 
 /// See also [TagsRepo].
 @ProviderFor(TagsRepo)

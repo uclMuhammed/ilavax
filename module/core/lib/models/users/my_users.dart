@@ -6,7 +6,7 @@ part 'my_users.freezed.dart';
 part 'my_users.g.dart';
 
 @freezed
-class MyUsers with _$MyUsers {
+abstract class MyUsers with _$MyUsers {
   const factory MyUsers({
     required String uid,
     required String email,
@@ -14,12 +14,16 @@ class MyUsers with _$MyUsers {
     required String photoURL,
     required List<String> planIds,
     required int planCount,
-    @JsonKey(fromJson: _dateTimeFromJsonNonNull, toJson: _dateTimeToJsonNonNull) required DateTime createdAt,
-    @JsonKey(fromJson: _dateTimeFromJsonNonNull, toJson: _dateTimeToJsonNonNull) required DateTime updatedAt,
-    @JsonKey(fromJson: _dateTimeFromJsonNonNull, toJson: _dateTimeToJsonNonNull) required DateTime lastLogin,
+    @JsonKey(fromJson: _dateTimeFromJsonNonNull, toJson: _dateTimeToJsonNonNull)
+    required DateTime createdAt,
+    @JsonKey(fromJson: _dateTimeFromJsonNonNull, toJson: _dateTimeToJsonNonNull)
+    required DateTime updatedAt,
+    @JsonKey(fromJson: _dateTimeFromJsonNonNull, toJson: _dateTimeToJsonNonNull)
+    required DateTime lastLogin,
   }) = _MyUsers;
 
-  factory MyUsers.fromJson(Map<String, dynamic> json) => _$MyUsersFromJson(json);
+  factory MyUsers.fromJson(Map<String, dynamic> json) =>
+      _$MyUsersFromJson(json);
 }
 
 DateTime _dateTimeFromJsonNonNull(dynamic value) {

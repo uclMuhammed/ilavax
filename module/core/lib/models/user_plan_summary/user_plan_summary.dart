@@ -5,7 +5,7 @@ part 'user_plan_summary.freezed.dart';
 part 'user_plan_summary.g.dart';
 
 @freezed
-class UserPlanSummary with _$UserPlanSummary {
+abstract class UserPlanSummary with _$UserPlanSummary {
   const factory UserPlanSummary({
     required String id,
     required String title,
@@ -22,12 +22,16 @@ class UserPlanSummary with _$UserPlanSummary {
     required bool trashed,
     required int order,
     required List<String> tags,
-    @JsonKey(fromJson: _dateTimeFromJsonNonNull, toJson: _dateTimeToJsonNonNull) required DateTime createdAt,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson) required DateTime? updatedAt,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson) required DateTime? trashedAt,
+    @JsonKey(fromJson: _dateTimeFromJsonNonNull, toJson: _dateTimeToJsonNonNull)
+    required DateTime createdAt,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    required DateTime? updatedAt,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    required DateTime? trashedAt,
   }) = _UserPlanSummary;
 
-  factory UserPlanSummary.fromJson(Map<String, dynamic> json) => _$UserPlanSummaryFromJson(json);
+  factory UserPlanSummary.fromJson(Map<String, dynamic> json) =>
+      _$UserPlanSummaryFromJson(json);
 }
 
 extension SummaryExtension on UserPlanSummary {

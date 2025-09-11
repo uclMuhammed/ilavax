@@ -2,7 +2,6 @@ import 'package:core/index.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:ilavax/providers/tags_provider.dart';
 import 'package:widget/widget.dart';
 
@@ -28,7 +27,8 @@ class _TagsState extends ConsumerState<Tags> with TagsMixin {
       extendBodyBehindAppBar: true,
       floatingActionButton: FloatingActionButton(
         onPressed: () {
-          var order = tagsAsync.asData?.whenOrNull(data: (data) => data.isEmpty ? 1 : data.last.order + 1);
+          var order = tagsAsync.asData?.whenOrNull(
+              data: (data) => data.isEmpty ? 1 : data.last.order + 1);
           DevLog.debug('order: $order', 'order');
           TagsProvider.showAddOrEditTagDialog(
             context: context,

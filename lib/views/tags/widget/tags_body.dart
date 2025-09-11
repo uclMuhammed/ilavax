@@ -46,17 +46,24 @@ class _TagsBodyState extends ConsumerState<TagsBody> {
             id: tag.id,
             name: tag.name,
             delete: (c) async {
-              await ref.read(tagsRepoProvider.notifier).deleteTag(tag.id);
+              await ref.read(tagsRepoProvider.notifier).manageTag(
+                    action: 'delete',
+                    tagId: tag.id,
+                    tagData: null,
+                  );
             },
-            edit: (c) => TagsProvider.showAddOrEditTagDialog(tag: tag, context: c),
+            edit: (c) =>
+                TagsProvider.showAddOrEditTagDialog(tag: tag, context: c),
           );
         },
         proxyDecorator: (Widget child, int index, Animation<double> animation) {
-          final curvedAnimation = CurvedAnimation(parent: animation, curve: Curves.easeInOut);
+          final curvedAnimation =
+              CurvedAnimation(parent: animation, curve: Curves.easeInOut);
           return ScaleTransition(
             scale: Tween<double>(begin: 1, end: 1.03).animate(curvedAnimation),
             child: RotationTransition(
-              turns: Tween<double>(begin: 0, end: 0.01).animate(curvedAnimation),
+              turns:
+                  Tween<double>(begin: 0, end: 0.01).animate(curvedAnimation),
               child: Material(
                 color: Colors.transparent,
                 child: child,
@@ -73,8 +80,16 @@ class _TagsBodyState extends ConsumerState<TagsBody> {
           final tagA = tagsList[oldIndex];
           final tagB = tagsList[newIndex];
 
-          final docRefA = firestore.collection('users').doc(uid).collection('tags').doc(tagA.id);
-          final docRefB = firestore.collection('users').doc(uid).collection('tags').doc(tagB.id);
+          final docRefA = firestore
+              .collection('users')
+              .doc(uid)
+              .collection('tags')
+              .doc(tagA.id);
+          final docRefB = firestore
+              .collection('users')
+              .doc(uid)
+              .collection('tags')
+              .doc(tagB.id);
 
           final batch = firestore.batch();
 

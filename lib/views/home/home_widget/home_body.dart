@@ -1,6 +1,7 @@
 import 'package:core/core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:ilavax/providers/home_provider.dart';
 import 'package:ilavax/views/home/home_widget/plan_section.dart';
 
 class HomeBody extends ConsumerStatefulWidget {
@@ -25,14 +26,21 @@ class _HomeBodyState extends ConsumerState<HomeBody> {
       slivers: [
         if (widget.filter == PlanFilter.all) ...[
           SliverPadding(
-            padding: EdgeInsets.only(
-              top: widget.selectedPlans.isEmpty
-                  ? MediaQuery.of(context).padding.top + AppConstants.smallPadding
-                  : AppConstants.defaultPadding,
-            ),
+            padding: ref
+                    .watch(HomeProvider.selectedTagsProvider.notifier)
+                    .state
+                    .isNotEmpty
+                ? context.edgeZero
+                : EdgeInsets.only(
+                    top: widget.selectedPlans.isEmpty
+                        ? MediaQuery.of(context).padding.top +
+                            AppConstants.smallPadding
+                        : AppConstants.defaultPadding,
+                  ),
             sliver: PlanSection(
               title: ' 📌 Sabit Planlar',
-              filter: PlanFilter.pinned,
+              filter: PlanFilter
+                  .pinned, // Sabitlenmiş planları göstermek için filtreyi PlanFilter.pinned olarak değiştirildi.
               selectionMode: widget.selectionMode,
               selectedPlans: widget.selectedPlans,
             ),
@@ -46,11 +54,17 @@ class _HomeBodyState extends ConsumerState<HomeBody> {
         ],
         if (widget.filter == PlanFilter.archived) ...[
           SliverPadding(
-            padding: EdgeInsets.only(
-              top: widget.selectedPlans.isEmpty
-                  ? MediaQuery.of(context).padding.top + AppConstants.smallPadding
-                  : AppConstants.defaultPadding,
-            ),
+            padding: ref
+                    .watch(HomeProvider.selectedTagsProvider.notifier)
+                    .state
+                    .isNotEmpty
+                ? context.edgeZero
+                : EdgeInsets.only(
+                    top: widget.selectedPlans.isEmpty
+                        ? MediaQuery.of(context).padding.top +
+                            AppConstants.smallPadding
+                        : AppConstants.defaultPadding,
+                  ),
             sliver: PlanSection(
               title: ' 📦 Arşivlenmiş Planlar',
               filter: widget.filter,
@@ -61,11 +75,17 @@ class _HomeBodyState extends ConsumerState<HomeBody> {
         ],
         if (widget.filter == PlanFilter.trashed) ...[
           SliverPadding(
-            padding: EdgeInsets.only(
-              top: widget.selectedPlans.isEmpty
-                  ? MediaQuery.of(context).padding.top + AppConstants.smallPadding
-                  : AppConstants.defaultPadding,
-            ),
+            padding: ref
+                    .watch(HomeProvider.selectedTagsProvider.notifier)
+                    .state
+                    .isNotEmpty
+                ? context.edgeZero
+                : EdgeInsets.only(
+                    top: widget.selectedPlans.isEmpty
+                        ? MediaQuery.of(context).padding.top +
+                            AppConstants.smallPadding
+                        : AppConstants.defaultPadding,
+                  ),
             sliver: PlanSection(
               title: ' 🗑️ Silinmiş Planlar',
               filter: widget.filter,

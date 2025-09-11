@@ -6,7 +6,7 @@ part of 'auth_state.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$SignInImpl _$$SignInImplFromJson(Map<String, dynamic> json) => _$SignInImpl(
+_SignIn _$SignInFromJson(Map<String, dynamic> json) => _SignIn(
       isLoading: json['isLoading'] as bool? ?? false,
       user:
           const UserConverter().fromJson(json['user'] as Map<String, dynamic>?),
@@ -14,15 +14,14 @@ _$SignInImpl _$$SignInImplFromJson(Map<String, dynamic> json) => _$SignInImpl(
       $type: json['runtimeType'] as String?,
     );
 
-Map<String, dynamic> _$$SignInImplToJson(_$SignInImpl instance) =>
-    <String, dynamic>{
+Map<String, dynamic> _$SignInToJson(_SignIn instance) => <String, dynamic>{
       'isLoading': instance.isLoading,
       'user': const UserConverter().toJson(instance.user),
       'isSuccess': instance.isSuccess,
       'runtimeType': instance.$type,
     };
 
-_$SignUpImpl _$$SignUpImplFromJson(Map<String, dynamic> json) => _$SignUpImpl(
+_SignUp _$SignUpFromJson(Map<String, dynamic> json) => _SignUp(
       isLoading: json['isLoading'] as bool? ?? false,
       user:
           const UserConverter().fromJson(json['user'] as Map<String, dynamic>?),
@@ -30,16 +29,14 @@ _$SignUpImpl _$$SignUpImplFromJson(Map<String, dynamic> json) => _$SignUpImpl(
       $type: json['runtimeType'] as String?,
     );
 
-Map<String, dynamic> _$$SignUpImplToJson(_$SignUpImpl instance) =>
-    <String, dynamic>{
+Map<String, dynamic> _$SignUpToJson(_SignUp instance) => <String, dynamic>{
       'isLoading': instance.isLoading,
       'user': const UserConverter().toJson(instance.user),
       'isSuccess': instance.isSuccess,
       'runtimeType': instance.$type,
     };
 
-_$SignOutImpl _$$SignOutImplFromJson(Map<String, dynamic> json) =>
-    _$SignOutImpl(
+_SignOut _$SignOutFromJson(Map<String, dynamic> json) => _SignOut(
       isLoading: json['isLoading'] as bool? ?? false,
       user:
           const UserConverter().fromJson(json['user'] as Map<String, dynamic>?),
@@ -47,15 +44,14 @@ _$SignOutImpl _$$SignOutImplFromJson(Map<String, dynamic> json) =>
       $type: json['runtimeType'] as String?,
     );
 
-Map<String, dynamic> _$$SignOutImplToJson(_$SignOutImpl instance) =>
-    <String, dynamic>{
+Map<String, dynamic> _$SignOutToJson(_SignOut instance) => <String, dynamic>{
       'isLoading': instance.isLoading,
       'user': const UserConverter().toJson(instance.user),
       'isSuccess': instance.isSuccess,
       'runtimeType': instance.$type,
     };
 
-_$ReloadImpl _$$ReloadImplFromJson(Map<String, dynamic> json) => _$ReloadImpl(
+_Reload _$ReloadFromJson(Map<String, dynamic> json) => _Reload(
       isLoading: json['isLoading'] as bool? ?? false,
       user:
           const UserConverter().fromJson(json['user'] as Map<String, dynamic>?),
@@ -63,15 +59,14 @@ _$ReloadImpl _$$ReloadImplFromJson(Map<String, dynamic> json) => _$ReloadImpl(
       $type: json['runtimeType'] as String?,
     );
 
-Map<String, dynamic> _$$ReloadImplToJson(_$ReloadImpl instance) =>
-    <String, dynamic>{
+Map<String, dynamic> _$ReloadToJson(_Reload instance) => <String, dynamic>{
       'isLoading': instance.isLoading,
       'user': const UserConverter().toJson(instance.user),
       'isSuccess': instance.isSuccess,
       'runtimeType': instance.$type,
     };
 
-_$VerifyImpl _$$VerifyImplFromJson(Map<String, dynamic> json) => _$VerifyImpl(
+_Verify _$VerifyFromJson(Map<String, dynamic> json) => _Verify(
       isLoading: json['isLoading'] as bool? ?? false,
       user:
           const UserConverter().fromJson(json['user'] as Map<String, dynamic>?),
@@ -79,15 +74,14 @@ _$VerifyImpl _$$VerifyImplFromJson(Map<String, dynamic> json) => _$VerifyImpl(
       $type: json['runtimeType'] as String?,
     );
 
-Map<String, dynamic> _$$VerifyImplToJson(_$VerifyImpl instance) =>
-    <String, dynamic>{
+Map<String, dynamic> _$VerifyToJson(_Verify instance) => <String, dynamic>{
       'isLoading': instance.isLoading,
       'user': const UserConverter().toJson(instance.user),
       'isSuccess': instance.isSuccess,
       'runtimeType': instance.$type,
     };
 
-_$ResetImpl _$$ResetImplFromJson(Map<String, dynamic> json) => _$ResetImpl(
+_Reset _$ResetFromJson(Map<String, dynamic> json) => _Reset(
       isLoading: json['isLoading'] as bool? ?? false,
       user:
           const UserConverter().fromJson(json['user'] as Map<String, dynamic>?),
@@ -95,16 +89,14 @@ _$ResetImpl _$$ResetImplFromJson(Map<String, dynamic> json) => _$ResetImpl(
       $type: json['runtimeType'] as String?,
     );
 
-Map<String, dynamic> _$$ResetImplToJson(_$ResetImpl instance) =>
-    <String, dynamic>{
+Map<String, dynamic> _$ResetToJson(_Reset instance) => <String, dynamic>{
       'isLoading': instance.isLoading,
       'user': const UserConverter().toJson(instance.user),
       'isSuccess': instance.isSuccess,
       'runtimeType': instance.$type,
     };
 
-_$InitialImpl _$$InitialImplFromJson(Map<String, dynamic> json) =>
-    _$InitialImpl(
+_Initial _$InitialFromJson(Map<String, dynamic> json) => _Initial(
       isLoading: json['isLoading'] as bool? ?? false,
       user:
           const UserConverter().fromJson(json['user'] as Map<String, dynamic>?),
@@ -112,8 +104,7 @@ _$InitialImpl _$$InitialImplFromJson(Map<String, dynamic> json) =>
       $type: json['runtimeType'] as String?,
     );
 
-Map<String, dynamic> _$$InitialImplToJson(_$InitialImpl instance) =>
-    <String, dynamic>{
+Map<String, dynamic> _$InitialToJson(_Initial instance) => <String, dynamic>{
       'isLoading': instance.isLoading,
       'user': const UserConverter().toJson(instance.user),
       'isSuccess': instance.isSuccess,
